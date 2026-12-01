@@ -5,6 +5,47 @@ const prevButton = document.getElementById("review-prev");
 const nextButton = document.getElementById("review-next");
 const status = document.getElementById("reviews-status");
 
+import { createStars } from "./stars.js";
+
+async function loadRating() {
+    try {
+        const response = await fetch("/data/rating.json");
+
+        if (!response.ok) {
+        throw new Error("Failed to load rating");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("rating-summary").innerHTML = `
+        <div class="flex flex-col items-center gap-3">
+            <div class="flex items-center gap-4">
+            <span class="text-5xl font-heading text-navy">
+                ${Number(data.rating).toFixed(1)}
+            </span>
+            ${createStars(data.rating, 28)}
+            </div>
+
+            <p class="text-rust font-secondary text-lg mt-5">
+            From ${Number(data.totalReviews).toLocaleString()}
+            Google reviews
+            </p>
+        </div>
+        `;
+
+        const googleLink =
+        document.getElementById("google-review-link");
+
+        googleLink.href = data.googleReviewUrl;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+loadRating();
+
+
 // Load reviews from JSON
 async function loadReviews() {
     try {

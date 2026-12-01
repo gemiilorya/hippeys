@@ -12,7 +12,7 @@ class MainLayout extends HTMLElement {
                     <a href="/" class="w-50 md:w-65 max-w-[70vw]">
                         <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png" alt="Denver Meat Co. — Hippey's">
                     </a>
-                    <div class="mobile-nav-links flex items-center justify-center text-sm md:*:text-xl font-secondary uppercase gap-3 md:gap-5 py-2 md:py-3 mx-auto w-[90%] min-w-0 px-4 md:px-6">
+                    <div class="mobile-nav-links flex items-center justify-center text-sm md:*:text-xl font-secondary uppercase gap-3 md:gap-5 mx-auto w-[90%] min-w-0 mb-5">
                         <div class="menu flex text-center gap-5">
                             <a href="#our-story" class="hover:text-rust">
                                 <h3>Our Story</h3>
