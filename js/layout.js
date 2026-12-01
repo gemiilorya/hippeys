@@ -4,15 +4,15 @@ class MainLayout extends HTMLElement {
 
         this.innerHTML = `
             <header>
-                <nav id="navbar" class="top-0 left-0 z-50 w-full bg-cream transition-colors duration-300 ease-in-out flex flex-col items-center justify-center gap-3 py-3">
-                    <div class="w-full max-w-275 flex font-secondary text-xl items-center justify-center text-center mt-5 gap-5 py-3">
+                <nav id="navbar" class="top-0 left-0 z-50 w-full bg-cream transition-colors duration-300 ease-in-out flex flex-col items-center justify-center gap-2 md:gap-3">
+                    <div class="w-full max-w-275 flex font-secondary text-xs md:text-xl items-center justify-center text-center gap-3 md:gap-5 py-3">
                         <h4>Call 717-336-6577</h4>
                         <h4 class="hover:text-rust uppercase">Contact</h4>
                     </div>
-                    <a href="/" class="w-65 max-w-[70vw]">
+                    <a href="/" class="w-50 md:w-65 max-w-[70vw]">
                         <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png" alt="Denver Meat Co. — Hippey's">
                     </a>
-                    <div class="border-y border-navy w-full max-w-275 flex items-center justify-center text-xl font-secondary uppercase gap-5 py-3">
+                    <div class="mobile-nav-links flex items-center justify-center text-sm md:*:text-xl font-secondary uppercase gap-3 md:gap-5 py-2 md:py-3 mx-auto w-[90%] min-w-0 px-4 md:px-6">
                         <div class="menu flex text-center gap-5">
                             <a href="#our-story" class="hover:text-rust">
                                 <h3>Our Story</h3>

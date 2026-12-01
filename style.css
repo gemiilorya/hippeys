@@ -17,3 +17,42 @@ body {
     color: var(--color-charcoal);;
     font-family: 'Unna', Georgia, sans-serif;
 }
+
+#navbar .mobile-nav-links {
+    border-color: transparent;
+    background-image:
+        linear-gradient(var(--color-navy), var(--color-navy)),
+        linear-gradient(var(--color-navy), var(--color-navy));
+    background-size: 100% 1px, 100% 1px;
+    background-position: center top, center bottom;
+    background-repeat: no-repeat;
+}
+
+@media (max-width: 780px) {
+    #navbar .mobile-nav-links {
+        width: 90%;
+        margin-inline: auto;
+        max-width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 10px 16px;
+    }
+
+    #navbar .mobile-nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    #navbar .mobile-nav-links .menu {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+
+    #navbar .mobile-nav-links .menu a,
+    #navbar .mobile-nav-links > a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}

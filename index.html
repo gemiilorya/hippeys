@@ -10,126 +10,131 @@
 </head>
 <body class="min-h-screen min-w-screen">
     <main-layout class="flex flex-1 flex-col">
-        <section class="hero bg-linear-to-br from-gray-200 to-gray-500 min-h-screen flex flex-col items-center justify-center text-center gap-5">
-            <p class="text-xl text-center text-rust font-secondary mb-10">RAILROAD STREET · DENVER, PA · EST. 1969</p>
-            <h1 class="text-8xl text-navy font-heading leading-30">Smoked with wood. <br/> Tied by hand.</h1>
-            <h2 class="text-2xl italic">Ring bologna, franks and meat sticks from the same building on Railroad Street since 1969.</h2>
+        <section id="hero" class="bg-cream min-h-screen flex flex-col items-center justify-center text-center gap-10">
+            <p class="text-[15px] md:text-xl text-center text-rust font-secondary mt-10">RAILROAD STREET · DENVER, PA · EST. 1969</p>
+            <h1 class="text-5xl md:text-8xl text-navy font-heading">Smoked with wood. <br/> Tied by hand.</h1>
+            <h2 class="text-lg md:text-2xl italic">Ring bologna, franks and meat sticks from the same building on Railroad Street since 1969.</h2>
+            <div class="w-75 h-40 md:w-200 md:h-100 bg-linear-to-br from-gray-200 to-gray-500"></div>
             <div class="flex gap-10 justify-center">
-                <a href="" class="btn bg-navy font-secondary text-xl text-white py-2 px-4">
+                <a href="" class="btn bg-navy font-secondary text-xs md:text-xl text-white py-2 px-4">
                     Find Hippey 's Near You
                 </a>
-                <a href="" class="btn bg-navy font-secondary text-xl text-white py-2 px-4">
+                <a href="" class="btn bg-navy font-secondary text-xs md:text-xl text-white py-2 px-4">
                     See our meals
                 </a>
             </div>
         </section>
-        <section class="bg-cream flex justify-center text-center px-50 py-20 gap-10">
-            <div class="text-center flex flex-col items-center justify-center gap-5">
-                <h3 class="text-5xl text-rust font-heading">
+        <section id="proof strip" class="bg-parchment flex flex-col md:flex-row px-4 md:px-50 py-20 gap-10">
+            <hr class="h-px border-0 bg-gray-500 md:hidden">
+            <div class="flex flex-col gap-5">
+                <h3 class="text-4xl md:text-5xl text-rust font-heading">
                     Since 1969
                 </h3>
                 <p class="text-lg">
                     Same building on Railroad Street
                 </p>
             </div>
-            <div class="vl border-l-2 border-rust h-50 mx-2"></div>
-            <div class="text-center flex flex-col items-center justify-center gap-5">
-                <h3 class="text-5xl text-rust font-heading">
+            <hr class="h-px border-0 bg-gray-500 md:hidden">
+            <div class="border-l-2 border-rust h-50 mx-2 hidden md:block"></div>
+            <div class="flex flex-col gap-5">
+                <h3 class="text-4xl md:text-5xl text-rust font-heading">
                     Real hickory
                 </h3>
                 <p class="text-lg">
                     Smoked over wood in our own smokehouse.
                 </p>
             </div>
-            <div class="vl border-l-2 border-rust h-50 mx-2"></div>
-            <div class="text-center flex flex-col items-center justify-center gap-5">
-                <h3 class="text-5xl text-rust font-heading">
+            <hr class="h-px border-0 bg-gray-500 md:hidden">
+            <div class="vl border-l-2 border-rust h-50 mx-2 hidden md:block"></div>
+            <div class="flex flex-col gap-5">
+                <h3 class="text-4xl md:text-5xl text-rust font-heading">
                     Tied by hand
                 </h3>
                 <p class="text-lg">
                     Every ring bologna casing, still by hand.
                 </p>
             </div>
+            <hr class="h-px border-0 bg-gray-500 md:hidden">
         </section>
-        <section class="bg-cream flex items-center justify-center px-50 py-20 gap-10">
-            <div class="w-75 h-100 bg-linear-to-br from-gray-200 to-gray-500"></div>
-            <div class="copy flex flex-col gap-3">
-                <h3 class="text-xl text-rust font-secondary">
+        <section id="smokehouse" class="bg-cream flex flex-col md:flex-row items-center justify-center px-4 md:px-50 py-20 gap-10">
+            <div class="w-75 h-75 md:h-100 shrink-0 bg-linear-to-br from-gray-200 to-gray-500"></div>
+            <div class="copy flex flex-col text-center md:text-left gap-3">
+                <h3 class="text-[15px] md:text-xl text-rust font-secondary">
                     HOW WE MAKE IT
                 </h3>
-                <h2 class="text-5xl w-2xl text-navy font-heading">
+                <h2 class="text-4xl md:text-5xl text-navy font-heading">
                     Some smoked meat is smoked with a liquid. Ours is smoked with wood.
                 </h2>
-                <p class="text-lg">
-                    Our body comes from Dillsburg and our pork from Souderton. <br/>
-                    We stuff it, tie every casing by hand, and smoke it over real hickory in <br/>
-                    the same building we've used since 1969. It takes longer, and you can <br/>
+                <p class="text-[15px] md:text-lg">
+                    Our body comes from Dillsburg and our pork from Souderton.
+                    We stuff it, tie every casing by hand, and smoke it over real hickory in
+                    the same building we've used since 1969. It takes longer, and you can 
                     taste the difference.
                 </p>
-                <a href="" class="btn w-fit bg-navy text-white text-center py-2 px-4">
+                <a href="" class="btn flex justify-center self-center md:self-start w-fit bg-navy text-white text-center text-xs md:text-xl py-2 px-4">
                     See how we make it
                 </a>
             </div>
         </section>
-        <section class="bg-parchment   flex flex-col items-center justify-center px-50 py-20 gap-10">
-            <h2 class="text-5xl text-center font-heading text-navy">
+        <section id="meats" class="bg-parchment flex flex-col items-center justify-center px-8 md:px-50 py-20 gap-10">
+            <h2 class="text-4xl md:text-5xl text-center font-heading text-navy">
                 The meats
             </h2>
-            <p class="text-xl text-center font-secondary text-rust">
+            <p class="text-[15px] md:text-xl text-center font-secondary text-rust">
                 Three of the top four franks in the country — The Daily Meal, July 2025
             </p>
-            <div class="flex gap-10">
+            <div class="flex flex-col md:flex-row gap-10">
                 <a href="#">
-                    <div class="bg-white border border-charcoal/20 w-75 h-110 flex items-center justify-center flex-col gap-2">
+                    <div class="bg-white border border-charcoal/20 w-75 h-100 md:h-110 flex items-center justify-center flex-col gap-2">
                         <div class="w-65 h-65 bg-linear-to-br from-gray-200 to-gray-500"></div>
-                        <h3 class="text-2xl font-secondary text-navy font-bold uppercase">Ring Bologna</h3>
-                        <p class="text-lg text-center px-4">
+                        <h3 class="text-xl md:text-2xl font-secondary text-navy font-bold uppercase">Ring Bologna</h3>
+                        <p class="text-[15px] md:text-lg text-center px-4">
                             Horseshoe-shaped and hickory-smoked. Original, Garlic, Jalapeño & Cheese, Honey.
                         </p>
                     </div>
                 </a>
                 <a href="#">
-                    <div class="bg-white border border-charcoal/20 w-75 h-110 flex items-center justify-center flex-col gap-2">
-                        <div class="w-65 h-65 bg-linear-to-br from-gray-200 to-gray-500"></div>
-                        <h3 class="text-2xl font-secondary text-navy font-bold uppercase">Franks</h3>
-                        <p class="text-lg text-center">#1, #2, #3 in the U.S.</p>
-                        <p class="text-lg text-center px-4">
+                    <div class="bg-white border border-charcoal/20 w-75 h-100 md:h-110 flex items-center justify-center flex-col gap-2">
+                        <div class="w-65 h-55 bg-linear-to-br from-gray-200 to-gray-500"></div>
+                        <h3 class="text-xl md:text-2xl font-secondary text-navy font-bold uppercase">Franks</h3>
+                        <p class="text-[15px] md:text-lg text-center">#1, #2, #3 in the U.S.</p>
+                        <p class="text-[15px] md:text-lg text-center px-4">
                             Chili Cheese, Cheese, Jalapeño & Cheese and more.
                         </p>
                     </div>
                 </a>
                 <a href="#">
-                    <div class="bg-white border border-charcoal/20 w-75 h-110 flex items-center justify-center flex-col gap-2">
+                    <div class="bg-white border border-charcoal/20 w-75 h-100 md:h-110 flex items-center justify-center flex-col gap-2">
                         <div class="w-65 h-65 bg-linear-to-br from-gray-200 to-gray-500"></div>
-                        <h3 class="text-2xl font-secondary text-navy font-bold uppercase">Meat Sticks</h3>
-                        <p class="text-lg text-center px-4">
+                        <h3 class="text-xl md:text-2xl font-secondary text-navy font-bold uppercase">Meat Sticks</h3>
+                        <p class="text-[15px] md:text-lg text-center px-4">
                             Snack sticks, Sweet Bologna and Hot Pepper Cheese. The 3 PM fix.
                         </p>
                     </div>
                 </a>
             </div>
         </section>
-        <section class="bg-navy text-white w-full flex flex-col items-center justify-center py-20 px-50">
-            <h3 class="w-5xl text-left text-4xl font-heading">
+        <section id="quote" class="bg-navy text-white w-full flex flex-col items-center justify-center py-20 px-4 md:px-50">
+            <h3 class="text-2xl md:text-4xl font-heading">
                 "Same building on Railroad Street since 1969. Same hickory. Casings still tied by hand. That's the whole secret."
             </h3>
-            <p class="w-5xl text-right text-2xl mt-5">
+            <p class="ml-20 md:ml-150 text-lg md:text-2xl mt-5">
                 — Matt Forney, third generation
             </p>
         </section>
-        <section class="w-full bg-cream flex py-20">
-            <div class="w-150 h-100 bg-linear-to-br from-gray-200 to-gray-500 mx-15" alt="change with actual image"></div>
-            <div class="flex flex-col gap-5">
-                <p class="text-xl font-secondary text-rust uppercase">
+        <section id="recipe" class="bg-cream flex flex-col md:flex-row items-center justify-center py-20">
+            <div class="w-75 h-75 md:w-150 md:h-100 bg-linear-to-br from-gray-200 to-gray-500 mx-15" alt="change with actual image"></div>
+            <div class="flex flex-col gap-5 items-center md:items-start justify-center">
+                <p class="text-[15px] md:text-xl font-secondary text-rust uppercase">
                     this week
                 </p>
-                <h3 class="text-6xl text-navy font-heading w-lg">
+                <h3 class="text-4xl md:text-5xl text-center md:text-start text-navy font-heading">
                     Slow Cooker Chili Cheese Franks
                 </h3>
-                <p class="text-xl w-100">
+                <p class="text-[15px] md:text-xl text-center md:text-start px-3">
                     Ranked #1 in the country by The Daily Meal, and made for a Sunday slow cooker. Six ingredients, four hours, one pot.
                 </p>
-                <a href="" class="btn w-fit bg-navy font-secondary text-xl text-white py-2 px-4">
+                <a href="" class="btn w-fit bg-navy font-secondary text-xs md:text-xl text-white py-2 px-4">
                     Get the recipe
                 </a>
             </div>  
@@ -140,7 +145,7 @@
                         items-center gap-10 lg:gap-16">
                 <!-- Section introduction -->
                 <div class="flex flex-col gap-5">
-                    <p class="text-xl font-secondary text-rust uppercase">
+                    <p class="text-[15px] md:text-xl font-secondary text-rust uppercase">
                         From our customers
                     </p>
                     <h2 class="text-4xl lg:text-6xl font-heading text-navy">
@@ -255,18 +260,18 @@
                 </article>
             </template>
         </section>
-        <section class="bg-cream flex items-center justify-center px-50 py-20 gap-10">
-            <div class="copy flex flex-col gap-3 mt-15">
-                <h3 class="text-xl text-rust font-secondary uppercase">
+        <section id="where-to-buy" class="bg-cream flex flex-col md:flex-row items-center justify-center text-center md:text-start py-20 px-0 md:px-30 gap-3">
+            <div class="copy w-full max-w-full flex flex-col gap-3">
+                <h3 class="text-[15px] md:text-xl text-rust font-secondary uppercase">
                     where to buy
                 </h3>
-                <h2 class="text-5xl w-2xl text-navy font-heading">
+                <h2 class="text-4xl md:text-5xl text-navy font-heading">
                     On the shelf at your corner store.
                 </h2>
-                <p class="text-lg w-xl">
+                <p class="text-[15px] md:text-lg">
                     Find Hippey's at Redner's, Weis, Weaver's, Stauffer's of Kissel Hill and markets across Lancaster County. Out of state? Order online from PA General Store.
                 </p>
-                <div class="flex gap-10 text-xl">
+                <div class="flex gap-10 text-[15px] md:text-xl items-center justify-center">
                     <a href="" class="w-fit btn bg-navy font-secondary text-white text-center py-2 px-4">
                         Store list
                     </a>
@@ -275,9 +280,9 @@
                     </a>
                 </div>
             </div>
-            <div class="w-75 h-100 bg-linear-to-br from-gray-200 to-gray-500"></div>
+            <div class="w-75 h-75 md:h-100 shrink-0 bg-linear-to-br from-gray-200 to-gray-500"></div>
         </section>
-        <section class="bg-parchment w-full flex py-20 items-center justify-center gap-20">
+        <section id="cards" class="bg-parchment w-full flex flex-col md:flex-row py-20 items-center justify-center gap-20">
             <div class="bg-white border border-charcoal/20 w-75 h-90 flex items-center justify-center flex-col gap-2">
                 <h3 class="text-2xl font-secondary text-navy font-bold uppercase">Factory Sale</h3>
                 <p class="text-lg text-center px-4">
