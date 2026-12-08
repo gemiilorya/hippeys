@@ -26,7 +26,7 @@ export function createStars(rating, size = 24) {
 
         <div class="absolute inset-0 overflow-hidden"
             style="width: ${percentage}%">
-            <div class="flex w-max text-amber-500">
+            <div class="flex w-max text-rust">
             ${stars}
             </div>
         </div>

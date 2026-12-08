@@ -17,7 +17,7 @@
         "id": 3,
         "name": "Sample Customer C",
         "product": "Meat Sticks",
-        "rating": 4,
+        "rating": 3.4,
         "review": "Replace this with an authentic customer review."
     }
 ]
