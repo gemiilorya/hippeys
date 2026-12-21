@@ -10,6 +10,27 @@
     --font-heading: "Alfa Slab One", serif;
     --font-secondary: "Rokkitt", serif;
     --font-body: "Unna", Georgia, serif;
+
+ /* Additional breakpoints */
+    --breakpoint-xs: 30rem;
+    --breakpoint-3xl: 120rem;
+
+    /* Heading typography */
+    --text-hero: clamp(2.5rem, 6.25vw, 7.5rem);
+    --text-page-title: clamp(2.25rem, 4.5vw, 5rem);
+    --text-section: clamp(1.875rem, 3.5vw, 3.75rem);
+    --text-subheading: clamp(1.5rem, 2.5vw, 2.5rem);
+    --text-card-title: clamp(1.125rem, 1.75vw, 1.75rem);
+
+    /* Body typography */
+    --text-body-large: clamp(1.125rem, 1.4vw, 1.375rem);
+    --text-body-fluid: clamp(1rem, 1.15vw, 1.125rem);
+    --text-small-fluid: clamp(0.875rem, 1vw, 1rem);
+    --text-caption: clamp(0.75rem, 0.9vw, 0.875rem);
+
+    /* Navigation and buttons */
+    --text-nav-fluid: clamp(0.875rem, 1vw, 1rem);
+    --text-button-fluid: clamp(0.875rem, 1.1vw, 1.125rem);
 }
 
 body {
@@ -53,5 +74,27 @@ body {
     #navbar .mobile-nav-links > a {
         flex: 0 0 auto;
         white-space: nowrap;
+    }
+}
+
+@layer components {
+    #recipe-filters button {
+        @apply border-2 border-navy rounded-md
+            px-4 md:px-6 py-2.5
+            font-secondary font-bold
+            text-base md:text-xl
+            text-navy bg-transparent
+            whitespace-nowrap cursor-pointer
+            transition-colors duration-200;
+    }
+
+    /* Inactive button hover */
+    #recipe-filters button[aria-pressed="false"]:hover {
+        @apply bg-parchment;
+    }
+
+    /* Active button */
+    #recipe-filters button[aria-pressed="true"] {
+        @apply bg-rust border-rust text-cream;
     }
 }

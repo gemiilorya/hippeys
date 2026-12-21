@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/layout.js" defer></script>
+    <script src="js/head.js" defer></script>
+    <title>Factory Sale</title>
+</head>
+<body>
+    <main-layout>
+        <section class="bg-[url('./assets/Factory%20Building.png')]
+                min-h-[clamp(350px,40vw,500px)]
+                bg-cover bg-center bg-no-repeat relative isolate
+                flex flex-col justify-end
+                px-5 sm:px-10 lg:px-20
+                pt-40 pb-5 md:pb-8
+                before:absolute before:inset-0
+                before:content-['']
+                before:bg-linear-to-b
+                before:from-transparent
+                before:from-30%
+                md:before:from-[66.67%]
+                before:to-navy
+                before:to-100%
+                before:-z-10
+                before:pointer-events-none">
+            <div class="relative text-white w-full">
+                <h1 class="font-heading text-page-title leading-tight">
+                    Factory sale on Railroad Street
+                </h1>
+                <p class="font-secondary text-subheading mt-2">
+                    Straight from the smokehouse, a few times a year.
+                </p>
+            </div>
+        </section>
+        <section class="bg-cream flex flex-col items-center justify-center
+                        px-5 sm:px-8 lg:px-10 py-10 md:py-16 lg:py-20">
+            <div class="border border-gray-500 border-t-4 border-t-rust
+                        w-full max-w-250 px-5 sm:px-8 lg:px-10 py-5">
+                <p class="text-card-title text-rust font-secondary">
+                    Next sale
+                </p>
+                <h2 class="text-section font-heading text-navy">
+                    No date yet.
+                </h2>
+                <p class="text-body-fluid">
+                    Sign up below and you'll hear first.<br>
+                    350 Railroad St, Denver, PA 17517
+                </p>
+                <hr class="border-gray-400 my-4">
+                <div class="grid grid-cols-1
+                            sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
+                            gap-4 sm:gap-6">
+                    <div class="flex flex-col gap-1">
+                        <h3 class="text-body-large font-heading text-navy uppercase">
+                            What's on sale
+                        </h3>
+                        <p class="text-body-fluid">
+                            [Products and prices]
+                        </p>
+                    </div>
+                    <div class="border-t sm:border-t-0 sm:border-l border-gray-400"></div>
+                    <div class="flex flex-col gap-1">
+                        <h3 class="text-body-large font-heading text-navy uppercase">
+                            Payment
+                        </h3>
+                        <p class="text-body-fluid">
+                            [Cash/Card]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-navy flex flex-col items-center justify-center py-8 gap-2">
+            <h2 class="font-heading text-white text-section">
+                Get the next date first
+            </h2>
+            <div class="flex w-full gap-5">
+                <form class="flex flex-col md:flex-row justify-center
+                    items-stretch gap-4 w-4/5 md:w-full max-w-180 mx-auto">
+                    <!-- First name -->
+                    <input
+                        type="text"
+                        name="first_name"
+                        aria-label="First name"
+                        autocomplete="given-name"
+                        placeholder="First name"
+                        required
+                        class="w-full md:flex-1 min-w-0 px-4 py-3
+                            bg-cream border border-cream/50
+                            text-body-fluid
+                            focus:outline-none focus:border-cream
+                            transition-colors duration-300"
+                    />
+                    <!-- Email address -->
+                    <input
+                        type="email"
+                        name="email"
+                        aria-label="Email address"
+                        autocomplete="email"
+                        placeholder="Enter your email address"
+                        required
+                        class="w-full md:flex-1 min-w-0 px-4 py-3
+                            bg-cream border border-cream/50
+                            text-body-fluid
+                            focus:outline-none focus:border-cream
+                            transition-colors duration-300"
+                    />
+                    <!-- Submit button -->
+                    <button
+                        type="submit"
+                        class="relative isolate inline-flex items-center justify-center
+                                overflow-hidden border border-rust bg-rust
+                                px-8 py-3 font-secondary font-bold text-body-large
+                                text-cream whitespace-nowrap cursor-pointer
+                                transition-colors duration-300
+                                before:absolute before:inset-0 before:z-0
+                                before:scale-0 before:bg-cream before:content-['']
+                                before:transition-transform before:duration-300
+                                hover:border-cream hover:text-navy
+                                hover:before:scale-100">
+                        <span class="relative z-10">Notify Me &rarr;</span>
+                    </button>
+                </form>    
+            </div>
+            <p class="text-body-large text-white mt-2">
+                One email per sale. No spam.
+            </p>
+        </section>
+        <section class="bg-cream px-6 py-12 md:py-16">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section heading -->
+                <h2 class="font-heading text-navy
+                        text-section mb-8">
+                    Getting here
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2
+                            items-center gap-8 lg:gap-12">
+                    <!-- Map container -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=Denver+Meat+Company+Denver+PA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View Denver Meat Company on Google Maps"
+                    class="relative block overflow-hidden
+                            aspect-video border border-navy/40
+                            bg-parchment">
+                        <!-- Cropped map screenshot -->
+                        <img
+                            src="./assets/Map.png"
+                            alt="Map showing Denver Meat Company on Railroad Street"
+                            class="absolute max-w-none w-[129.73%]
+                                h-auto left-[-11.71%] top-[-20.8%]"
+                        />
+                        <!-- Map preview banner -->
+                        <span class="absolute top-3 left-3 z-10
+                                    bg-cream border border-navy/40
+                                    px-4 py-1.5
+                                    font-body italic text-body-fluid text-navy">
+                            Map preview
+                        </span>
+                        <!-- Source attribution -->
+                        <span class="absolute bottom-0 right-0
+                                    bg-cream/90 px-2 py-1
+                                    text-small-fluid font-body text-charcoal">
+                            Google Maps · Map data &copy; 2026
+                        </span>
+                    </a>
+                    <!-- Location information -->
+                    <div class="md:border-l md:border-navy/30
+                                md:pl-8 lg:pl-10">
+                        <h3 class="font-heading text-navy
+                                text-card-title">
+                            350 Railroad St,
+                            <br>
+                            Denver, PA 17517
+                        </h3>
+                        <p class="font-body text-charcoal text-body-large
+                                leading-relaxed mt-4">
+                            Park [where]. Follow the signs to [entrance].
+                        </p>
+                        <p class="font-body text-charcoal/70 italic
+                                text-body-large mt-3">
+                            Parking and entrance details to be confirmed.
+                        </p>
+                        <!-- Directions button -->
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Denver+Meat+Company+Denver+PA"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-fit relative isolate inline-flex
+                                overflow-hidden border border-rust bg-rust
+                                px-8 py-3 mt-6
+                                font-secondary font-bold text-body-large text-cream
+                                transition-colors duration-300
+                                before:absolute before:inset-0 before:z-0
+                                before:scale-0 before:bg-navy
+                                before:content-['']
+                                before:transition-transform
+                                before:duration-300
+                                hover:border-navy hover:text-cream
+                                hover:before:scale-100">
+                            <span class="relative z-10">
+                                Get directions &rarr;
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-cream px-6 py-12 md:py-16">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-parchment border border-navy/40
+                            px-6 py-8 lg:px-10
+                            flex flex-col lg:flex-row
+                            items-center justify-between gap-6">
+                    <!-- Heading -->
+                    <h2 class="font-heading text-navy
+                            text-section
+                            text-center lg:text-left">
+                        Can't make it?
+                    </h2>
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row
+                                items-stretch justify-center gap-4
+                                w-full lg:w-auto
+                                lg:border-l lg:border-navy/30 lg:pl-8">
+                        <!-- Primary button -->
+                        <a href="/where-to-buy"
+                        class="relative isolate inline-flex
+                                items-center justify-center overflow-hidden
+                                border border-navy bg-navy px-8 py-3
+                                font-secondary text-body-large
+                                text-cream whitespace-nowrap
+                                transition-colors duration-300
+                                before:absolute before:inset-0 before:z-0
+                                before:scale-0 before:bg-rust
+                                before:content-['']
+                                before:transition-transform before:duration-300
+                                hover:border-rust hover:text-cream
+                                hover:before:scale-100">
+                            <span class="relative z-10">
+                                Other places to buy &rarr;
+                            </span>
+                        </a>
+                        <!-- Secondary button -->
+                        <a href="/products"
+                        class="relative isolate inline-flex
+                                items-center justify-center overflow-hidden
+                                border border-navy bg-transparent px-8 py-3
+                                font-secondary text-body-large
+                                text-navy whitespace-nowrap
+                                transition-colors duration-300
+                                before:absolute before:inset-0 before:z-0
+                                before:scale-0 before:bg-navy
+                                before:content-['']
+                                before:transition-transform before:duration-300
+                                hover:text-cream hover:before:scale-100">
+                            <span class="relative z-10">
+                                See the meats &rarr;
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main-layout>
+</body>
+</html>

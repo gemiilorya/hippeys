@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/layout.js" defer></script>
+    <script src="js/head.js" defer></script>
+    <script src="js/recipe-filter.js" defer></script>
+    <title>Recipes</title>
+</head>
+<body>
+    <main-layout>
+        <section class="bg-cream flex flex-col items-center justify-center">
+            <h1 class="font-heading text-navy text-hero">
+                What's for supper
+            </h1>
+            <p class="text-subheading text-rust font-secondary">
+                Easy ways to use Hippey's, from weeknights to game day.
+            </p>
+        </section>
+        <section class="bg-cream px-6 py-8">
+            <div id="recipe-filters"
+                role="group"
+                aria-label="Filter recipes"
+                class="flex flex-wrap justify-center items-center gap-2 md:gap-3">
+                <button data-filter="all" aria-pressed="true">
+                    All
+                </button>
+                <button data-filter="franks" aria-pressed="false">
+                    Franks
+                </button>
+                <button data-filter="ring-bologna" aria-pressed="false">
+                    Ring Bologna
+                </button>
+                <button data-filter="meat-sticks" aria-pressed="false">
+                    Meat Sticks
+                </button>
+                <button data-filter="game-day" aria-pressed="false">
+                    Game Day
+                </button>
+                <button data-filter="weeknight" aria-pressed="false">
+                    Weeknight
+                </button>
+                <button data-filter="boards" aria-pressed="false">
+                    Boards
+                </button>
+                <button data-filter="holidays" aria-pressed="false">
+                    Holidays
+                </button>
+            </div>
+        </section>
+        <section class="bg-cream px-6 pb-16">
+
+            <div id="recipe-grid"
+                class="max-w-7xl mx-auto grid grid-cols-1
+                        sm:grid-cols-2 lg:grid-cols-3
+                        xl:grid-cols-4 gap-6">
+                <!-- BLT Dog -->
+                <article class="recipe-card bg-parchment p-4"
+                        data-category="franks game-day weeknight">
+                    <img src="images/blt-dog.jpg"
+                        alt="BLT Dog"
+                        class="w-full aspect-video object-cover">
+                    <h3 class="font-heading text-xl text-navy mt-4">
+                        BLT Dog
+                    </h3>
+                    <p class="font-body text-lg text-charcoal mt-2">
+                        <!-- Insert recipe description -->
+                    </p>
+                    <a href="/products/franks"
+                    class="inline-block bg-rust text-cream
+                            font-secondary font-bold px-4 py-2 mt-4">
+                        Franks &rarr;
+                    </a>
+                </article>
+                <!-- Ring Bologna Stuffed Peppers -->
+                <article class="recipe-card bg-parchment p-4"
+                        data-category="ring-bologna weeknight">
+                    <img src="images/stuffed-peppers.jpg"
+                        alt="Ring Bologna Stuffed Peppers"
+                        class="w-full aspect-video object-cover">
+                    <h3 class="font-heading text-xl text-navy mt-4">
+                        Ring Bologna Stuffed Peppers
+                    </h3>
+                    <p class="font-body text-lg text-charcoal mt-2">
+                        <!-- Insert recipe description -->
+                    </p>
+                    <a href="/products/ring-bologna"
+                    class="inline-block bg-rust text-cream
+                            font-secondary font-bold px-4 py-2 mt-4">
+                        Ring Bologna &rarr;
+                    </a>
+                </article>
+            </div>
+            <!-- Empty results message -->
+            <div id="no-recipes" role="status"
+                class="hidden text-center py-16">
+                <h3 class="font-heading text-2xl text-navy">
+                    Nothing cooking here yet.
+                </h3>
+                <p class="font-body text-lg text-charcoal mt-2">
+                    Check back soon for more recipe ideas.
+                </p>
+            </div>
+        </section>
+        <section class="bg-parchment flex flex-col items-center justify-center py-20 gap-10">
+            <h3 class="font-heading text-section text-navy">
+                Get all our recipes in one place
+            </h3>
+            <a
+                href="/wp-content/uploads/2023/09/Free-Recipes-Hippeys.pdf"
+                class="w-fit relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-body-large text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
+                >
+                <span class="relative z-10">Download the free recipe PDF</span>
+            </a>
+        </section>
+        <section class="bg-cream flex items-center justify-center py-5 gap-10">
+            <div class="flex flex-col">
+                <p class="text-body-large">
+                    Made something good with Hippey's?
+                </p>
+                <div class="flex items-center gap-2">
+                    <p class="text-body-large">
+                        Tag us with
+                    </p>
+                    <p class="text-card-title font-secondary text-rust font-bold">#ILoveHippeys</p>
+                </div>
+            </div>
+            <a
+                href="/wp-content/uploads/2023/09/Free-Recipes-Hippeys.pdf"
+                class="w-fit relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-body-large text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
+                >
+                <span class="relative z-10">Where to buy</span>
+            </a>
+        </section>
+    </main-layout>
+</body>
+</html>

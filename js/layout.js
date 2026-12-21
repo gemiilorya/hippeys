@@ -4,36 +4,141 @@ class MainLayout extends HTMLElement {
 
         this.innerHTML = `
             <header>
-                <nav id="navbar" class="top-0 left-0 z-50 w-full bg-parchment transition-colors duration-300 ease-in-out flex flex-col items-center justify-center gap-2 md:gap-3">
-                    <div class="w-full max-w-275 flex font-secondary text-xs md:text-xl items-center justify-center text-center gap-3 md:gap-5 py-3">
-                        <h4>Call 717-336-6577</h4>
-                        <h4 class="hover:text-rust uppercase">Contact</h4>
+                <nav id="navbar" class="relative z-50 w-full bg-parchment
+                                    transition-colors duration-300 ease-in-out
+                                    flex flex-col items-center justify-center">
+                    <!-- Contact bar -->
+                    <div class="w-full max-w-275 px-4
+                                flex flex-wrap items-center justify-center
+                                font-secondary text-small-fluid text-center
+                                gap-x-5 gap-y-2 py-3">
+                        <a href="tel:+17173366577"
+                        class="hover:text-rust transition-colors duration-300">
+                            Call 717-336-6577
+                        </a>
+                        <a href="./contact.html"
+                        class="uppercase hover:text-rust transition-colors duration-300">
+                            Contact
+                        </a>
                     </div>
-                    <a href="/" class="w-50 md:w-65 max-w-[70vw]">
-                        <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png" alt="Denver Meat Co. — Hippey's">
+                    <!-- Logo -->
+                    <a href="/" class="block w-[clamp(160px,22vw,260px)] max-w-[65vw] my-2">
+                        <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png"
+                            alt="Denver Meat Co. — Hippey's"
+                            class="w-full h-auto">
                     </a>
-                    <div class="mobile-nav-links flex items-center justify-center text-sm md:*:text-xl font-secondary uppercase gap-3 md:gap-5 mx-auto w-[90%] min-w-0 mb-5">
-                        <div class="menu flex text-center gap-5">
-                            <a href="./index.html" class="hover:text-rust">
-                                <h3>Our Story</h3>
+                    <!-- Desktop navigation -->
+                    <div class="hidden md:flex items-stretch
+                                w-[95%] lg:w-[85%] xl:w-[75%] 2xl:w-[70%]
+                                mx-auto mt-3 mb-5
+                                border-y border-navy
+                                font-secondary text-nav-fluid text-navy uppercase">
+                        <!-- Navigation links -->
+                        <div class="flex flex-1 min-w-0 flex-wrap
+                                    items-center justify-evenly gap-x-3 gap-y-2 px-3 py-4">
+                            <a href="./index.html"
+                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
+                                Our Story
                             </a>
-                            <a href="./how-we-make-it.html" class="hover:text-rust">
-                                <h3>How We Make It</h3>
+                            <a href="./how-we-make-it.html"
+                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
+                                How We Make It
                             </a>
-                            <a href="./our-meats.html" class="hover:text-rust">
-                                <h3>Our Meats</h3>
+                            <a href="./our-meats.html"
+                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
+                                Our Meats
                             </a>
-                            <a href="./recipes.html" class="hover:text-rust">
-                                <h3>Recipes</h3>
+                            <a href="./recipes.html"
+                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
+                                Recipes
                             </a>
-                            <a href="./for-retailers.html" class="hover:text-rust">
-                                <h3>For Retailers</h3>
+                            <a href="./for-retailers.html"
+                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
+                                For Retailers
                             </a>
                         </div>
-                        <a href="" class="w-fit relative isolate flex overflow-hidden border border-navy bg-navy px-2 py-4 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-navy hover:before:scale-100">
+                        <!-- Where to Buy button -->
+                        <a href="./where-to-buy.html"
+                        class="relative isolate inline-flex shrink-0
+                                items-center justify-center overflow-hidden
+                                border border-navy bg-navy
+                                px-3 lg:px-6 xl:px-8 py-4
+                                font-secondary text-button-fluid text-cream
+                                whitespace-nowrap transition-colors duration-300
+                                before:absolute before:inset-0 before:z-0
+                                before:scale-0 before:bg-cream before:content-['']
+                                before:transition-transform before:duration-300
+                                hover:text-navy hover:before:scale-100">
                             <span class="relative z-10">Where to Buy</span>
                         </a>
                     </div>
+                    <!-- Mobile and split-screen navigation -->
+                    <details class="group md:hidden w-full mt-3 border-t border-navy/20">
+                        <!-- Mobile menu toggle -->
+                        <summary class="flex items-center justify-between
+                                        w-full px-6 py-4 cursor-pointer
+                                        list-none [&::-webkit-details-marker]:hidden
+                                        font-secondary text-nav-fluid text-navy uppercase">
+                            <span>Menu</span>
+                            <!-- Animated hamburger icon -->
+                            <span class="relative block w-6 h-5" aria-hidden="true">
+                                <span class="absolute left-0 top-0 w-full h-0.5 bg-navy
+                                            transition-all duration-300
+                                            group-open:top-2 group-open:rotate-45">
+                                </span>
+                                <span class="absolute left-0 top-2 w-full h-0.5 bg-navy
+                                            transition-opacity duration-300
+                                            group-open:opacity-0">
+                                </span>
+                                <span class="absolute left-0 top-4 w-full h-0.5 bg-navy
+                                            transition-all duration-300
+                                            group-open:top-2 group-open:-rotate-45">
+                                </span>
+                            </span>
+                        </summary>
+                        <!-- Mobile navigation links -->
+                        <div class="bg-parchment border-t border-navy/20
+                                    flex flex-col items-stretch
+                                    px-6 pb-6 font-secondary text-nav-fluid text-navy uppercase">
+                            <a href="./index.html"
+                            class="py-3 border-b border-navy/15
+                                    hover:text-rust transition-colors duration-300">
+                                Our Story
+                            </a>
+                            <a href="./how-we-make-it.html"
+                            class="py-3 border-b border-navy/15
+                                    hover:text-rust transition-colors duration-300">
+                                How We Make It
+                            </a>
+                            <a href="./our-meats.html"
+                            class="py-3 border-b border-navy/15
+                                    hover:text-rust transition-colors duration-300">
+                                Our Meats
+                            </a>
+                            <a href="./recipes.html"
+                            class="py-3 border-b border-navy/15
+                                    hover:text-rust transition-colors duration-300">
+                                Recipes
+                            </a>
+                            <a href="./for-retailers.html"
+                            class="py-3 border-b border-navy/15
+                                    hover:text-rust transition-colors duration-300">
+                                For Retailers
+                            </a>
+                            <!-- Mobile CTA -->
+                            <a href="./where-to-buy.html"
+                            class="w-full relative isolate inline-flex items-center justify-center
+                                    overflow-hidden border border-navy bg-navy
+                                    px-6 py-3 mt-5 font-secondary text-button-fluid text-cream
+                                    transition-colors duration-300
+                                    before:absolute before:inset-0 before:z-0
+                                    before:scale-0 before:bg-cream before:content-['']
+                                    before:transition-transform before:duration-300
+                                    hover:text-navy hover:before:scale-100">
+                                <span class="relative z-10">Where to Buy</span>
+                            </a>
+                        </div>
+                    </details>
                 </nav>
             </header>
             <main class="flex-1">
@@ -153,11 +258,17 @@ class MainLayout extends HTMLElement {
                                 />
                                 <button
                                     type="submit"
-                                    class="bg-rust text-cream px-6 py-3
-                                        font-secondary font-bold text-lg
-                                        whitespace-nowrap cursor-pointer
-                                        hover:bg-navy transition-colors duration-200">
-                                    Notify Me &rarr;
+                                    class="relative isolate inline-flex items-center justify-center
+                                            overflow-hidden border border-rust bg-rust
+                                            px-8 py-3 font-secondary font-bold text-xl
+                                            text-cream whitespace-nowrap cursor-pointer
+                                            transition-colors duration-300
+                                            before:absolute before:inset-0 before:z-0
+                                            before:scale-0 before:bg-navy before:content-['']
+                                            before:transition-transform before:duration-300
+                                            hover:border-navy hover:text-cream
+                                            hover:before:scale-100">
+                                    <span class="relative z-10">Notify Me &rarr;</span>
                                 </button>
                             </form>
 
