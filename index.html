@@ -9,6 +9,8 @@
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
     <link rel="preload" as="image" href="./assets/photos/main-ring.webp" fetchpriority="high">
     <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/reviews.js" type="module"></script>
     <title>Denver Meat Co.</title>
@@ -17,7 +19,7 @@
     <main-layout class="flex flex-1 flex-col">
         <section id="hero" class="bg-cream overflow-x-clip">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 py-8 lg:py-10 grid md:grid-cols-[1fr_1.1fr] xl:grid-cols-[1.1fr_1fr] items-center gap-x-6 gap-y-10">
-                <div class="flex flex-col items-start gap-4 lg:gap-6">
+                <div class="rise flex flex-col items-start gap-4 lg:gap-6">
                     <p class="eyebrow">Railroad Street, Denver, PA</p>
                     <h1 class="text-display md:max-xl:text-title leading-none text-navy font-heading">Smoked <br>with wood. <br>Made in <br>Denver, PA.</h1>
                     <p class="text-subhead italic max-w-[34ch] text-balance">Ring bologna, franks and meat sticks. Same recipe, same building since 1969.</p>
