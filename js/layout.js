@@ -219,10 +219,11 @@ class MainLayout extends HTMLElement {
         `;
 
         // Mark the current page in both navigations
-        const page = location.pathname.split("/").pop() || "index.html";
+        // Cloudflare serves pages without ".html", so compare names without it
+        const page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
 
         this.querySelectorAll("header a").forEach(link => {
-            if (link.getAttribute("href") === `./${page}`) {
+            if (link.getAttribute("href") === `./${page}.html`) {
                 link.setAttribute("aria-current", "page");
             }
         });
