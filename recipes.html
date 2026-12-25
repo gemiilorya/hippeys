@@ -10,8 +10,8 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-cream flex flex-col items-center justify-center">
-            <h1 class="font-heading text-navy text-hero">
+        <section class="bg-cream flex flex-col items-center justify-center px-6 pt-8 md:pt-0 text-center">
+            <h1 class="font-heading text-navy text-hero leading-[1.1] md:leading-normal">
                 What's for supper
             </h1>
             <p class="text-subheading text-rust font-secondary">
@@ -67,9 +67,9 @@
                     <p class="font-body text-lg text-charcoal mt-2">
                         <!-- Insert recipe description -->
                     </p>
-                    <a href="/products/franks"
+                    <a href="./franks.html"
                     class="inline-block bg-rust text-cream
-                            font-secondary font-bold px-4 py-2 mt-4">
+                            font-secondary font-bold px-4 py-2.5 mt-4">
                         Franks &rarr;
                     </a>
                 </article>
@@ -85,9 +85,9 @@
                     <p class="font-body text-lg text-charcoal mt-2">
                         <!-- Insert recipe description -->
                     </p>
-                    <a href="/products/ring-bologna"
+                    <a href="./ring-bologna.html"
                     class="inline-block bg-rust text-cream
-                            font-secondary font-bold px-4 py-2 mt-4">
+                            font-secondary font-bold px-4 py-2.5 mt-4">
                         Ring Bologna &rarr;
                     </a>
                 </article>
@@ -103,23 +103,22 @@
                 </p>
             </div>
         </section>
-        <section class="bg-parchment flex flex-col items-center justify-center py-20 gap-10">
+        <section class="bg-parchment flex flex-col items-center justify-center py-14 md:py-20 px-6 gap-8 md:gap-10 text-center">
             <h3 class="font-heading text-section text-navy">
                 Get all our recipes in one place
             </h3>
             <a
-                href="/wp-content/uploads/2023/09/Free-Recipes-Hippeys.pdf"
-                class="w-fit relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-body-large text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                >
-                <span class="relative z-10">Download the free recipe PDF</span>
+                href="https://denvermeats.com/wp-content/uploads/2023/09/Free-Recipes-Hippeys.pdf"
+                class="btn btn-accent">
+                <span>Download the free recipe PDF</span>
             </a>
         </section>
-        <section class="bg-cream flex items-center justify-center py-5 gap-10">
+        <section class="bg-cream flex items-center flex-col sm:flex-row justify-center py-8 md:py-5 px-6 gap-5 md:gap-10">
             <div class="flex flex-col">
                 <p class="text-body-large">
                     Made something good with Hippey's?
                 </p>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-x-2">
                     <p class="text-body-large">
                         Tag us with
                     </p>
@@ -127,10 +126,9 @@
                 </div>
             </div>
             <a
-                href="/wp-content/uploads/2023/09/Free-Recipes-Hippeys.pdf"
-                class="w-fit relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-body-large text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                >
-                <span class="relative z-10">Where to buy</span>
+                href="./where-to-buy.html"
+                class="btn btn-accent">
+                <span>Where to buy</span>
             </a>
         </section>
     </main-layout>

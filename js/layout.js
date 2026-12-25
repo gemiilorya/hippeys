@@ -11,13 +11,13 @@ class MainLayout extends HTMLElement {
                     <div class="w-full max-w-275 px-4
                                 flex flex-wrap items-center justify-center
                                 font-secondary text-small-fluid text-center
-                                gap-x-5 gap-y-2 py-3">
-                        <a href="tel:+17173366577" class="nav-link py-1">Call 717-336-6577</a>
-                        <a href="#contact" class="nav-link py-1 uppercase tracking-wider">Contact</a>
+                                gap-x-5 pointer-fine:py-3">
+                        <a href="tel:+17173366577" class="nav-link inline-flex items-center pointer-coarse:min-h-11">Call 717-336-6577</a>
+                        <a href="#contact" class="nav-link inline-flex items-center pointer-coarse:min-h-11 uppercase tracking-wider">Contact</a>
                     </div>
                     <!-- Logo -->
-                    <a href="./index.html" class="block w-[clamp(160px,22vw,260px)] max-w-[65vw] my-2">
-                        <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png"
+                    <a href="./index.html" class="block w-[clamp(140px,22vw,260px)] max-w-[65vw] my-1 md:my-2">
+                        <img src="./assets/photos/logo.webp"
                             alt="Denver Meat Co. — Hippey's"
                             width="1842" height="854"
                             class="w-full h-auto">
@@ -44,13 +44,13 @@ class MainLayout extends HTMLElement {
                         </a>
                     </nav>
                     <!-- Phone bar: menu button and main action -->
-                    <div class="md:hidden w-full mt-3 px-6 py-3
+                    <div class="md:hidden w-full mt-2 px-6 py-2
                                 border-t border-navy/20
-                                flex items-center justify-between gap-4
+                                flex flex-wrap items-center justify-between gap-x-3 gap-y-2
                                 font-secondary text-navy uppercase tracking-wider">
                         <button type="button" id="menu-open"
                             aria-haspopup="dialog" aria-controls="menu"
-                            class="inline-flex items-center gap-3 min-h-12 pe-3
+                            class="inline-flex items-center gap-2 min-h-12 pe-1
                                 text-base uppercase tracking-wider cursor-pointer">
                             <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor"
@@ -59,7 +59,7 @@ class MainLayout extends HTMLElement {
                             </svg>
                             Menu
                         </button>
-                        <a href="./where-to-buy.html" class="btn btn-nav min-h-12 px-5 py-2 text-base">
+                        <a href="./where-to-buy.html" class="btn btn-nav min-h-12 px-4 py-2 text-base">
                             <span>Where to Buy</span>
                         </a>
                     </div>
@@ -70,7 +70,7 @@ class MainLayout extends HTMLElement {
                     <div class="min-h-full flex flex-col px-6 pt-4 pb-8">
                         <div class="flex items-center justify-between gap-4">
                             <a href="./index.html" class="w-32 shrink-0">
-                                <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png"
+                                <img src="./assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
                                     width="1842" height="854"
                                     class="w-full h-auto">
@@ -119,7 +119,7 @@ class MainLayout extends HTMLElement {
                         <!-- Brand statement -->
                         <div class="flex flex-col items-start gap-3">
                             <a href="./index.html" class="w-35 md:w-50 max-w-[70vw]">
-                                <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png"
+                                <img src="./assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
                                     width="1842" height="854" loading="lazy"
                                     class="w-full h-auto">
@@ -133,8 +133,8 @@ class MainLayout extends HTMLElement {
                             <address class="flex flex-col gap-3 text-lg not-italic">
                                 <p>350 Railroad St.<br>Denver, PA 17517</p>
                                 <p>
-                                    <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br>
-                                    <a href="mailto:matt@hippeysmeats.com" class="footer-link">matt@hippeysmeats.com</a>
+                                    <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br class="pointer-coarse:hidden">
+                                    <a href="mailto:matt@hippeysmeats.com" class="footer-link wrap-anywhere">matt@hippeysmeats.com</a>
                                 </p>
                             </address>
                         </div>
@@ -210,7 +210,7 @@ class MainLayout extends HTMLElement {
                     <div class="mt-8 flex flex-col sm:flex-row
                                 justify-between items-center gap-4">
                         <p>© 2026 Denver Meat Co.</p>
-                        <a href="https://facebook.com/HippeysMeats" class="footer-link py-1">Facebook</a>
+                        <a href="https://facebook.com/HippeysMeats" class="footer-link">Facebook</a>
                         <p class="font-secondary text-xl text-rust-light font-bold">#ILoveHippeys</p>
                     </div>
 

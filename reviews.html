@@ -10,30 +10,28 @@
 </head>
 <body>
     <main-layout>
-        <section id="header" class="bg-cream flex flex-col py-20 items-center justify-center gap-10 md:gap-20">
-            <h1 class="text-4xl md:text-7xl font-heading text-navy text-center px-3 md:px-50">
+        <section id="header" class="bg-cream flex flex-col py-12 md:py-20 px-6 md:px-0 items-center justify-center gap-6 md:gap-20">
+            <h1 class="text-4xl md:text-7xl font-heading text-navy text-center px-6 lg:px-50">
                 What people say about Hippey's
             </h1>
-            <p class="text-[15px] md:text-xl text-center text-rust font-secondary">
+            <p class="text-base md:text-xl text-center text-rust font-secondary">
                 Fifty-seven years of ring bologna, franks and meat sticks, and the reviews to match.
             </p>    
         </section>
-        <section class="bg-parchment flex flex-col py-20 items-center justify-center gap-10">
-            <p class="text-[15px] md:text-xl text-center text-rust font-secondary uppercase">Customer Reviews</p>
+        <section class="bg-parchment flex flex-col py-14 md:py-20 px-6 items-center justify-center gap-6 md:gap-10">
+            <p class="text-base md:text-xl text-center text-rust font-secondary uppercase">Customer Reviews</p>
             <h1 class="text-4xl md:text-7xl text-navy font-heading text-center">Good meat. Good words.</h1>
                 <div id="rating-summary"></div>
-                <div class="flex justify-center gap-4">
+                <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
                     <a
-                        href=""
-                        class="relative isolate flex overflow-hidden border border-navy bg-navy px-8 py-3 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-navy hover:before:scale-100"
-                        >
-                        <span class="relative z-10">Leave a Google review</span>
+                        href="https://www.google.com/search?q=denver+meat+company#lrd=0x89c613a61ac28e4b:0x1c4df1a096ba1e7f,3"
+                        class="btn btn-nav">
+                        <span>Leave a Google review</span>
                     </a>
                     <a
                         href="https://facebook.com/HippeysMeats"
-                        class="relative isolate overflow-hidden border border-white bg-white px-8 py-3 font-secondary text-xs text-navy transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                        >
-                        <span class="relative z-10">Review us on Facebook</span>
+                        class="btn btn-secondary">
+                        <span>Review us on Facebook</span>
                     </a>
                 </div>
         </section>          
@@ -43,7 +41,7 @@
                         md:text-5xl text-center mb-5">
                     What our customers say.
                 </h2>
-                <p class="font-secondary text-sm
+                <p class="font-secondary text-base
                         text-rust text-center mb-5">
                     Swipe or drag to explore reviews
                 </p>
@@ -61,25 +59,23 @@
                 </div>
             </div>
         </section>
-        <section class="bg-parchment py-20 flex flex-col items-center justify-center text-center gap-10">
+        <section class="bg-parchment py-14 md:py-20 px-6 flex flex-col items-center justify-center text-center gap-6 md:gap-10">
             <h2 class="font-heading text-navy text-4xl md:text-5xl">
                 Got a Hippey's story?
             </h2>
-            <p class="text-[15px] md:text-xl">
+            <p class="text-base md:text-xl">
                 Post it with #ILoveHippeys and we might share it.
             </p>
-            <div class="flex text-xs md:text-xl gap-5 md:gap-15">
+            <div class="flex flex-col sm:flex-row gap-4 md:gap-15 w-full sm:w-auto">
                 <a
-                    href=""
-                    class="relative isolate flex overflow-hidden border border-navy bg-navy px-8 py-3 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-navy hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Try our meats</span>
+                    href="./products.html"
+                    class="btn btn-nav">
+                    <span>Try our meats</span>
                 </a>
                 <a
-                    href=""
-                    class="relative isolate overflow-hidden border border-white bg-white px-8 py-3 font-secondary text-xs text-navy transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Where to buy</span>
+                    href="./where-to-buy.html"
+                    class="btn btn-secondary">
+                    <span>Where to buy</span>
                 </a>
             </div>
         </section>
