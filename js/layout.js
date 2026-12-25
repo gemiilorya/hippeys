@@ -23,6 +23,7 @@ class MainLayout extends HTMLElement {
                         <a href="./products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
                         <a href="./how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
                         <a href="./our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
+                        <a href="./reviews.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Reviews</a>
                         <a href="./wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
                         <a href="#contact" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
                     </nav>
@@ -71,6 +72,7 @@ class MainLayout extends HTMLElement {
                         <a href="./products.html" class="curtain-link">Our Meats</a>
                         <a href="./how-we-make-it.html" class="curtain-link">How We Make It</a>
                         <a href="./our-story.html" class="curtain-link">Our Story</a>
+                        <a href="./reviews.html" class="curtain-link">Reviews</a>
                         <a href="./wholesale.html" class="curtain-link">For Retailers</a>
                         </nav>
                         <div class="flex flex-col gap-3">
@@ -88,6 +90,8 @@ class MainLayout extends HTMLElement {
             <main id="main" tabindex="-1" class="flex-1 outline-none">
             ${pageContent}
             </main>
+            <!-- Reserved for the WordPress blog: js/blog.js -->
+            <latest-posts></latest-posts>
             ${window.hotDogStage?.() ?? ""}
             <footer class="bg-navy text-parchment font-body">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 md:pt-10 pb-6">
@@ -198,3 +202,4 @@ ${hasOwnForm ? "" : `
 }
 
 customElements.define('main-layout', MainLayout);
+import("./blog.js");

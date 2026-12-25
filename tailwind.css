@@ -1541,6 +1541,9 @@
     .md\:mt-0 {
       margin-top: 0px;
     }
+    .md\:mb-6 {
+      margin-bottom: calc(var(--spacing) * 6);
+    }
     .md\:block {
       display: block;
     }
@@ -1979,6 +1982,207 @@
   }
   .\[\&\>span\]\:hidden > span {
     display: none;
+  }
+}
+@layer components {
+  .google-reviews {
+    height: calc(var(--spacing) * 120);
+    width: 100%;
+    max-width: calc(var(--spacing) * 100);
+    flex-shrink: 0;
+    background-color: var(--color-white);
+  }
+  .google-reviews-home {
+    height: calc(var(--spacing) * 88);
+    @media (width >= 48rem) {
+      flex: 1;
+    }
+    @media (width >= 48rem) {
+      flex-shrink: 1;
+    }
+    @media (width >= 64rem) {
+      max-width: calc(var(--spacing) * 136);
+    }
+  }
+  .google-reviews gmp-place-details {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+    border-color: color-mix(in srgb, #0F2240 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-navy) 20%, transparent);
+    }
+    height: 100%;
+    color-scheme: light;
+    background-color: #fff;
+    --gmp-mat-font-family: var(--font-body);
+    --gmp-mat-color-primary: var(--color-navy);
+    --gmp-star-rating-color: var(--color-rust);
+    --gmp-mat-color-secondary-container: var(--color-parchment);
+    --gmp-mat-color-on-secondary-container: var(--color-navy);
+    --gmp-button-border-radius: 0;
+  }
+  facebook-phone {
+    position: relative;
+    margin-top: 92px;
+    display: block;
+    height: 580px;
+    width: 300px;
+    flex-shrink: 0;
+    border-radius: 40px;
+    background-color: var(--color-navy);
+    padding: 10px;
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .phone-screen {
+    position: relative;
+    height: 560px;
+    width: 280px;
+    overflow: hidden;
+    border-radius: 30px;
+    background-color: var(--color-white);
+  }
+  .phone-screen a {
+    position: absolute;
+    inset: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 6);
+    text-align: center;
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-navy);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+  .phone-screen img {
+    height: auto;
+    width: calc(var(--spacing) * 40);
+  }
+  .phone-screen iframe {
+    position: relative;
+    display: block;
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+  }
+  .phone-dog {
+    position: absolute;
+    bottom: calc(100% - 3px);
+    left: 70px;
+  }
+  .phone-dog .hd {
+    height: auto;
+    width: 140px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-wait .phone-dog {
+      opacity: 0;
+    }
+    .phone-land {
+      animation: phone-dip 520ms 330ms ease-out;
+    }
+    .phone-land .phone-dog {
+      animation: phone-drop 420ms cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
+    }
+  }
+}
+@keyframes phone-drop {
+  from {
+    transform: translate(60px, -170px) rotate(38deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes phone-dip {
+  25% {
+    transform: translateY(12px) rotate(1.2deg);
+  }
+  60% {
+    transform: translateY(-4px) rotate(-0.4deg);
+  }
+}
+@layer components {
+  .posts {
+    display: grid;
+    gap: calc(var(--spacing) * 4);
+    :is(& > *) {
+      min-width: 0px;
+    }
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (width >= 48rem) {
+      gap: calc(var(--spacing) * 6);
+    }
+  }
+  .post {
+    display: grid;
+    grid-template-columns: min(6.5rem, 32%) minmax(0,1fr);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: color-mix(in srgb, #2A2622 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-charcoal) 20%, transparent);
+    }
+    background-color: var(--color-white);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-rust);
+      }
+    }
+    @media (width >= 48rem) {
+      display: flex;
+    }
+    @media (width >= 48rem) {
+      flex-direction: column;
+    }
+  }
+  .post img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    @media (width >= 48rem) {
+      aspect-ratio: 3/2;
+    }
+    @media (width >= 48rem) {
+      height: auto;
+    }
+  }
+  .post-text {
+    grid-column-start: 2;
+    display: flex;
+    min-width: 0px;
+    flex-direction: column;
+    gap: var(--spacing);
+    padding: calc(var(--spacing) * 4);
+    overflow-wrap: break-word;
+  }
+  .post-title {
+    display: block;
+    font-family: var(--font-secondary);
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+    color: var(--color-navy);
+    text-decoration-color: var(--color-rust);
+    text-underline-offset: 4px;
+  }
+  .post:hover .post-title {
+    text-decoration-line: underline;
   }
 }
 @font-face {
@@ -4493,87 +4697,6 @@ body {
   }
   :is(.rack, .crew, .carry, .arch, .road, .hd-stage, .scroll) img {
     outline: none;
-  }
-  .google-reviews {
-    height: calc(var(--spacing) * 120);
-    width: 100%;
-    max-width: calc(var(--spacing) * 100);
-    flex-shrink: 0;
-    background-color: var(--color-white);
-  }
-  .google-reviews-home {
-    height: calc(var(--spacing) * 88);
-    @media (width >= 48rem) {
-      flex: 1;
-    }
-    @media (width >= 48rem) {
-      flex-shrink: 1;
-    }
-    @media (width >= 64rem) {
-      max-width: calc(var(--spacing) * 136);
-    }
-  }
-  .google-reviews gmp-place-details {
-    display: block;
-    width: 100%;
-    border-radius: 0;
-    border-color: color-mix(in srgb, #0F2240 20%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-navy) 20%, transparent);
-    }
-    height: 100%;
-    color-scheme: light;
-    background-color: #fff;
-    --gmp-mat-font-family: var(--font-body);
-    --gmp-mat-color-primary: var(--color-navy);
-    --gmp-star-rating-color: var(--color-rust);
-    --gmp-mat-color-secondary-container: var(--color-parchment);
-    --gmp-mat-color-on-secondary-container: var(--color-navy);
-    --gmp-button-border-radius: 0;
-  }
-  .phone {
-    flex-shrink: 0;
-    border-radius: 2.5rem;
-    background-color: var(--color-navy);
-    padding: calc(var(--spacing) * 2.5);
-    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .phone-screen {
-    position: relative;
-    height: calc(var(--spacing) * 125);
-    width: calc(var(--spacing) * 70);
-    overflow: hidden;
-    border-radius: 1.9rem;
-    background-color: var(--color-white);
-  }
-  .phone-screen a {
-    position: absolute;
-    inset: 0px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: calc(var(--spacing) * 4);
-    padding: calc(var(--spacing) * 6);
-    text-align: center;
-    font-size: var(--text-body);
-    line-height: var(--tw-leading, var(--text-body--line-height));
-    --tw-font-weight: var(--font-weight-bold);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-navy);
-    text-decoration-line: underline;
-    text-underline-offset: 4px;
-  }
-  .phone-screen img {
-    height: auto;
-    width: calc(var(--spacing) * 40);
-  }
-  .phone-screen iframe {
-    position: relative;
-    display: block;
-    border-style: var(--tw-border-style);
-    border-width: 0px;
   }
   .print {
     position: relative;

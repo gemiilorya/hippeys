@@ -15,6 +15,7 @@
     <script src="js/motion.js" type="module"></script>
     <script src="js/store-map.js" type="module"></script>
     <script src="js/google-reviews.js" type="module"></script>
+    <script src="js/facebook-phone.js" type="module"></script>
     <title>Denver Meat Co.</title>
 </head>
 <body class="min-h-screen">
@@ -201,17 +202,8 @@
                     <p class="text-body">Hot dogs, new flavors and factory sale dates, straight from Railroad Street.</p>
                     <a href="https://www.facebook.com/HippeysMeats" class="btn btn-nav mt-2"><span>See our latest posts</span></a>
                 </div>
-                <!-- Facebook's own page feed in a phone. The link behind it shows if Facebook is blocked -->
-                <div class="phone">
-                    <div class="phone-screen">
-                        <a href="https://www.facebook.com/HippeysMeats" tabindex="-1" aria-hidden="true">
-                            <img src="./assets/photos/logo.webp" alt="" width="1842" height="854" loading="lazy">
-                            Open Hippey’s on Facebook
-                        </a>
-                        <iframe title="Latest posts from Hippey’s Facebook page" loading="lazy" width="280" height="500"
-                            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FHippeysMeats&amp;tabs=timeline&amp;width=280&amp;height=500&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false"></iframe>
-                    </div>
-                </div>
+                <!-- Filled in by js/facebook-phone.js -->
+                <facebook-phone page="HippeysMeats"></facebook-phone>
             </div>
         </section>
         <section id="retailers" class="bg-parchment py-6">
