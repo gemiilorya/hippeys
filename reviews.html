@@ -12,42 +12,45 @@
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/reviews.js" type="module"></script>
+    <script src="js/google-reviews.js" type="module"></script>
     <title>Reviews</title>
 </head>
 <body>
     <main-layout>
-        <section id="header" class="bg-cream flex flex-col py-12 md:py-20 px-6 md:px-0 items-center justify-center gap-6 md:gap-20">
-            <h1 class="text-title font-heading text-navy text-center px-6 lg:px-50">
-                What people say about Hippey's
-            </h1>
-            <p class="text-body text-center text-charcoal">
-                Fifty-seven years of ring bologna, franks and meat sticks, and the reviews to match.
-            </p>    
-        </section>
-        <section class="bg-parchment flex flex-col py-14 md:py-20 px-6 items-center justify-center gap-6 md:gap-10">
-            <p class="text-body text-center text-rust font-secondary font-bold uppercase tracking-wider">Customer Reviews</p>
-            <h1 class="text-title text-navy font-heading text-center">Good meat. Good words.</h1>
-                <!-- <div id="rating-summary"></div> goes back here once data/rating.json holds the real Google score -->
-                <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
-                    <a
-                        href="https://www.google.com/search?q=denver+meat+company#lrd=0x89c613a61ac28e4b:0x1c4df1a096ba1e7f,3"
-                        class="btn btn-nav">
-                        <span>Leave a Google review</span>
-                    </a>
-                    <a
-                        href="https://facebook.com/HippeysMeats"
-                        class="btn btn-secondary">
-                        <span>Review us on Facebook</span>
-                    </a>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 max-w-6xl mx-auto">
+                <div class="flex flex-col items-center gap-5 text-center min-w-0 max-w-xl">
+                    <h1 class="text-title text-navy font-heading">Good meat. Good words.</h1>
+                    <p class="text-body">
+                        Fifty-seven years of ring bologna, franks and meat sticks, and the reviews to match.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto mt-2">
+                        <a
+                            href="https://www.google.com/search?q=denver+meat+company#lrd=0x89c613a61ac28e4b:0x1c4df1a096ba1e7f,3"
+                            class="btn btn-nav">
+                            <span>Leave a Google review</span>
+                        </a>
+                        <a
+                            href="https://facebook.com/HippeysMeats"
+                            class="btn btn-secondary">
+                            <span>Review us on Facebook</span>
+                        </a>
+                    </div>
                 </div>
-        </section>          
-        <section class="bg-cream py-20 px-6">
+                <!-- Google reviews: data-key is a test key (100 views a day). Before launch, swap in a key limited to this website. See js/google-reviews.js -->
+                <div id="google-reviews" class="google-reviews" hidden
+                    role="region" aria-label="Google reviews"
+                    data-key="AIzaSyCDUfma3DBZgJtwhqS6Zyq7SXyGHpTa7E8"
+                    data-place="ChIJS47CGqYTxokRfx66lqDxTRw"></div>
+            </div>
+        </section>
+        <section class="bg-cream py-12 md:py-16 px-6">
             <div class="max-w-7xl mx-auto">
                 <h2 class="font-heading text-navy text-headline
                         text-center mb-5">
                     What our customers say.
                 </h2>
-                <p class="font-secondary text-small
+                <p class="md:hidden font-secondary text-small
                         text-charcoal text-center mb-5">
                     Swipe or drag to explore reviews
                 </p>
@@ -55,7 +58,7 @@
                     id="review-grid"
                     tabindex="0"
                     aria-label="Customer reviews"
-                    class="flex gap-6 overflow-x-auto
+                    class="flex justify-center-safe gap-6 overflow-x-auto
                         snap-x snap-mandatory
                         cursor-grab select-none
                         scrollbar-none
