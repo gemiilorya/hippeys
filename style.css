@@ -49,6 +49,8 @@ body {
 
     h1, h2, h3 {
         text-wrap: balance;
+        max-width: 100%;
+        overflow-wrap: break-word; /* very large text on narrow phones */
     }
 
     p {
@@ -186,7 +188,8 @@ body {
     }
 
     .footer-link {
-        @apply underline-offset-4 hover:text-rust-light hover:underline;
+        @apply underline-offset-4 hover:text-rust-light hover:underline
+            pointer-coarse:flex pointer-coarse:items-center pointer-coarse:w-fit pointer-coarse:min-h-11;
     }
 
     /* Buttons: the label sits in a <span> above a fill that grows on hover */
@@ -226,7 +229,7 @@ body {
 
     #recipe-filters button {
         @apply border-2 border-navy rounded-md
-            px-4 md:px-6 py-2.5
+            px-4 md:px-6 py-2.5 min-h-11
             font-secondary font-bold
             text-base md:text-xl
             text-navy bg-transparent

@@ -9,23 +9,24 @@
 </head>
 <body>
     <main-layout>
-        <section id="hero" class="min-h-screen bg-[url('https://denvermeats.com/wp-content/uploads/2026/11/JSF_7042-scaled.jpg')] bg-cover bg-center bg-no-repeat bg-fixed flex flex-col items-center justify-center text-center gap-10">
-            <p class="bg-cream px-4 py-2 text-[15px] md:text-xl text-center text-rust font-secondary uppercase mt-10">the smokehouse</p>
+        <section id="hero" class="min-h-[max(24rem,calc(100svh-14rem))] md:min-h-svh bg-[url('./assets/photos/hanging-ring-bologna-small.webp')] md:bg-[url('./assets/photos/hanging-ring-bologna.webp')] bg-cover bg-center bg-no-repeat motion-safe:lg:bg-fixed flex flex-col items-center justify-center text-center gap-6 md:gap-10 px-6 py-10">
+            <p class="bg-cream px-4 py-2 text-base md:text-xl text-center text-rust font-secondary uppercase md:mt-10">the smokehouse</p>
             <h1 class="text-5xl md:text-8xl text-parchment font-heading">Here's how a ring gets made</h1>
             <h2 class="text-lg text-cream md:text-2xl italic">Four steps done the same way since 1969.</h2>
         </section>
-        <section id="steps" class="bg-parchment py-20 flex flex-col items-center justify-center gap-5">
-            <div class="flex w-full max-w-5xl gap-10">
+        <section id="steps" class="bg-parchment py-14 md:py-20 flex flex-col items-center justify-center gap-12 md:gap-5">
+            <div class="flex flex-col md:flex-row w-full max-w-5xl gap-3 md:gap-10 px-6 lg:px-0">
                 <img
-                    src="https://denvermeats.com/wp-content/uploads/2026/11/hippeys_hello_wave_frame_01.png"
+                    src="./assets/photos/mascot.webp"
                     alt="the meat"
-                    class="w-auto h:auto md:h-50 object-cover"
+                    width="512" height="512"
+                    class="self-start md:self-auto size-40 md:size-50 md:shrink-0 object-cover"
                 />
                 <div class="flex flex-col justify-center">
                     <p class="font-secondary text-rust text-2xl uppercase">
                         step 1
                     </p>
-                    <h3 class="font-heading text-navy text-5xl">
+                    <h3 class="font-heading text-navy text-3xl md:text-5xl">
                         The meat
                     </h3>
                     <p class="text-lg">
@@ -33,12 +34,12 @@
                     </p>
                 </div>
             </div>
-            <div class="flex w-full max-w-5xl gap-10">
+            <div class="flex flex-col md:flex-row w-full max-w-5xl gap-3 md:gap-10 px-6 lg:px-0">
                 <div class="flex flex-col justify-center">
                     <p class="font-secondary text-rust text-2xl uppercase">
                         step 2
                     </p>
-                    <h3 class="font-heading text-navy text-5xl">
+                    <h3 class="font-heading text-navy text-3xl md:text-5xl">
                         Stuffed and tied by hand
                     </h3>
                     <p class="text-lg">
@@ -46,22 +47,24 @@
                     </p>
                 </div>
                 <img
-                    src="https://denvermeats.com/wp-content/uploads/2026/11/hippeys_hello_wave_frame_01.png"
+                    src="./assets/photos/mascot.webp"
                     alt="the meat"
-                    class="w-auto h:auto md:h-50 object-cover"
+                    width="512" height="512"
+                    class="order-first md:order-none self-start md:self-auto size-40 md:size-50 md:shrink-0 object-cover"
                 />
             </div>
-            <div class="flex w-full max-w-5xl gap-10">
+            <div class="flex flex-col md:flex-row w-full max-w-5xl gap-3 md:gap-10 px-6 lg:px-0">
                 <img
-                    src="https://denvermeats.com/wp-content/uploads/2026/11/hippeys_hello_wave_frame_01.png"
+                    src="./assets/photos/mascot.webp"
                     alt="the meat"
-                    class="w-auto h:auto md:h-50 object-cover"
+                    width="512" height="512"
+                    class="self-start md:self-auto size-40 md:size-50 md:shrink-0 object-cover"
                 />
                 <div class="flex flex-col justify-center">
                     <p class="font-secondary text-rust text-2xl uppercase">
                         step 3
                     </p>
-                    <h3 class="font-heading text-navy text-5xl">
+                    <h3 class="font-heading text-navy text-3xl md:text-5xl">
                         Smoked over real hickory
                     </h3>
                     <p class="text-lg">
@@ -69,12 +72,12 @@
                     </p>
                 </div>
             </div>
-            <div class="flex w-full max-w-5xl gap-10">
+            <div class="flex flex-col md:flex-row w-full max-w-5xl gap-3 md:gap-10 px-6 lg:px-0">
                 <div class="flex flex-col justify-center">
                     <p class="font-secondary text-rust text-2xl uppercase">
                         step 4
                     </p>
-                    <h3 class="font-heading text-navy text-5xl">
+                    <h3 class="font-heading text-navy text-3xl md:text-5xl">
                         Shipped fresh
                     </h3>
                     <p class="text-lg">
@@ -82,31 +85,33 @@
                     </p>
                 </div>
                 <img
-                    src="https://denvermeats.com/wp-content/uploads/2026/11/hippeys_hello_wave_frame_01.png"
+                    src="./assets/photos/mascot.webp"
                     alt="the meat"
-                    class="w-auto h:auto md:h-50 object-cover"
+                    width="512" height="512"
+                    class="order-first md:order-none self-start md:self-auto size-40 md:size-50 md:shrink-0 object-cover"
                 />
             </div>
         </section>
-        <section class="bg-navy font-heading text-white text-5xl text-center py-5">
+        <section class="bg-navy font-heading text-white text-3xl md:text-5xl text-center py-8 md:py-5 px-6">
             <h2>Some smoked meat is smoked with a liquid. Ours is smoked with wood.</h2>
         </section>
         <section class="bg-cream py-20 flex flex-col items-center justify-center gap-6">
-            <h2 class="font-heading text-navy text-5xl">What goes in</h2>
-            <p class="text-xl text-center px-20">
-                Every package lists its full ingredients. If you have a question about an ingredient or allergen, call us at 717-336-6577 and we'll tell you straight.
+            <h2 class="font-heading text-navy text-3xl md:text-5xl text-center">What goes in</h2>
+            <p class="text-lg md:text-xl text-center px-6 md:px-20">
+                Every package lists its full ingredients. If you have a question about an ingredient or allergen, call us at <a href="tel:+17173366577" class="py-3 whitespace-nowrap underline underline-offset-4">717-336-6577</a> and we'll tell you straight.
             </p>
-            <a href="" class="text-rust text-lg md:text-2xl text-right italic hover:mr-10 transition-all duration-300 ease-in-out">
+            <a href="./products.html#faq" class="inline-flex items-center min-h-11 text-rust text-lg md:text-2xl text-right italic hover:mr-10 transition-all duration-300 ease-in-out">
                 Read our FAQs →
             </a>
         </section>
-        <section class="bg-parchment flex items-center justify-center pt-20 pb-10 gap-6">
+        <section class="bg-parchment flex flex-col md:flex-row items-center justify-center pt-14 md:pt-20 pb-6 md:pb-10 px-6 gap-6">
             <img
                 src="https://denvermeats.com/wp-content/uploads/2024/01/Old-Pic.jpg"
                 alt="Franks"
-                class="w-100 h-full object-cover p-3"
+                width="960" height="840"
+                class="w-full max-w-100 md:w-1/2 h-auto object-cover md:p-3"
             >
-            <div class="flex flex-col items-start gap-3">
+            <div class="flex flex-col items-start gap-3 w-full md:w-auto">
                 <h3 class="text-navy font-heading text-3xl">
                     Come see it for yourself.
                 </h3>
@@ -114,26 +119,23 @@
                     Come to the next factory sale and see the building for yourself.
                 </p>
                 <a
-                    href=""
-                    class="relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-rust hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Next Factory Sale</span>
+                    href="./factory-sale.html"
+                    class="btn btn-accent">
+                    <span>Next Factory Sale</span>
                 </a>
             </div>
         </section>
-        <section class="bg-parchment flex items-center justify-center pb-20">
-            <div class="flex items-center justify-center gap-20">
+        <section class="bg-parchment flex items-center justify-center pb-14 md:pb-20 px-6">
+            <div class="flex flex-wrap items-center md:justify-center gap-4 md:gap-20 w-full md:w-auto">
                 <a
-                    href=""
-                    class="relative isolate flex overflow-hidden border border-navy bg-navy px-8 py-3 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-navy hover:before:scale-100"
-                    >
-                    <span class="relative z-10">See the meats</span>
+                    href="./products.html"
+                    class="btn btn-nav">
+                    <span>See the meats</span>
                 </a>
                 <a
-                    href=""
-                    class="relative isolate overflow-hidden border border-white bg-white px-8 py-3 font-secondary text-xs text-navy transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Our story</span>
+                    href="./our-story.html"
+                    class="btn btn-secondary">
+                    <span>Our story</span>
                 </a>
             </div>
         </section>

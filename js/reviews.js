@@ -107,7 +107,7 @@ function createReviewCard(review, layout = "landing") {
 
                 <p
                     data-product
-                    class="text-sm text-charcoal/70">
+                    class="text-base text-charcoal/80">
                 </p>
             </div>
 
