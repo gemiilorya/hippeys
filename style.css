@@ -79,6 +79,27 @@
     }
 }
 
+@keyframes hero-drift {
+    to { transform: translateY(13.5%); } /* 16% of extra photo / 116% */
+}
+
+@keyframes stamp-turn {
+    to { transform: rotate(200deg); }
+}
+
+@keyframes string-run {
+    from { stroke-dashoffset: 1; }
+}
+
+@keyframes bow-tie {
+    from { opacity: 0; transform: scale(0.3) rotate(-40deg); }
+}
+
+@keyframes bow-tug {
+    30% { transform: scale(1.18, 0.9) rotate(-10deg); }
+    65% { transform: scale(0.96, 1.05) rotate(5deg); }
+}
+
 @keyframes show-page {
     to { visibility: visible; }
 }
@@ -279,6 +300,88 @@ body {
     .btn-accent {
         @apply border-rust bg-rust font-bold text-white
             before:bg-navy hover:border-navy;
+    }
+
+    /* Home hero. Everything here is finished and still without motion; the
+       animations are only added for people who allow them. */
+    .hero-photo {
+        @apply absolute inset-x-0 bottom-0 w-full max-w-none h-[116%] object-cover;
+    }
+
+    .hero-stamp {
+        @apply absolute right-4 sm:right-8 lg:right-16 bottom-0 translate-y-1/2
+            size-28 md:size-40 text-navy pointer-events-none;
+    }
+
+    .hero-stamp-ring {
+        transform-origin: 80px 80px;
+    }
+
+    .tied {
+        @apply relative inline-flex;
+    }
+
+    .tied svg {
+        @apply absolute pointer-events-none overflow-visible fill-none stroke-cream;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .tied .tied-string {
+        @apply -inset-1.5;
+        width: calc(100% + 0.75rem);
+        height: calc(100% + 0.75rem);
+        stroke-width: 2.5;
+        stroke-dasharray: 1;
+        transform: scaleX(-1); /* start at the top right, where the bow is */
+    }
+
+    .tied .tied-bow {
+        @apply -top-6 -right-5 w-14 h-11;
+        stroke-width: 2.5;
+        rotate: 12deg;
+        transform-origin: 50% 36%;
+    }
+
+    .tied-bow circle {
+        @apply fill-cream;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        /* Browsers without scroll timelines show a still hero */
+        @supports (animation-timeline: scroll()) {
+            .hero-photo {
+                animation: hero-drift linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 100svh;
+            }
+
+            .hero-stamp-ring {
+                animation: stamp-turn linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 120svh;
+            }
+        }
+
+        .tied-string rect {
+            animation: string-run 900ms 500ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+        }
+
+        .tied-bow {
+            /* Listed again on hover, or it would replay when the pointer leaves */
+            --bow-tie: bow-tie 450ms 1300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+            animation: var(--bow-tie);
+        }
+
+        .tied:has(:focus-visible) .tied-bow {
+            animation: var(--bow-tie), bow-tug 450ms ease-out;
+        }
+
+        @media (hover: hover) {
+            .tied:hover .tied-bow {
+                animation: var(--bow-tie), bow-tug 450ms ease-out;
+            }
+        }
     }
 
     #recipe-filters button {

@@ -16,21 +16,44 @@
 <body class="min-h-screen">
     <main-layout class="flex flex-1 flex-col">
         <!-- 17rem is the height of the desktop header, so the buttons stay above the fold -->
-        <section id="hero" class="relative isolate min-h-[26rem] md:min-h-[max(32rem,calc(100svh-17rem))] px-6 py-8 md:py-16
-                                bg-[url('./assets/photos/hero-ring-bologna.webp')] bg-navy bg-cover bg-center bg-no-repeat motion-safe:lg:bg-fixed
-                                before:absolute before:inset-0 before:-z-10 before:bg-black/55
+        <section id="hero" class="relative isolate z-10 bg-navy min-h-[26rem] md:min-h-[max(32rem,calc(100svh-17rem))] px-6 pt-8 pb-18 md:py-10
                                 flex flex-col items-center justify-center text-center gap-5 md:gap-8">
+            <!-- The photo is taller than the hero, so it can move slower than the page (see .hero-photo) -->
+            <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+                <img src="./assets/photos/hero-ring-bologna.webp" alt="" width="1448" height="1086" fetchpriority="high" class="hero-photo">
+                <div class="absolute inset-0 bg-black/55"></div>
+            </div>
             <p class="eyebrow bg-cream px-4 py-2">Railroad Street · Denver, PA · Est. 1969</p>
             <h1 class="text-display leading-[1.1] text-parchment font-heading">Smoked with wood. <br> Tied by hand.</h1>
             <p class="max-w-3xl text-subhead text-cream italic text-balance">Ring bologna, franks and meat sticks from the same building on Railroad Street since 1969.</p>
             <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto max-w-sm sm:max-w-none">
-                <a href="./where-to-buy.html" class="btn btn-primary">
-                    <span>Find Hippey’s near you</span>
-                </a>
+                <!-- Butcher's string: runs around the button, then ties a bow -->
+                <span class="tied">
+                    <a href="./where-to-buy.html" class="btn btn-accent w-full">
+                        <span>Find Hippey’s near you</span>
+                    </a>
+                    <svg class="tied-string" aria-hidden="true"><rect width="100%" height="100%" rx="3" pathLength="1"/></svg>
+                    <svg class="tied-bow" viewBox="0 0 56 44" aria-hidden="true">
+                        <path d="M27 17C20 28 15 33 9 41M29 17C35 27 41 31 49 37"/>
+                        <path d="M28 16C18 2 3 1 4 10S18 20 28 16C38 2 53 1 52 10S38 20 28 16Z"/>
+                        <circle cx="28" cy="16" r="3.5"/>
+                    </svg>
+                </span>
                 <a href="./products.html" class="btn btn-secondary">
                     <span>See our meats</span>
                 </a>
             </div>
+            <!-- Stamp: turns as the page scrolls. Repeats what the page already says -->
+            <svg class="hero-stamp" viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="79" class="fill-cream"/>
+                <g fill="none" stroke="currentColor"><circle cx="80" cy="80" r="73" stroke-width="2"/><circle cx="80" cy="80" r="45" stroke-width="1.5"/></g>
+                <g class="hero-stamp-ring">
+                    <path id="stamp-path" fill="none" d="M80 80m0 54a54 54 0 1 1 .01 0"/>
+                    <text class="font-secondary font-bold" font-size="16" fill="currentColor"><textPath href="#stamp-path" textLength="334">REAL HICKORY · TIED BY HAND · DENVER, PA · </textPath></text>
+                </g>
+                <text x="80" y="73" text-anchor="middle" font-size="13" class="font-secondary font-bold fill-rust">SINCE</text>
+                <text x="80" y="97" text-anchor="middle" font-size="26" class="font-heading" fill="currentColor">1969</text>
+            </svg>
         </section>
         <section id="proof-strip" class="bg-parchment py-16">
             <div class="max-w-7xl mx-auto px-6 lg:px-12
