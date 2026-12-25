@@ -15,27 +15,27 @@
 <body>
     <main-layout>
         <section class="bg-[url('./assets/photos/wholesale.webp')]
-                min-h-[clamp(350px,40vw,500px)]
+                min-h-[18rem] md:min-h-[clamp(350px,40vw,500px)]
                 bg-navy bg-cover bg-center bg-no-repeat relative isolate
                 flex flex-col justify-end
                 px-5 sm:px-10 lg:px-20
-                pt-32 md:pt-40 pb-6 md:pb-8
+                pt-16 md:pt-40 pb-6 md:pb-8
                 before:absolute before:inset-0
                 before:content-['']
                 before:bg-linear-to-b
                 before:from-transparent
                 before:from-0%
                 before:via-navy/75
-                before:via-45%
+                before:via-25% md:before:via-45%
                 before:to-navy
                 before:to-100%
                 before:-z-10
                 before:pointer-events-none">
             <div class="relative text-white w-full">
-                <h1 class="font-heading text-page-title leading-tight">
+                <h1 class="font-heading text-title leading-tight">
                     Carry Hippey's
                 </h1>
-                <p class="font-secondary text-subheading mt-2">
+                <p class="font-secondary text-subhead mt-2">
                     Hickory-smoked meats people already ask for by name.
                 </p>
                 <a href="#wholesale-contact" class="btn btn-accent mt-4">
@@ -45,39 +45,39 @@
         </section>
         <section class="bg-cream px-5 sm:px-10 lg:px-20 py-12 md:py-20">
             <div class="max-w-7xl mx-auto">
-                <h2 class="font-heading text-section text-navy text-center mb-10">
+                <h2 class="font-heading text-headline text-navy text-center mb-10">
                     Why stores carry us
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
                     <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
+                        <h3 class="font-heading text-subhead text-navy mb-3">
                             Known locally
                         </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
+                        <p class="font-body text-body text-charcoal">
                             Sold in Lancaster County since 1969.
                         </p>
                     </article>
                     <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
+                        <h3 class="font-heading text-subhead text-navy mb-3">
                             Award-winning franks
                         </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
+                        <p class="font-body text-body text-charcoal">
                             <span class="font-bold text-navy">#1, #2 and #4</span> in The Daily Meal's July 2025 ranking.
                         </p>
                     </article>
                     <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
+                        <h3 class="font-heading text-subhead text-navy mb-3">
                             Made in Denver, PA
                         </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
+                        <p class="font-body text-body text-charcoal">
                             Short trip from our plant to your shelf.
                         </p>
                     </article>
                     <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
+                        <h3 class="font-heading text-subhead text-navy mb-3">
                             A real family business
                         </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
+                        <p class="font-body text-body text-charcoal">
                             You talk to us, not a call center.
                         </p>
                     </article>
@@ -86,7 +86,7 @@
         </section>
         <section class="bg-parchment px-5 sm:px-10 lg:px-20 py-12 md:py-20">
             <div class="max-w-7xl mx-auto">
-                <h2 class="font-heading text-section text-navy text-center mb-10">
+                <h2 class="font-heading text-headline text-navy text-center mb-10">
                     Our product range
                 </h2>
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
@@ -99,7 +99,7 @@
                                 width="900" height="1200"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
+                        <h3 class="font-heading text-subhead text-navy mt-4 group-hover:text-rust transition-colors duration-300">
                             Ring Bologna
                         </h3>
                     </a>
@@ -112,7 +112,7 @@
                                 width="900" height="1200"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
+                        <h3 class="font-heading text-subhead text-navy mt-4 group-hover:text-rust transition-colors duration-300">
                             Franks
                         </h3>
                     </a>
@@ -125,7 +125,7 @@
                                 width="900" height="1200"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
+                        <h3 class="font-heading text-subhead text-navy mt-4 group-hover:text-rust transition-colors duration-300">
                             Meat Sticks
                         </h3>
                     </a>
@@ -138,10 +138,10 @@
                                 width="1200" height="800"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
+                        <h3 class="font-heading text-subhead text-navy mt-4 group-hover:text-rust transition-colors duration-300">
                             Deli Meats
                         </h3>
-                        <p class="font-body text-body-fluid text-charcoal mt-2">
+                        <p class="font-body text-body text-charcoal mt-2">
                             Minced Bologna &amp; Old Fashion Sweet Bologna
                         </p>
                     </a>
@@ -151,7 +151,7 @@
                     <a href="./products.html"
                     class="w-fit relative isolate inline-flex items-center justify-center
                             overflow-hidden border border-rust bg-rust px-8 py-3
-                            font-secondary text-body-large md:text-xl text-white
+                            font-secondary text-body text-white
                             transition-colors duration-300
                             before:absolute before:inset-0 before:z-0
                             before:scale-0 before:bg-navy before:content-['']
@@ -164,7 +164,7 @@
         </section>
         <section class="bg-cream px-5 sm:px-10 lg:px-20 py-12 md:py-20">
             <div class="max-w-6xl mx-auto">
-                <h2 class="font-heading text-section text-navy text-center mb-12">
+                <h2 class="font-heading text-headline text-navy text-center mb-12">
                     How it works
                 </h2>
                 <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
@@ -172,14 +172,14 @@
                     <li class="relative flex flex-col items-center text-center">
                         <div class="relative z-10 flex items-center justify-center
                                     size-16 md:size-20 rounded-full bg-rust text-cream
-                                    font-heading text-3xl md:text-4xl">
+                                    font-heading text-subhead">
                             1
                         </div>
                         <span aria-hidden="true"
                             class="hidden md:block absolute top-10 left-1/2
                                     w-[calc(100%+2.5rem)] border-t border-dashed border-rust/50">
                         </span>
-                        <h3 class="font-heading text-card-title text-navy mt-6">
+                        <h3 class="font-heading text-subhead text-navy mt-6">
                             Get in touch.
                         </h3>
                     </li>
@@ -187,14 +187,14 @@
                     <li class="relative flex flex-col items-center text-center">
                         <div class="relative z-10 flex items-center justify-center
                                     size-16 md:size-20 rounded-full bg-rust text-cream
-                                    font-heading text-3xl md:text-4xl">
+                                    font-heading text-subhead">
                             2
                         </div>
                         <span aria-hidden="true"
                             class="hidden md:block absolute top-10 left-1/2
                                     w-[calc(100%+2.5rem)] border-t border-dashed border-rust/50">
                         </span>
-                        <h3 class="font-heading text-card-title text-navy mt-6">
+                        <h3 class="font-heading text-subhead text-navy mt-6">
                             We send product info and pricing.
                         </h3>
                     </li>
@@ -202,10 +202,10 @@
                     <li class="relative flex flex-col items-center text-center">
                         <div class="relative z-10 flex items-center justify-center
                                     size-16 md:size-20 rounded-full bg-rust text-cream
-                                    font-heading text-3xl md:text-4xl">
+                                    font-heading text-subhead">
                             3
                         </div>
-                        <h3 class="font-heading text-card-title text-navy mt-6">
+                        <h3 class="font-heading text-subhead text-navy mt-6">
                             We set up delivery or distribution.
                         </h3>
                     </li>
@@ -221,10 +221,10 @@
                             items-center justify-between gap-8">
                     <!-- Heading and phone number -->
                     <div class="flex flex-col gap-3 text-center lg:text-left">
-                        <h2 class="font-heading text-section text-navy">
+                        <h2 class="font-heading text-headline text-navy">
                             Want Hippey's in your store?
                         </h2>
-                        <p class="font-body text-body-fluid text-charcoal">
+                        <p class="font-body text-body text-charcoal">
                             Give us a call at
                             <a href="tel:+17173366577"
                             class="inline-flex items-center min-h-11 font-bold text-navy underline decoration-rust underline-offset-4
@@ -242,7 +242,7 @@
                         class="w-full sm:w-fit relative isolate inline-flex
                                 items-center justify-center overflow-hidden
                                 border border-navy bg-navy px-8 py-3
-                                font-secondary text-body-large
+                                font-secondary text-body
                                 text-cream whitespace-nowrap
                                 transition-colors duration-300
                                 before:absolute before:inset-0 before:z-0
@@ -257,7 +257,7 @@
                         </a>
                         <!-- Secondary links -->
                         <div class="flex flex-wrap items-center justify-center
-                                    gap-x-4 gap-y-2 font-secondary text-body-fluid">
+                                    gap-x-4 gap-y-2 font-secondary text-body">
                             <a href="./how-we-make-it.html"
                             class="inline-flex items-center min-h-11 text-navy underline underline-offset-4
                                     hover:text-rust transition-colors duration-300">

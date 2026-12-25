@@ -21,26 +21,6 @@
     --container-5xl: 64rem;
     --container-6xl: 72rem;
     --container-7xl: 80rem;
-    --text-base: 1rem;
-    --text-base--line-height: calc(1.5 / 1);
-    --text-lg: 1.125rem;
-    --text-lg--line-height: calc(1.75 / 1.125);
-    --text-xl: 1.25rem;
-    --text-xl--line-height: calc(1.75 / 1.25);
-    --text-2xl: 1.5rem;
-    --text-2xl--line-height: calc(2 / 1.5);
-    --text-3xl: 1.875rem;
-    --text-3xl--line-height: calc(2.25 / 1.875);
-    --text-4xl: 2.25rem;
-    --text-4xl--line-height: calc(2.5 / 2.25);
-    --text-5xl: 3rem;
-    --text-5xl--line-height: 1;
-    --text-7xl: 4.5rem;
-    --text-7xl--line-height: 1;
-    --text-8xl: 6rem;
-    --text-8xl--line-height: 1;
-    --text-9xl: 8rem;
-    --text-9xl--line-height: 1;
     --font-weight-bold: 700;
     --font-weight-black: 900;
     --tracking-wider: 0.05em;
@@ -66,16 +46,21 @@
     --font-heading: "Alfa Slab One", serif;
     --font-secondary: "Rokkitt", serif;
     --font-body: "Unna", Georgia, serif;
-    --text-hero: clamp(2.5rem, 6.25vw, 7.5rem);
-    --text-page-title: clamp(2.25rem, 4.5vw, 5rem);
-    --text-section: clamp(1.875rem, 3.5vw, 3.75rem);
-    --text-subheading: clamp(1.5rem, 2.5vw, 2.5rem);
-    --text-card-title: clamp(1.1875rem, 1.75vw, 1.75rem);
-    --text-body-large: clamp(1.125rem, 1.4vw, 1.375rem);
-    --text-body-fluid: clamp(1rem, 1.15vw, 1.125rem);
-    --text-small-fluid: clamp(0.875rem, 1vw, 1rem);
-    --text-nav-fluid: clamp(0.875rem, 1vw, 1rem);
-    --text-button-fluid: clamp(0.875rem, 1.1vw, 1.125rem);
+    --text-small: 1rem;
+    --text-small--line-height: 1.4;
+    --text-body: 1.1875rem;
+    --text-body--line-height: 1.5;
+    --text-subhead: clamp(1.5rem, 1.383rem + 0.497vw, 1.78125rem);
+    --text-subhead--line-height: 1.3;
+    --text-headline: clamp(1.875rem, 1.538rem + 1.436vw, 2.6875rem);
+    --text-headline--line-height: 1.15;
+    --text-headline--letter-spacing: -0.01em;
+    --text-title: clamp(2.3125rem, 1.613rem + 2.983vw, 4rem);
+    --text-title--line-height: 1.1;
+    --text-title--letter-spacing: -0.01em;
+    --text-display: clamp(min(2.875rem, 13vw), 1.580rem + 5.525vw, 6rem);
+    --text-display--line-height: 1.05;
+    --text-display--letter-spacing: -0.015em;
   }
 }
 @layer base {
@@ -392,9 +377,6 @@
   .inline-flex {
     display: inline-flex;
   }
-  .aspect-4\/3 {
-    aspect-ratio: 4/3;
-  }
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
@@ -405,9 +387,9 @@
     width: calc(var(--spacing) * 16);
     height: calc(var(--spacing) * 16);
   }
-  .size-40 {
-    width: calc(var(--spacing) * 40);
-    height: calc(var(--spacing) * 40);
+  .size-24 {
+    width: calc(var(--spacing) * 24);
+    height: calc(var(--spacing) * 24);
   }
   .h-5 {
     height: calc(var(--spacing) * 5);
@@ -418,17 +400,23 @@
   .h-12 {
     height: calc(var(--spacing) * 12);
   }
-  .h-32 {
-    height: calc(var(--spacing) * 32);
+  .h-24 {
+    height: calc(var(--spacing) * 24);
   }
-  .h-40 {
-    height: calc(var(--spacing) * 40);
+  .h-28 {
+    height: calc(var(--spacing) * 28);
+  }
+  .h-36 {
+    height: calc(var(--spacing) * 36);
   }
   .h-44 {
     height: calc(var(--spacing) * 44);
   }
   .h-45 {
     height: calc(var(--spacing) * 45);
+  }
+  .h-48 {
+    height: calc(var(--spacing) * 48);
   }
   .h-50 {
     height: calc(var(--spacing) * 50);
@@ -451,17 +439,14 @@
   .min-h-13 {
     min-height: calc(var(--spacing) * 13);
   }
-  .min-h-120 {
-    min-height: calc(var(--spacing) * 120);
+  .min-h-\[18rem\] {
+    min-height: 18rem;
   }
-  .min-h-\[clamp\(350px\,40vw\,500px\)\] {
-    min-height: clamp(350px, 40vw, 500px);
+  .min-h-\[19rem\] {
+    min-height: 19rem;
   }
-  .min-h-\[max\(24rem\,calc\(100svh-14rem\)\)\] {
-    min-height: max(24rem, calc(100svh - 14rem));
-  }
-  .min-h-\[max\(26rem\,calc\(100svh-12rem\)\)\] {
-    min-height: max(26rem, calc(100svh - 12rem));
+  .min-h-\[26rem\] {
+    min-height: 26rem;
   }
   .min-h-full {
     min-height: 100%;
@@ -487,11 +472,14 @@
   .w-35 {
     width: calc(var(--spacing) * 35);
   }
-  .w-55 {
-    width: calc(var(--spacing) * 55);
+  .w-44 {
+    width: calc(var(--spacing) * 44);
   }
-  .w-60 {
-    width: calc(var(--spacing) * 60);
+  .w-48 {
+    width: calc(var(--spacing) * 48);
+  }
+  .w-56 {
+    width: calc(var(--spacing) * 56);
   }
   .w-\[95\%\] {
     width: 95%;
@@ -531,6 +519,9 @@
   }
   .max-w-7xl {
     max-width: var(--container-7xl);
+  }
+  .max-w-56 {
+    max-width: calc(var(--spacing) * 56);
   }
   .max-w-85 {
     max-width: calc(var(--spacing) * 85);
@@ -871,9 +862,6 @@
   .bg-\[url\(\'\.\/assets\/photos\/hero-ring-bologna\.webp\'\)\] {
     background-image: url('./assets/photos/hero-ring-bologna.webp');
   }
-  .bg-\[url\(\'\.\/assets\/photos\/old-plant\.webp\'\)\] {
-    background-image: url('./assets/photos/old-plant.webp');
-  }
   .bg-\[url\(\'\.\/assets\/photos\/wholesale\.webp\'\)\] {
     background-image: url('./assets/photos/wholesale.webp');
   }
@@ -888,6 +876,9 @@
   }
   .object-cover {
     object-fit: cover;
+  }
+  .object-\[center_20\%\] {
+    object-position: center 20%;
   }
   .object-\[center_65\%\] {
     object-position: center 65%;
@@ -997,8 +988,8 @@
   .pt-14 {
     padding-top: calc(var(--spacing) * 14);
   }
-  .pt-32 {
-    padding-top: calc(var(--spacing) * 32);
+  .pt-16 {
+    padding-top: calc(var(--spacing) * 16);
   }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
@@ -1045,67 +1036,32 @@
   .font-secondary {
     font-family: var(--font-secondary);
   }
-  .text-2xl {
-    font-size: var(--text-2xl);
-    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  .text-display {
+    font-size: var(--text-display);
+    line-height: var(--tw-leading, var(--text-display--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-display--letter-spacing));
   }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  .text-headline {
+    font-size: var(--text-headline);
+    line-height: var(--tw-leading, var(--text-headline--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-headline--letter-spacing));
   }
-  .text-4xl {
-    font-size: var(--text-4xl);
-    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  .text-title {
+    font-size: var(--text-title);
+    line-height: var(--tw-leading, var(--text-title--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-title--letter-spacing));
   }
-  .text-5xl {
-    font-size: var(--text-5xl);
-    line-height: var(--tw-leading, var(--text-5xl--line-height));
+  .text-body {
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
   }
-  .text-7xl {
-    font-size: var(--text-7xl);
-    line-height: var(--tw-leading, var(--text-7xl--line-height));
+  .text-small {
+    font-size: var(--text-small);
+    line-height: var(--tw-leading, var(--text-small--line-height));
   }
-  .text-base {
-    font-size: var(--text-base);
-    line-height: var(--tw-leading, var(--text-base--line-height));
-  }
-  .text-lg {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
-  }
-  .text-xl {
-    font-size: var(--text-xl);
-    line-height: var(--tw-leading, var(--text-xl--line-height));
-  }
-  .text-body-fluid {
-    font-size: var(--text-body-fluid);
-  }
-  .text-body-large {
-    font-size: var(--text-body-large);
-  }
-  .text-button-fluid {
-    font-size: var(--text-button-fluid);
-  }
-  .text-card-title {
-    font-size: var(--text-card-title);
-  }
-  .text-hero {
-    font-size: var(--text-hero);
-  }
-  .text-nav-fluid {
-    font-size: var(--text-nav-fluid);
-  }
-  .text-page-title {
-    font-size: var(--text-page-title);
-  }
-  .text-section {
-    font-size: var(--text-section);
-  }
-  .text-small-fluid {
-    font-size: var(--text-small-fluid);
-  }
-  .text-subheading {
-    font-size: var(--text-subheading);
+  .text-subhead {
+    font-size: var(--text-subhead);
+    line-height: var(--tw-leading, var(--text-subhead--line-height));
   }
   .leading-\[1\.1\] {
     --tw-leading: 1.1;
@@ -1389,9 +1345,9 @@
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
-  .before\:via-45\%::before {
+  .before\:via-25\%::before {
     content: var(--tw-content);
-    --tw-gradient-via-position: 45%;
+    --tw-gradient-via-position: 25%;
   }
   .before\:to-navy::before {
     content: var(--tw-content);
@@ -1501,6 +1457,15 @@
     .sm\:block {
       display: block;
     }
+    .sm\:h-56 {
+      height: calc(var(--spacing) * 56);
+    }
+    .sm\:h-60 {
+      height: calc(var(--spacing) * 60);
+    }
+    .sm\:h-64 {
+      height: calc(var(--spacing) * 64);
+    }
     .sm\:w-72 {
       width: calc(var(--spacing) * 72);
     }
@@ -1556,6 +1521,12 @@
     .md\:col-span-2 {
       grid-column: span 2 / span 2;
     }
+    .md\:mx-0 {
+      margin-inline: 0px;
+    }
+    .md\:my-0 {
+      margin-block: 0px;
+    }
     .md\:my-2 {
       margin-block: calc(var(--spacing) * 2);
     }
@@ -1580,6 +1551,9 @@
     .md\:aspect-square {
       aspect-ratio: 1 / 1;
     }
+    .md\:aspect-video {
+      aspect-ratio: var(--aspect-video);
+    }
     .md\:size-20 {
       width: calc(var(--spacing) * 20);
       height: calc(var(--spacing) * 20);
@@ -1588,14 +1562,23 @@
       width: calc(var(--spacing) * 50);
       height: calc(var(--spacing) * 50);
     }
+    .md\:h-40 {
+      height: calc(var(--spacing) * 40);
+    }
     .md\:h-50 {
       height: calc(var(--spacing) * 50);
     }
     .md\:h-100 {
       height: calc(var(--spacing) * 100);
     }
+    .md\:h-auto {
+      height: auto;
+    }
     .md\:min-h-130 {
       min-height: calc(var(--spacing) * 130);
+    }
+    .md\:min-h-\[clamp\(350px\,40vw\,500px\)\] {
+      min-height: clamp(350px, 40vw, 500px);
     }
     .md\:min-h-\[max\(32rem\,calc\(100svh-17rem\)\)\] {
       min-height: max(32rem, calc(100svh - 17rem));
@@ -1626,6 +1609,9 @@
     }
     .md\:max-w-85 {
       max-width: calc(var(--spacing) * 85);
+    }
+    .md\:max-w-100 {
+      max-width: calc(var(--spacing) * 100);
     }
     .md\:flex-1 {
       flex: 1;
@@ -1715,6 +1701,9 @@
     .md\:bg-\[url\(\'\.\/assets\/photos\/hanging-ring-bologna\.webp\'\)\] {
       background-image: url('./assets/photos/hanging-ring-bologna.webp');
     }
+    .md\:bg-\[url\(\'\.\/assets\/photos\/old-plant\.webp\'\)\] {
+      background-image: url('./assets/photos/old-plant.webp');
+    }
     .md\:p-3 {
       padding: calc(var(--spacing) * 3);
     }
@@ -1738,6 +1727,9 @@
     }
     .md\:px-20 {
       padding-inline: calc(var(--spacing) * 20);
+    }
+    .md\:py-0 {
+      padding-block: 0px;
     }
     .md\:py-4 {
       padding-block: calc(var(--spacing) * 4);
@@ -1766,6 +1758,9 @@
     .md\:pt-40 {
       padding-top: calc(var(--spacing) * 40);
     }
+    .md\:pb-0 {
+      padding-bottom: 0px;
+    }
     .md\:pb-8 {
       padding-bottom: calc(var(--spacing) * 8);
     }
@@ -1787,37 +1782,13 @@
     .md\:text-start {
       text-align: start;
     }
-    .md\:text-2xl {
-      font-size: var(--text-2xl);
-      line-height: var(--tw-leading, var(--text-2xl--line-height));
-    }
-    .md\:text-4xl {
-      font-size: var(--text-4xl);
-      line-height: var(--tw-leading, var(--text-4xl--line-height));
-    }
-    .md\:text-5xl {
-      font-size: var(--text-5xl);
-      line-height: var(--tw-leading, var(--text-5xl--line-height));
-    }
-    .md\:text-7xl {
-      font-size: var(--text-7xl);
-      line-height: var(--tw-leading, var(--text-7xl--line-height));
-    }
-    .md\:text-8xl {
-      font-size: var(--text-8xl);
-      line-height: var(--tw-leading, var(--text-8xl--line-height));
-    }
-    .md\:text-lg {
-      font-size: var(--text-lg);
-      line-height: var(--tw-leading, var(--text-lg--line-height));
-    }
-    .md\:text-xl {
-      font-size: var(--text-xl);
-      line-height: var(--tw-leading, var(--text-xl--line-height));
-    }
     .md\:leading-normal {
       --tw-leading: var(--leading-normal);
       line-height: var(--leading-normal);
+    }
+    .md\:before\:via-45\%::before {
+      content: var(--tw-content);
+      --tw-gradient-via-position: 45%;
     }
     .md\:first\:ps-0:first-child {
       padding-inline-start: 0px;
@@ -1947,12 +1918,9 @@
     .lg\:text-left {
       text-align: left;
     }
-    .lg\:text-xl {
-      font-size: var(--text-xl);
-      line-height: var(--tw-leading, var(--text-xl--line-height));
-    }
-    .lg\:text-subheading {
-      font-size: var(--text-subheading);
+    .lg\:text-subhead {
+      font-size: var(--text-subhead);
+      line-height: var(--tw-leading, var(--text-subhead--line-height));
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -1980,10 +1948,6 @@
     }
     .xl\:px-50 {
       padding-inline: calc(var(--spacing) * 50);
-    }
-    .xl\:text-9xl {
-      font-size: var(--text-9xl);
-      line-height: var(--tw-leading, var(--text-9xl--line-height));
     }
   }
   @media (width >= 96rem) {
@@ -2054,6 +2018,8 @@ body {
   background: var(--color-cream);
   color: var(--color-charcoal);
   font-family: 'Unna', Georgia, sans-serif;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -2068,6 +2034,8 @@ body {
   }
   p {
     text-wrap: pretty;
+    max-width: 100%;
+    overflow-wrap: break-word;
   }
   :focus-visible {
     outline-offset: 2px;
@@ -2118,8 +2086,8 @@ body {
     inset-inline-start: calc(var(--spacing) * 4);
     top: calc(var(--spacing) * 4);
     font-family: var(--font-secondary);
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
     &:focus {
       position: static;
       width: auto;
@@ -2151,10 +2119,12 @@ body {
   }
   .eyebrow {
     font-family: var(--font-secondary);
-    font-size: var(--text-xl);
-    line-height: var(--tw-leading, var(--text-xl--line-height));
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
     text-wrap: balance;
     color: var(--color-rust);
     text-transform: uppercase;
@@ -2199,9 +2169,9 @@ body {
     align-items: center;
     padding-block: var(--spacing);
     font-family: var(--font-heading);
-    font-size: clamp(1.625rem, 9vw, 2rem);
-    --tw-leading: var(--leading-tight);
-    line-height: var(--leading-tight);
+    font-size: var(--text-headline);
+    line-height: var(--tw-leading, var(--text-headline--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-headline--letter-spacing));
     text-decoration-color: var(--color-rust-light);
     text-underline-offset: 8px;
     &:hover {
@@ -2300,8 +2270,8 @@ body {
     padding-block: calc(var(--spacing) * 3);
     text-align: center;
     font-family: var(--font-secondary);
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
     transition-property: color,border-color,scale;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
@@ -2371,10 +2341,6 @@ body {
     }
     @media (width >= 48rem) {
       padding-inline: calc(var(--spacing) * 8);
-    }
-    @media (width >= 48rem) {
-      font-size: var(--text-xl);
-      line-height: var(--tw-leading, var(--text-xl--line-height));
     }
   }
   .btn-primary {
@@ -2446,8 +2412,8 @@ body {
     padding-inline: calc(var(--spacing) * 4);
     padding-block: calc(var(--spacing) * 2.5);
     font-family: var(--font-secondary);
-    font-size: var(--text-base);
-    line-height: var(--tw-leading, var(--text-base--line-height));
+    font-size: var(--text-small);
+    line-height: var(--tw-leading, var(--text-small--line-height));
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
     white-space: nowrap;
@@ -2459,10 +2425,6 @@ body {
     transition-duration: 200ms;
     @media (width >= 48rem) {
       padding-inline: calc(var(--spacing) * 6);
-    }
-    @media (width >= 48rem) {
-      font-size: var(--text-xl);
-      line-height: var(--tw-leading, var(--text-xl--line-height));
     }
   }
   #recipe-filters button[aria-pressed="false"]:hover {

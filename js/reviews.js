@@ -63,7 +63,7 @@ function createReviewCard(review, layout = "landing") {
     card.innerHTML = `
         <!-- Quotation mark -->
         <span
-            class="font-heading text-7xl
+            class="font-heading text-title
                 text-rust leading-none"
             aria-hidden="true">
             &ldquo;
@@ -78,7 +78,7 @@ function createReviewCard(review, layout = "landing") {
         <!-- Review content -->
         <blockquote
             data-review
-            class="text-lg text-navy
+            class="text-body text-navy
                    leading-relaxed italic grow
                    whitespace-pre-wrap wrap-break-word mb-8">
         </blockquote>
@@ -93,7 +93,7 @@ function createReviewCard(review, layout = "landing") {
                 aria-hidden="true"
                 class="w-12 h-12 shrink-0 rounded-full
                        bg-parchment text-navy
-                       font-secondary text-lg
+                       font-secondary text-body
                        flex items-center justify-center">
             </div>
 
@@ -102,12 +102,12 @@ function createReviewCard(review, layout = "landing") {
                 <h3
                     data-name
                     class="font-secondary text-navy
-                           text-lg font-bold">
+                           text-body font-bold">
                 </h3>
 
                 <p
                     data-product
-                    class="text-base text-charcoal/80">
+                    class="text-body text-charcoal/80">
                 </p>
             </div>
 
@@ -185,7 +185,7 @@ async function loadRating() {
 
                 <div class="flex items-center gap-4">
 
-                    <span class="text-5xl
+                    <span class="text-headline
                                  font-heading text-navy">
                         ${Number(data.rating).toFixed(1)}
                     </span>
@@ -195,7 +195,7 @@ async function loadRating() {
                 </div>
 
                 <p class="text-rust font-secondary font-bold
-                          text-xl mt-5">
+                          text-body mt-5">
                     From ${Number(data.totalReviews).toLocaleString()}
                     Google reviews
                 </p>
