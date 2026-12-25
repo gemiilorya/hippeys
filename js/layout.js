@@ -124,7 +124,7 @@ class MainLayout extends HTMLElement {
                                 <p>350 Railroad St.<br>Denver, PA 17517</p>
                                 <p class="mt-2">
                                     <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br class="pointer-coarse:hidden">
-                                    <a href="mailto:matt@hippeysmeats.com" class="footer-link wrap-anywhere">matt@hippeysmeats.com</a>
+                                    <a href="mailto:mattf@hippeysmeats.com" class="footer-link wrap-anywhere">mattf@hippeysmeats.com</a>
                                 </p>
                             </address>
                         </div>
@@ -157,7 +157,10 @@ ${hasOwnForm ? "" : `
                         <p>Serving Denver, Pittsburgh, Philadelphia, Baltimore, Washington, D.C. and New York</p>
                         <p class="flex flex-wrap items-center gap-x-5">
                             <span>© 2026 Denver Meat Co.</span>
-                            <a href="https://facebook.com/HippeysMeats" class="footer-link">Facebook</a>
+                            <a href="https://www.facebook.com/HippeysMeats" class="footer-link inline-flex items-center gap-2 min-h-11">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+                                Facebook
+                            </a>
                             <span class="font-secondary text-rust-light font-bold">#ILoveHippeys</span>
                         </p>
                     </div>

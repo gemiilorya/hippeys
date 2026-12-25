@@ -396,7 +396,12 @@ body {
     }
 
     .plate::before {
-        @apply absolute inset-[7%] rounded-full bg-navy content-[''];
+        @apply absolute left-[3%] -top-[2%] size-[94%] rounded-full bg-navy content-[''];
+        /* A smokehouse sun: brand navy up to brand rust, with ink grain. Older browsers keep the navy */
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+            radial-gradient(circle at 50% 92% in oklch, var(--color-navy) 0 34%, #7A2438 52%, var(--color-rust) 67%, #E9A03F 78%, #F5D080 88%);
+        background-blend-mode: overlay, normal;
     }
 
     .plate img {
@@ -404,9 +409,9 @@ body {
         filter: drop-shadow(0 18px 20px rgb(20 12 6 / 0.35));
     }
 
-    .plate .plate-food { @apply w-[59%] left-[20%] top-[1%]; }
-    .plate .plate-slice { @apply w-[15%] right-[1%] top-[5%]; rotate: 12deg; --drift: -70px; }
-    .plate .plate-franks { @apply w-[36%] left-0 bottom-[3%]; rotate: -9deg; --drift: 50px; }
+    .plate .plate-food { @apply w-[88%] left-[7%] top-[17%] z-1; }
+    .plate .plate-sticks { @apply w-[25%] right-[6%] -top-[2%]; rotate: 14deg; --drift: -70px; }
+    .plate .plate-ring { @apply w-[25%] left-[4%] bottom-0 z-2; rotate: -9deg; --drift: 50px; }
 
     .plate-food, .pop-food [data-move="swing"] { transform-origin: 50% 0; }
     .plate { transition: transform 250ms ease-out; }
@@ -415,13 +420,13 @@ body {
     .photo { @apply overflow-hidden; }
 
     .plate-note {
-        @apply absolute right-0 bottom-[3%] w-44 lg:w-56 p-3 lg:p-4
+        @apply absolute z-2 right-0 bottom-[3%] w-44 lg:w-56 p-3 lg:p-4
             bg-white border border-charcoal/20 text-small text-charcoal
             transition-colors duration-150 hover:border-rust;
     }
 
     .hero-stamp {
-        @apply absolute left-0 top-[4%] w-[26%] h-auto text-navy pointer-events-none;
+        @apply absolute z-2 -left-[3%] -top-[3%] w-[26%] h-auto text-navy pointer-events-none;
     }
 
     /* Product card with the food standing out of its top edge */
@@ -486,8 +491,8 @@ body {
         /* Home hero: each product arrives its own way. Where scroll timelines
            exist, the plate also turns as you scroll. */
         .plate-food { animation: plate-swing 2400ms ease-in-out backwards; }
-        .plate-franks { animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-        .plate-slice { animation: plate-drop 900ms 500ms backwards; }
+        .plate-ring { animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .plate-sticks { animation: plate-drop 900ms 500ms backwards; }
 
         @supports (animation-timeline: scroll()) {
             .plate-food {
@@ -496,13 +501,13 @@ body {
                 animation-range: normal, 0 100svh;
             }
 
-            .plate-franks {
+            .plate-ring {
                 animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
             }
 
-            .plate-slice {
+            .plate-sticks {
                 animation: plate-drop 900ms 500ms backwards, bit-drift linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
@@ -940,10 +945,11 @@ body {
     :is(.rack, .crew, .carry, .arch, .road, .hd-stage, .scroll) img { outline: none; }
 
     /* Google's own reviews box (js/google-reviews.js). Keep Google's logo and names visible. */
-    .google-reviews { @apply w-full max-w-100 shrink-0; }
+    .google-reviews { @apply w-full max-w-100 shrink-0 h-120 bg-white; }
+    .google-reviews-home { @apply h-88 md:flex-1 md:shrink lg:max-w-136; }
     .google-reviews gmp-place-details {
         @apply block w-full border-navy/20 rounded-none;
-        height: 30rem; color-scheme: light; background-color: #fff;
+        height: 100%; color-scheme: light; background-color: #fff;
         --gmp-mat-font-family: var(--font-body);
         --gmp-mat-color-primary: var(--color-navy);
         --gmp-star-rating-color: var(--color-rust);
@@ -951,6 +957,13 @@ body {
         --gmp-mat-color-on-secondary-container: var(--color-navy);
         --gmp-button-border-radius: 0;
     }
+
+    /* A phone showing our Facebook page */
+    .phone { @apply shrink-0 rounded-[2.5rem] bg-navy p-2.5 shadow-xl; }
+    .phone-screen { @apply relative w-70 h-125 overflow-hidden rounded-[1.9rem] bg-white; }
+    .phone-screen a { @apply absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-body font-bold text-navy underline underline-offset-4; }
+    .phone-screen img { @apply w-40 h-auto; }
+    .phone-screen iframe { @apply relative block border-0; }
 
     /* A print taped to the page */
     .print { @apply relative bg-white p-2 md:p-3 shadow-lg; rotate: var(--tilt, -2deg); }
