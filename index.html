@@ -68,46 +68,6 @@
                 </div>
             </div>
         </section>
-        <!-- Quiet strip under the opener: find a store, or hear about the factory sale -->
-        <section id="where-to-buy" class="bg-parchment py-6 overflow-x-clip">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-2 lg:grid-cols-[1fr_17rem_1fr] *:min-w-0 items-center gap-x-10 gap-y-4">
-                <div>
-                    <h2 class="text-subhead leading-tight text-navy font-heading">Find Hippey’s near you</h2>
-                    <form action="./where-to-buy.html#stores" role="search">
-                        <div class="flex flex-wrap items-center justify-between gap-x-4">
-                            <label for="map-query" class="text-body">Town or ZIP code</label>
-                            <a href="./where-to-buy.html#order-online" class="inline-flex items-center min-h-11 text-body underline underline-offset-4 decoration-rust">Order online</a>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <input id="map-query" type="search" name="q" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
-                                class="grow basis-32 min-w-0 min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
-                            <button type="submit" class="btn btn-primary px-4 sm:px-5"><span>Find a store</span></button>
-                        </div>
-                    </form>
-                </div>
-                <div class="w-full max-w-56 lg:max-w-none mx-auto max-lg:md:row-span-2">
-                    <div class="store-map border border-navy/30">
-                        <img src="./assets/store-map.svg" alt="Map of Pennsylvania with a dot for each town that carries Hippey’s. Lancaster County is highlighted." width="640" height="403" loading="lazy" class="w-full h-auto">
-                    </div>
-                    <div class="map-caption min-h-11 text-body text-center [&>span]:hidden"></div>
-                </div>
-                <div>
-                    <h2 class="text-subhead leading-tight text-navy font-heading">Never miss a factory sale</h2>
-                    <!-- Email form. TODO: needs an action; submitting currently sends nothing -->
-                    <form>
-                        <div class="flex flex-wrap items-center justify-between gap-x-4">
-                            <label for="sale-email" class="text-body">Email address</label>
-                            <a href="./factory-sale.html" class="inline-flex items-center min-h-11 text-body underline underline-offset-4 decoration-rust">About the sale</a>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <input id="sale-email" type="email" name="email" autocomplete="email" spellcheck="false" required
-                                class="grow basis-32 min-w-0 min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
-                            <button type="submit" class="btn btn-secondary px-4 sm:px-5"><span>Notify me</span></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
         <section id="products" class="bg-cream py-8 lg:py-10">
             <div class="max-w-7xl mx-auto px-6 lg:px-12">
                 <div class="flex flex-col gap-1 text-center">
@@ -141,6 +101,43 @@
                             <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See ring bologna</span>
                         </span>
                     </a>
+                </div>
+            </div>
+        </section>
+        <!-- Two separate cards: find a store, or hear about the factory sale -->
+        <section id="where-to-buy" class="bg-parchment py-8 lg:py-10 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-[2.5fr_1fr] *:min-w-0 gap-8">
+                <div class="lift-card grid md:grid-cols-[1.7fr_1fr] lg:grid-cols-[2.4fr_1fr] *:min-w-0 items-center gap-x-6 gap-y-4 p-5 lg:p-6">
+                    <div>
+                        <div class="store-map border border-navy/30">
+                            <img src="./assets/store-map.svg" alt="Map of Pennsylvania with a dot for each town that carries Hippey’s. Lancaster County is highlighted." width="640" height="403" loading="lazy" class="w-full h-auto">
+                        </div>
+                        <div class="map-caption min-h-11 text-body text-center [&>span]:hidden"></div>
+                    </div>
+                    <div class="max-md:order-first">
+                        <h2 class="text-subhead leading-tight text-navy font-heading">Find Hippey’s near you</h2>
+                        <form action="./where-to-buy.html#stores" role="search" class="card-form">
+                            <label for="map-query" class="text-body">Town or ZIP code</label>
+                            <input id="map-query" type="search" name="q" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                                class="w-full min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
+                            <button type="submit" class="btn btn-primary px-4"><span>Find a store</span></button>
+                        </form>
+                        <a href="./where-to-buy.html#order-online" class="inline-flex items-center min-h-11 mt-1 text-body underline underline-offset-4 decoration-rust">Order online</a>
+                    </div>
+                </div>
+                <div class="lift-card flex flex-col md:max-lg:flex-row">
+                    <img src="./assets/photos/factory-building.webp" alt="The Hippey’s plant on Railroad Street" loading="lazy" class="w-full md:max-lg:w-2/5 h-32 md:max-lg:h-auto lg:h-auto lg:min-h-36 lg:grow lg:basis-0 object-cover">
+                    <div class="p-5 lg:p-6 md:max-lg:grow">
+                        <h2 class="text-subhead leading-tight text-navy font-heading">Never miss a factory sale</h2>
+                        <!-- Email form. TODO: needs an action; submitting currently sends nothing -->
+                        <form class="card-form">
+                            <label for="sale-email" class="text-body">Email address</label>
+                            <input id="sale-email" type="email" name="email" autocomplete="email" spellcheck="false" required
+                                class="w-full min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
+                            <button type="submit" class="btn btn-secondary px-4"><span>Notify me</span></button>
+                        </form>
+                        <a href="./factory-sale.html" class="inline-flex items-center min-h-11 mt-1 text-body underline underline-offset-4 decoration-rust">About the sale</a>
+                    </div>
                 </div>
             </div>
         </section>

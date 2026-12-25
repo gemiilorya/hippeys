@@ -459,6 +459,11 @@ body {
     .pop-text { @apply wrap-break-word flex flex-col gap-1 min-w-0 grow text-body; }
 
     /* Home: story cards, then the timeline */
+    /* White card lifted off the page: store finder and factory sale on Home */
+    .lift-card { @apply bg-white; box-shadow: 0 2px 4px rgb(74 44 16 / 0.12), 0 18px 36px -6px rgb(74 44 16 / 0.32); }
+    .card-form { @apply grid min-[22rem]:max-md:grid-cols-[minmax(0,1fr)_auto] gap-2 mt-2; }
+    .card-form label { @apply col-span-full; }
+
     .story { @apply grid grid-cols-[min(6.5rem,32%)_minmax(0,1fr)] md:flex md:flex-col bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150; }
     .story-photo { @apply size-full object-cover md:h-40 lg:h-44; }
     .story-text { @apply wrap-break-word flex flex-col gap-1 p-4 min-w-0 grow text-body; }
