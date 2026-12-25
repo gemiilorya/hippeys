@@ -15,7 +15,6 @@
     --color-white: #fff;
     --spacing: 0.25rem;
     --container-md: 28rem;
-    --container-lg: 32rem;
     --container-xl: 36rem;
     --container-3xl: 48rem;
     --container-4xl: 56rem;
@@ -2871,11 +2870,16 @@ body {
   }
   .plate::before {
     position: absolute;
-    inset: 7%;
+    top: calc(2% * -1);
+    left: 3%;
+    width: 94%;
+    height: 94%;
     border-radius: calc(infinity * 1px);
     background-color: var(--color-navy);
     --tw-content: '';
     content: var(--tw-content);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"), radial-gradient(circle at 50% 92% in oklch, var(--color-navy) 0 34%, #7A2438 52%, var(--color-rust) 67%, #E9A03F 78%, #F5D080 88%);
+    background-blend-mode: overlay, normal;
   }
   .plate img {
     position: absolute;
@@ -2950,8 +2954,9 @@ body {
   .hero-stamp {
     pointer-events: none;
     position: absolute;
-    top: 4%;
-    left: 0px;
+    top: calc(3% * -1);
+    left: calc(3% * -1);
+    z-index: 2;
     height: auto;
     width: 26%;
     color: var(--color-navy);
