@@ -1,6 +1,8 @@
 class MainLayout extends HTMLElement {
     connectedCallback() {
         const pageContent = this.innerHTML;
+        // These pages have their own factory sale form, so the footer skips it
+        const hasOwnForm = /^(index|factory-sale)?(\.html)?$/.test(location.pathname.split("/").pop());
 
         this.innerHTML = `
             <a href="#main" class="skip-link">Skip to content</a>
@@ -88,38 +90,24 @@ class MainLayout extends HTMLElement {
             </main>
             ${window.hotDogStage?.() ?? ""}
             <footer class="bg-navy text-parchment font-body">
-                <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-8">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 md:pt-10 pb-6">
 
                     <!-- Main footer -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2
-                                lg:grid-cols-[1.3fr_0.9fr_0.7fr_0.8fr]
-                                gap-10 lg:gap-12">
+                    <div class="grid grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[1.4fr_0.8fr_1.1fr] gap-x-8 gap-y-8 lg:gap-12">
 
                         <!-- Brand statement -->
-                        <div class="flex flex-col items-start gap-3">
-                            <a href="./index.html" class="w-35 md:w-50 max-w-[70vw]">
+                        <div class="col-span-2 lg:col-span-1 flex items-center lg:items-start gap-4 lg:gap-6">
+                            <a href="./index.html" class="w-28 md:w-44 shrink-0">
                                 <img src="./assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
                                     width="1842" height="854" loading="lazy"
                                     class="w-full h-auto">
                             </a>
-                            <p class="font-heading text-cream text-subhead text-balance">Smoked with wood. Made in Denver, PA.</p>
-                            <p class="text-body">Smoked over real hickory on Railroad Street in Denver, PA, since 1969.</p>
-                        </div>
-                        <!-- Contact information -->
-                        <div id="contact" class="flex flex-col gap-3">
-                            <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider">Come visit us</h2>
-                            <address class="flex flex-col gap-3 text-body not-italic">
-                                <p>350 Railroad St.<br>Denver, PA 17517</p>
-                                <p>
-                                    <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br class="pointer-coarse:hidden">
-                                    <a href="mailto:matt@hippeysmeats.com" class="footer-link wrap-anywhere">matt@hippeysmeats.com</a>
-                                </p>
-                            </address>
+                            <p class="font-heading text-cream text-subhead text-balance min-w-0">Smoked with wood. Made in Denver, PA.</p>
                         </div>
                         <!-- Explore -->
-                        <div class="flex flex-col gap-3">
-                            <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider">Explore</h2>
+                        <nav aria-label="Footer">
+                            <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider mb-2">Explore</h2>
                             <!-- TODO: add a Blog link once that page exists -->
                             <ul class="text-body">
                                 <li><a href="./where-to-buy.html" class="footer-link">Where to Buy</a></li>
@@ -128,68 +116,50 @@ class MainLayout extends HTMLElement {
                                 <li><a href="./reviews.html" class="footer-link">Reviews</a></li>
                                 <li><a href="./wholesale.html" class="footer-link">For Retailers</a></li>
                             </ul>
+                        </nav>
+                        <!-- Contact information -->
+                        <div id="contact">
+                            <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider mb-2">Come visit us</h2>
+                            <address class="text-body not-italic">
+                                <p>340 Railroad St.<br>Denver, PA 17517</p>
+                                <p class="mt-2">
+                                    <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br class="pointer-coarse:hidden">
+                                    <a href="mailto:matt@hippeysmeats.com" class="footer-link wrap-anywhere">matt@hippeysmeats.com</a>
+                                </p>
+                            </address>
                         </div>
-
-                        <!-- Areas we serve: link each one once its page exists -->
-                        <div class="flex flex-col gap-3">
-                            <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider">Areas we serve</h2>
-                            <ul class="text-body">
-                                <li>Denver</li>
-                                <li>Pittsburgh</li>
-                                <li>Philadelphia</li>
-                                <li>Baltimore</li>
-                                <li>Washington, D.C.</li>
-                                <li>New York</li>
-                            </ul>
-                        </div>
-
                     </div>
+${hasOwnForm ? "" : `
+                    <!-- Newsletter. TODO: needs an action; submitting currently sends nothing -->
+                    <form class="mt-8 pt-6 border-t border-parchment/25 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
+                        <label for="newsletter-email" class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</label>
+                        <span class="flex flex-col xs:flex-row gap-3 xs:gap-0 md:w-[27rem]">
+                            <input
+                                id="newsletter-email"
+                                type="email"
+                                name="email"
+                                autocomplete="email"
+                                spellcheck="false"
+                                placeholder="name@example.com"
+                                required
+                                class="w-full min-w-0 px-4 py-3 bg-cream border border-cream
+                                    text-navy font-body text-body placeholder:text-charcoal/75"
+                            >
+                            <button type="submit" class="btn btn-accent shrink-0">
+                                <span>Notify me</span>
+                            </button>
+                        </span>
+                    </form>`}
 
-                    <!-- Newsletter -->
-                    <div class="bg-cream text-navy border-l-4
-                                border-rust px-6 sm:px-8 py-8 mt-12 flex flex-col
-                                lg:flex-row items-start lg:items-center
-                                justify-between gap-6">
-
-                        <!-- Newsletter copy -->
-                        <div class="flex flex-col gap-1">
-                            <p class="eyebrow">Straight from the smokehouse</p>
-                            <h2 class="font-heading text-navy text-subhead">Be the first to know.</h2>
-                            <p class="text-body">Hear about our next factory sale.</p>
-                        </div>
-                        <!-- Email form. TODO: needs an action; submitting currently sends nothing -->
-                        <form class="flex flex-col gap-1 w-full lg:w-auto">
-                            <label for="newsletter-email" class="text-body">Email address</label>
-                            <div class="flex flex-col sm:flex-row gap-3 sm:gap-0">
-                                <input
-                                    id="newsletter-email"
-                                    type="email"
-                                    name="email"
-                                    autocomplete="email"
-                                    spellcheck="false"
-                                    placeholder="name@example.com"
-                                    required
-                                    class="w-full sm:w-72 min-w-0 px-4 py-3
-                                        bg-transparent border border-navy/60
-                                        text-navy font-body text-body
-                                        placeholder:text-charcoal/75
-                                        focus:border-rust transition-colors"
-                                >
-                                <button type="submit" class="btn btn-accent shrink-0">
-                                    <span>Notify me</span>
-                                </button>
-                            </div>
-                        </form>
-
-                    </div>
-
-                    <!-- Copyright and social links -->
+                    <!-- Areas we serve: link each one once its page exists -->
                     <!-- TODO: add Privacy Policy, Cookie Policy and Instagram links once their URLs exist -->
-                    <div class="mt-8 flex flex-col sm:flex-row
-                                justify-between items-center gap-4">
-                        <p>© 2026 Denver Meat Co.</p>
-                        <a href="https://facebook.com/HippeysMeats" class="footer-link">Facebook</a>
-                        <p class="font-secondary text-body text-rust-light font-bold">#ILoveHippeys</p>
+                    <div class="mt-6 pt-4 border-t border-parchment/25 flex flex-col lg:flex-row justify-between lg:items-center gap-x-8 gap-y-2 text-small">
+                        <p>Serving Denver, Pittsburgh, Philadelphia, Baltimore, Washington, D.C. and New York</p>
+                        <p class="flex flex-wrap items-center gap-x-5">
+                            <span>© 2026 Denver Meat Co.</span>
+                            <a href="https://facebook.com/HippeysMeats" class="footer-link">Facebook</a>
+                            <span class="font-secondary text-rust-light font-bold">#ILoveHippeys</span>
+                        </p>
                     </div>
 
                 </div>

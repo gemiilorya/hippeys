@@ -31,13 +31,23 @@ if (!still.matches) {
             target.classList.remove("move-wait");
             target.classList.add("move-in");
         }
-    }, { threshold: 0.35 });
+    }, { threshold: 0.3 });
 
-    for (const group of document.querySelectorAll(".pop, .photo, .plate")) {
+    for (const group of document.querySelectorAll(".pop, .photo, .plate, .print, .scroll, .tags, .road")) {
         if (!group.matches(".plate")) group.classList.add("move-wait");
         observer.observe(group);
         group.addEventListener("pointerenter", () => moveAgain(group));
         group.addEventListener("click", () => moveAgain(group));
+    }
+
+    // Smokehouse rings: a nudge or a tap sets one swinging again
+    for (const ring of document.querySelectorAll(".bologna:not(.bologna-still)")) {
+        const nudge = () => {
+            if (ring.getAnimations().some(a => a.playState === "running")) return;
+            ring.animate([0, 3.5, -2.6, 1.6, -0.8, 0].map(deg => ({ transform: `rotate(${deg}deg)` })), { duration: 2400, easing: "ease-in-out" });
+        };
+        ring.addEventListener("pointerenter", nudge);
+        ring.addEventListener("click", nudge);
     }
 
     // The plate leans toward the mouse
