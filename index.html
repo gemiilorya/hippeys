@@ -12,6 +12,7 @@
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
+    <script src="js/motion.js" type="module"></script>
     <script src="js/reviews.js" type="module"></script>
     <title>Denver Meat Co.</title>
 </head>
@@ -44,9 +45,9 @@
                 <!-- The plate. To change the food, swap in any photo with a transparent background -->
                 <div class="plate">
                     <img src="./assets/photos/main-ring.webp" alt="A pack of Hippey’s Ring Bologna, with franks and a bologna beside it"
-                        width="606" height="1000" fetchpriority="high" class="plate-food">
-                    <img src="./assets/photos/main-bologna.webp" alt="" width="162" height="420" class="plate-bit plate-slice">
-                    <img src="./assets/photos/main-franks.webp" alt="" width="760" height="536" class="plate-bit plate-franks">
+                        width="606" height="1000" fetchpriority="high" class="plate-food" data-move="swing">
+                    <img src="./assets/photos/main-bologna.webp" alt="" width="151" height="420" class="plate-bit plate-slice" data-move="drop">
+                    <img src="./assets/photos/main-franks.webp" alt="" width="760" height="536" class="plate-bit plate-franks" data-move="roll">
                     <!-- Stamp: turns as the page scrolls. Repeats what the page already says -->
                     <svg class="hero-stamp" viewBox="0 0 160 160" aria-hidden="true">
                         <circle cx="80" cy="80" r="79" class="fill-cream"/>
@@ -75,19 +76,19 @@
                 </div>
                 <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
                     <a href="./ring-bologna.html" class="pop group">
-                        <span class="pop-food"><img src="./assets/photos/main-ring.webp" alt="" width="606" height="1000" loading="lazy"></span>
+                        <span class="pop-food"><img data-move="swing" src="./assets/photos/main-ring.webp" alt="" width="606" height="1000" loading="lazy"></span>
                         <h3 class="text-subhead font-secondary text-navy font-bold uppercase">Ring Bologna</h3>
-                        <p>Horseshoe-shaped and hickory-smoked. Original, Garlic, Jalapeño &amp; Cheese, Honey.</p>
+                        <p>Horseshoe-shaped and hickory-smoked. Regular, Honey, Garlic, Jalapeño &amp; Cheese and Fine Ground.</p>
                         <span class="mt-auto pt-3 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See ring bologna</span>
                     </a>
                     <a href="./franks.html" class="pop group">
-                        <span class="pop-food"><img src="./assets/photos/main-franks.webp" alt="" width="760" height="536" loading="lazy"></span>
+                        <span class="pop-food"><img data-move="roll" src="./assets/photos/main-franks.webp" alt="" width="760" height="536" loading="lazy"></span>
                         <h3 class="text-subhead font-secondary text-navy font-bold uppercase">Franks</h3>
-                        <p>#1, #2 and #4 in the U.S. Chili Cheese, Cheese, Jalapeño &amp; Cheese and more.</p>
+                        <p>#1, #2 and #4 in the U.S. Original, All Beef, Chili Cheese, and Jalapeño &amp; Cheese.</p>
                         <span class="mt-auto pt-3 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See franks</span>
                     </a>
                     <a href="./meat-sticks.html" class="pop group">
-                        <span class="pop-food"><img src="./assets/photos/real-sticks.webp" alt="" width="609" height="1000" loading="lazy"></span>
+                        <span class="pop-food"><img data-move="drop" src="./assets/photos/real-sticks-smoked-cutout.webp" alt="" width="556" height="873" loading="lazy"></span>
                         <h3 class="text-subhead font-secondary text-navy font-bold uppercase">Meat Sticks</h3>
                         <p>Snack sticks, Sweet Bologna and Hot Pepper Cheese. The 3 PM fix.</p>
                         <span class="mt-auto pt-3 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See meat sticks</span>

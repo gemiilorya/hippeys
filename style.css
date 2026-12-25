@@ -79,7 +79,6 @@
     }
 }
 
-@keyframes plate-in { from { opacity: 0; scale: 0.9; } }
 @keyframes plate-swing {
     0% { opacity: 0; transform: rotate(13deg); }
     12% { opacity: 1; }
@@ -109,9 +108,8 @@
     100% { opacity: 0; transform: translateY(-25%); }
 }
 
-@keyframes photo-settle { from { scale: 1.18; } to { scale: 1; } }
+@keyframes photo-settle { from { transform: scale(1.35) rotate(4deg); } }
 @keyframes plate-turn { to { rotate: 14deg; } }
-@keyframes bit-in { from { opacity: 0; scale: 0.6; } }
 @keyframes bit-drift { to { translate: 0 var(--drift, 0); } }
 
 @keyframes stamp-turn {
@@ -375,7 +373,9 @@ body {
     .plate-tall .plate-food { @apply w-auto h-full left-1/2 top-0 -translate-x-1/2; }
     .plate-wide .plate-food { @apply w-[92%] left-[4%] top-1/2 -translate-y-1/2; }
 
-    .plate-swing .plate-food { transform-origin: 50% 0; }
+    .plate-food, .pop-food [data-move="swing"] { transform-origin: 50% 0; }
+    .plate-roll .plate-food, .plate-drop .plate-food { transform-origin: 50% 50%; }
+    .plate { transition: transform 250ms ease-out; }
 
     .plate-smoke {
         @apply absolute left-[22%] top-[-4%] w-[56%] h-auto pointer-events-none fill-none stroke-[#b9aea2] opacity-0;
@@ -447,16 +447,27 @@ body {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        /* Browsers without scroll timelines show a still hero */
+        /* Home hero: each product arrives its own way. Where scroll timelines
+           exist, the plate also turns as you scroll. */
+        .plate-food { animation: plate-swing 2400ms ease-in-out backwards; }
+        .plate-franks { animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .plate-slice { animation: plate-drop 900ms 500ms backwards; }
+
         @supports (animation-timeline: scroll()) {
             .plate-food {
-                animation: plate-in 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards, plate-turn linear both;
+                animation: plate-swing 2400ms ease-in-out backwards, plate-turn linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
             }
 
-            .plate-bit {
-                animation: bit-in 600ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
+            .plate-franks {
+                animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
+                animation-timeline: auto, scroll(root);
+                animation-range: normal, 0 100svh;
+            }
+
+            .plate-slice {
+                animation: plate-drop 900ms 500ms backwards, bit-drift linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
             }
@@ -474,13 +485,12 @@ body {
         .plate-drop .plate-food { animation: plate-drop 900ms backwards; }
         .plate-smoke { animation: smoke-rise 3200ms 300ms ease-out; }
 
-        @supports (animation-timeline: view()) {
-            .photo img {
-                animation: photo-settle linear both;
-                animation-timeline: view();
-                animation-range: entry 0% cover 45%;
-            }
-        }
+        /* Cards and flavor photos: js/motion.js adds .move-in when they are seen */
+        .pop.move-wait [data-move] { opacity: 0; }
+        .pop.move-in [data-move="swing"] { animation: plate-swing 2400ms ease-in-out backwards; }
+        .pop.move-in [data-move="roll"] { animation: plate-roll 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .pop.move-in [data-move="drop"] { animation: plate-drop 900ms backwards; }
+        .photo.move-in img { animation: photo-settle 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 
         .tied-string rect {
             animation: string-run 900ms 500ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
@@ -502,9 +512,6 @@ body {
             }
 
             .pop:hover .pop-food img { translate: 0 -8px; }
-
-            .plate-product .plate-food { transition: rotate 300ms cubic-bezier(0.22, 1, 0.36, 1); }
-            .plate-product:hover .plate-food { rotate: -4deg; }
         }
     }
 
