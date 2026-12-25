@@ -98,12 +98,12 @@ const memory = {
 
 if (!calm.matches) {
     const first = !memory.get("dogs-intro");
-    const arriving = memory.get("dogs-line");
+    const arriving = LINES.find(line => line === memory.get("dogs-line"));
     const home = pageName(location.pathname) === "index";
     memory.set("dogs-intro", "seen");
     memory.set("dogs-line", "");
 
-    if (first || (arriving && arriving !== "blocked")) {
+    if (first || arriving) {
         const curtain = first
             ? addCurtain("arrive", home ? 3 : 1, home ? "Smoked with wood. Made in Denver, PA." : LINES[0])
             : addCurtain("arrive", 1, arriving);
