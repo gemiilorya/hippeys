@@ -57,8 +57,6 @@ function createReviewCard(review, layout = "landing") {
         shrink-0 ${cardWidth}
         snap-start bg-white
         border border-charcoal/20
-        hover:border-rust
-        transition-colors duration-300
         p-6 lg:p-8 flex flex-col
     `;
 
@@ -94,13 +92,13 @@ function createReviewCard(review, layout = "landing") {
                 data-initials
                 aria-hidden="true"
                 class="w-12 h-12 shrink-0 rounded-full
-                       bg-parchment text-rust
+                       bg-parchment text-navy
                        font-secondary text-lg
                        flex items-center justify-center">
             </div>
 
             <!-- Customer name and information -->
-            <div>
+            <div class="min-w-0 wrap-break-word">
                 <h3
                     data-name
                     class="font-secondary text-navy
@@ -258,7 +256,7 @@ async function loadReviews() {
 
         if (status) {
             status.textContent =
-                "Customer reviews are currently unavailable.";
+                "Unable to load reviews. Refresh the page to try again.";
         }
 
         console.error("Error loading reviews:", error);
@@ -279,6 +277,9 @@ function initializeLandingCarousel(container) {
     const nextButton =
         document.getElementById("review-next");
 
+    const controls =
+        document.getElementById("review-controls");
+
     if (!container || !prevButton || !nextButton) return;
 
     // Calculate the width of one card, including the gap
@@ -296,12 +297,22 @@ function initializeLandingCarousel(container) {
 
     // Update navigation button states
     function updateButtons() {
-        prevButton.disabled =
-            container.scrollLeft <= 1;
+        const maxScroll =
+            container.scrollWidth - container.clientWidth;
 
-        nextButton.disabled =
-            container.scrollLeft + container.clientWidth
-            >= container.scrollWidth - 1;
+        // Nothing to scroll: the controls would do nothing
+        controls?.classList.toggle("hidden", maxScroll <= 1);
+
+        // aria-disabled keeps focus on a button that reaches its end
+        prevButton.setAttribute(
+            "aria-disabled",
+            String(container.scrollLeft <= 1)
+        );
+
+        nextButton.setAttribute(
+            "aria-disabled",
+            String(container.scrollLeft >= maxScroll - 1)
+        );
     }
 
     // Previous review
@@ -360,7 +371,7 @@ async function loadReviewGrid() {
         console.error("Error loading review grid:", error);
 
         grid.textContent =
-            "Customer reviews are currently unavailable.";
+            "Unable to load reviews. Refresh the page to try again.";
     }
 }
 
