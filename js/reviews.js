@@ -194,8 +194,8 @@ async function loadRating() {
 
                 </div>
 
-                <p class="text-rust font-secondary
-                          text-lg mt-5">
+                <p class="text-rust font-secondary font-bold
+                          text-xl mt-5">
                     From ${Number(data.totalReviews).toLocaleString()}
                     Google reviews
                 </p>

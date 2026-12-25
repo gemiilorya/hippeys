@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <title>Our Meats</title>
 </head>
 <body>
@@ -12,12 +16,15 @@
         <section class="bg-cream pt-0 pb-10 md:py-20">
             <img
                 src="./assets/photos/hanging-ring-bologna.webp"
+                srcset="./assets/photos/hanging-ring-bologna-small.webp 1200w, ./assets/photos/hanging-ring-bologna.webp 2000w"
+                sizes="100vw"
+                fetchpriority="high"
                 alt="Ring Bologna in a rack"
                 width="2000" height="1335"
-                class="w-full h-60 md:h-100 object-cover object-[center_65%]"
+                class="w-full h-44 md:h-100 object-cover object-[center_65%]"
             >
             <h1 class="text-hero font-heading text-navy text-center px-6 mt-4 md:mt-0">Our Meats</h1>
-            <h3 class="text-subheading leading-tight md:leading-normal font-secondary text-rust text-center px-6">Smoked over real hickory in Denver, PA. Here's everything we make.</h3>
+            <p class="text-subheading leading-tight md:leading-normal font-secondary text-rust text-center px-6">Smoked over real hickory in Denver, PA. Here's everything we make.</p>
         </section>
         <section class="bg-parchment flex flex-col md:flex-row items-center md:items-stretch justify-center gap-6 lg:gap-10 py-14 md:py-20 px-6">
             <div class="bg-white border border-charcoal/20 w-full max-w-85 min-h-120 md:min-h-130 flex items-center justify-start flex-col">
@@ -25,9 +32,10 @@
                     src="./assets/photos/ring-bologna-pack.webp"
                     alt="Ring Bologna"
                     width="900" height="1200"
+                    loading="lazy"
                     class="w-full aspect-square object-cover px-3 pt-3"
                 >
-                <h3 class="text-card-title font-secondary text-navy font-bold uppercase">Ring Bologna</h3>
+                <h2 class="text-card-title font-secondary text-navy font-bold uppercase">Ring Bologna</h2>
                 <p class="text-body-fluid text-center px-4">
                     Horseshoe-shaped, hand-tied, hickory-smoked.
                 <p class="text-body-fluid text-center mt-2 uppercase text-rust font-black">
@@ -47,9 +55,10 @@
                     src="./assets/photos/franks-pack.webp"
                     alt="Franks"
                     width="900" height="1200"
+                    loading="lazy"
                     class="w-full aspect-square object-cover px-3 pt-3"
                 >
-                <h3 class="text-card-title font-secondary text-navy font-bold uppercase">Franks</h3>
+                <h2 class="text-card-title font-secondary text-navy font-bold uppercase">Franks</h2>
                 <p class="text-body-fluid text-center px-4">
                     #1 THE DAILY MEAL
                 <p class="text-body-fluid text-center mt-2 uppercase text-rust font-black">
@@ -69,9 +78,10 @@
                     src="./assets/photos/meat-sticks-pack.webp"
                     alt="Meat Sticks"
                     width="900" height="1200"
+                    loading="lazy"
                     class="w-full aspect-square object-cover px-3 pt-3"
                 >
-                <h3 class="text-card-title font-secondary text-navy font-bold uppercase">Meat Sticks</h3>
+                <h2 class="text-card-title font-secondary text-navy font-bold uppercase">Meat Sticks</h2>
                 <p class="text-body-fluid text-center px-4">
                     Grab-and-go and lunchbox-ready. 
                 <p class="text-body-fluid text-center mt-2 uppercase text-rust font-black">
@@ -91,10 +101,10 @@
             <div class="flex flex-col md:flex-row items-center justify-center gap-5 md:gap-0 w-full">
                 <div class="bg-gray-400 h-40 w-full md:w-1/2 max-w-100"></div>
                 <div class="flex flex-col text-center md:text-start md:px-5">
-                    <p class="text-body-large font-secondary text-rust uppercase">from the deli case</p>
-                    <h4 class="font-heading text-navy text-subheading">
+                    <p class="text-card-title font-secondary font-bold text-rust uppercase">from the deli case</p>
+                    <h3 class="font-heading text-navy text-subheading">
                         Minced Bologna · <br> Old Fashion Sweet Bologna
-                    </h4>
+                    </h3>
                     <p class="text-body-fluid italic">Ask for Hippey's at your deli counter</p>
                 </div>
             </div>
@@ -104,11 +114,12 @@
                 src="./assets/photos/daily-meal.webp" 
                 alt="Daily Meal"
                 width="800" height="533"
+                loading="lazy"
                 class="w-60 md:w-2/5 md:max-w-85 h-auto"
             >
             <div class="border-l-2 border-rust h-50 mx-2 hidden md:block"></div>
             <div class="flex flex-col text-center md:text-start md:px-10">
-                <p class="font-secondary text-rust text-card-title font-bold">The Daily Meal, July 2026</p>
+                <p class="font-secondary text-rust-light text-card-title font-bold">The Daily Meal, July 2026</p>
                 <h3 class="font-heading text-white text-subheading">Chili Cheese Franks #1 · Cheese Franks #2 · Jalapeño & Cheese Franks #4</h3>
                 <p class="text-white text-body-fluid italic">Also put to the test in the DC101 taste test</p>
             </div>
@@ -119,14 +130,15 @@
                 <p class="text-body-fluid">
                     From classic chili dogs to crowd-pleasing snacks, get recipe ideas that put our smoked meats to work.
                 </p>
-                <a href="./recipes.html" class="text-rust text-body-large inline-flex items-center min-h-11 self-start italic hover:ml-5 transition-all duration-300 ease-in-out mt-2">
+                <a href="./recipes.html" class="text-navy underline decoration-rust underline-offset-4 text-body-large inline-flex items-center min-h-11 self-start italic hover:ml-5 transition-all duration-300 ease-in-out mt-2">
                     Recipe Ideas →
                 </a>
             </div>
             <img 
-                src="https://denvermeats.com/wp-content/uploads/2023/09/Screenshot-2023-09-12-at-11-04-57-July-2023-Denver-Meat-Co.png" 
+                src="./assets/photos/chili-dogs.webp" 
                 alt="Daily Meal"
                 width="320" height="202"
+                loading="lazy"
                 class="w-full max-w-85 md:w-2/5 h-auto"
             >
         </section>

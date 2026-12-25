@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/recipe-filter.js" defer></script>
     <title>Recipes</title>
 </head>
@@ -60,15 +64,16 @@
                         data-category="franks game-day weeknight">
                     <img src="images/blt-dog.jpg"
                         alt="BLT Dog"
+                        loading="lazy"
                         class="w-full aspect-video object-cover">
-                    <h3 class="font-heading text-xl text-navy mt-4">
+                    <h2 class="font-heading text-xl text-navy mt-4">
                         BLT Dog
-                    </h3>
+                    </h2>
                     <p class="font-body text-lg text-charcoal mt-2">
                         <!-- Insert recipe description -->
                     </p>
                     <a href="./franks.html"
-                    class="inline-block bg-rust text-cream
+                    class="inline-block bg-rust text-white
                             font-secondary font-bold px-4 py-2.5 mt-4">
                         Franks &rarr;
                     </a>
@@ -78,15 +83,16 @@
                         data-category="ring-bologna weeknight">
                     <img src="images/stuffed-peppers.jpg"
                         alt="Ring Bologna Stuffed Peppers"
+                        loading="lazy"
                         class="w-full aspect-video object-cover">
-                    <h3 class="font-heading text-xl text-navy mt-4">
+                    <h2 class="font-heading text-xl text-navy mt-4">
                         Ring Bologna Stuffed Peppers
-                    </h3>
+                    </h2>
                     <p class="font-body text-lg text-charcoal mt-2">
                         <!-- Insert recipe description -->
                     </p>
                     <a href="./ring-bologna.html"
-                    class="inline-block bg-rust text-cream
+                    class="inline-block bg-rust text-white
                             font-secondary font-bold px-4 py-2.5 mt-4">
                         Ring Bologna &rarr;
                     </a>

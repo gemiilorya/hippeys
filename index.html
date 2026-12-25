@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/photos/hero-ring-bologna.webp" fetchpriority="high">
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/reviews.js" type="module"></script>
     <title>Denver Meat Co.</title>
 </head>
@@ -12,7 +17,7 @@
     <main-layout class="flex flex-1 flex-col">
         <!-- 17rem is the height of the desktop header, so the buttons stay above the fold -->
         <section id="hero" class="relative isolate min-h-[max(26rem,calc(100svh-12rem))] md:min-h-[max(32rem,calc(100svh-17rem))] px-6 py-8 md:py-16
-                                bg-[url('./assets/photos/hero-ring-bologna.webp')] bg-cover bg-center bg-no-repeat motion-safe:lg:bg-fixed
+                                bg-[url('./assets/photos/hero-ring-bologna.webp')] bg-navy bg-cover bg-center bg-no-repeat motion-safe:lg:bg-fixed
                                 before:absolute before:inset-0 before:-z-10 before:bg-black/55
                                 flex flex-col items-center justify-center text-center gap-5 md:gap-8">
             <p class="eyebrow bg-cream px-4 py-2">Railroad Street · Denver, PA · Est. 1969</p>
