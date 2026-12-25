@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <title>Ring Bologna</title>
 </head>
 <body>
@@ -17,7 +21,7 @@
                 class="order-last md:order-none w-full md:w-1/2 xl:w-150 h-auto"
             >
             <div class="flex flex-col md:ps-8 lg:px-10 gap-3">
-                <p class="font-secondary text-rust text-card-title uppercase">ring bologna</p>
+                <p class="font-secondary font-bold text-rust text-card-title uppercase">ring bologna</p>
                 <h1 class="text-section font-heading text-navy leading-tight">
                     The ring bologna Lancaster County grew up on
                 </h1>
@@ -45,7 +49,7 @@
             <div class="flex flex-wrap justify-center gap-x-5 gap-y-8 w-full text-center">
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
                     <div class="bg-gray-400 w-full h-32 md:h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-card-title font-secondary font-bold text-rust">
                         Original
                     </h3>
                     <p class="text-body-fluid">
@@ -54,7 +58,7 @@
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
                     <div class="bg-gray-400 w-full h-32 md:h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-card-title font-secondary font-bold text-rust">
                         Garlic
                     </h3>
                     <p class="text-body-fluid">
@@ -63,7 +67,7 @@
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
                     <div class="bg-gray-400 w-full h-32 md:h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-card-title font-secondary font-bold text-rust">
                         Jalapeño & Cheese
                     </h3>
                     <p class="text-body-fluid">
@@ -72,7 +76,7 @@
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
                     <div class="bg-gray-400 w-full h-32 md:h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-card-title font-secondary font-bold text-rust">
                         Honey
                     </h3>
                     <p class="text-body-fluid">
@@ -88,7 +92,7 @@
             <div class="grid md:grid-cols-3 gap-8 w-full max-w-316 text-center">
                 <div class="flex flex-col items-center">
                     <div class="bg-gray-400 aspect-video w-full"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-card-title font-secondary font-bold text-rust">
                         Fried for breakfast
                     </h3>
                     <p class="text-body-fluid">
@@ -97,12 +101,13 @@
                 </div>
                 <div class="flex flex-col items-center">
                     <img 
-                        src="https://denvermeats.com/wp-content/uploads/2022/11/Charcuterie-Board.png" 
+                        src="./assets/photos/bologna-board.webp" 
                         alt="Ring Bologna card"
                         width="500" height="500"
+                        loading="lazy"
                         class="aspect-video w-full object-cover"
                     >
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-card-title font-secondary font-bold text-rust">
                         On a board
                     </h3>
                     <p class="text-body-fluid">
@@ -111,7 +116,7 @@
                 </div>
                 <div class="flex flex-col items-center">
                     <div class="bg-gray-400 aspect-video w-full"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-card-title font-secondary font-bold text-rust">
                         In the pan
                     </h3>
                     <p class="text-body-fluid">

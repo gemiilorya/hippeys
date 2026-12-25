@@ -3,24 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/photos/wholesale.webp" fetchpriority="high">
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <title>For Retailers</title>
 </head>
 <body>
     <main-layout>
         <section class="bg-[url('./assets/photos/wholesale.webp')]
                 min-h-[clamp(350px,40vw,500px)]
-                bg-cover bg-center bg-no-repeat relative isolate
+                bg-navy bg-cover bg-center bg-no-repeat relative isolate
                 flex flex-col justify-end
                 px-5 sm:px-10 lg:px-20
-                pt-40 pb-5 md:pb-8
+                pt-32 md:pt-40 pb-6 md:pb-8
                 before:absolute before:inset-0
                 before:content-['']
                 before:bg-linear-to-b
                 before:from-transparent
-                before:from-30%
-                md:before:from-[66.67%]
+                before:from-0%
+                before:via-navy/75
+                before:via-45%
                 before:to-navy
                 before:to-100%
                 before:-z-10
@@ -32,6 +38,9 @@
                 <p class="font-secondary text-subheading mt-2">
                     Hickory-smoked meats people already ask for by name.
                 </p>
+                <a href="#wholesale-contact" class="btn btn-accent mt-4">
+                    <span>Carry Hippey’s in your store</span>
+                </a>
             </div>
         </section>
         <section class="bg-cream px-5 sm:px-10 lg:px-20 py-12 md:py-20">
@@ -53,7 +62,7 @@
                             Award-winning franks
                         </h3>
                         <p class="font-body text-body-fluid text-charcoal">
-                            <span class="font-bold text-rust">#1, #2 and #4</span> in The Daily Meal's July 2025 ranking.
+                            <span class="font-bold text-navy">#1, #2 and #4</span> in The Daily Meal's July 2025 ranking.
                         </p>
                     </article>
                     <article class="border border-navy/20 border-t-4 border-t-rust p-6">
@@ -142,7 +151,7 @@
                     <a href="./products.html"
                     class="w-fit relative isolate inline-flex items-center justify-center
                             overflow-hidden border border-rust bg-rust px-8 py-3
-                            font-secondary text-body-large md:text-xl text-cream
+                            font-secondary text-body-large md:text-xl text-white
                             transition-colors duration-300
                             before:absolute before:inset-0 before:z-0
                             before:scale-0 before:bg-navy before:content-['']
@@ -204,7 +213,7 @@
                 <!-- Confirm delivery area and distributors with Matt -->
             </div>
         </section>
-        <section class="bg-cream px-6 py-12 md:py-16">
+        <section id="wholesale-contact" class="bg-cream px-6 py-12 md:py-16">
             <div class="max-w-6xl mx-auto">
                 <div class="bg-parchment border border-navy/40
                             px-6 py-8 lg:px-10
@@ -218,7 +227,7 @@
                         <p class="font-body text-body-fluid text-charcoal">
                             Give us a call at
                             <a href="tel:+17173366577"
-                            class="inline-flex items-center min-h-11 font-bold text-rust underline underline-offset-4
+                            class="inline-flex items-center min-h-11 font-bold text-navy underline decoration-rust underline-offset-4
                                     hover:text-navy transition-colors duration-300">
                                 717-336-6577
                             </a>

@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/reviews.js" type="module"></script>
     <title>Reviews</title>
 </head>
@@ -14,12 +18,12 @@
             <h1 class="text-4xl md:text-7xl font-heading text-navy text-center px-6 lg:px-50">
                 What people say about Hippey's
             </h1>
-            <p class="text-base md:text-xl text-center text-rust font-secondary">
+            <p class="text-lg md:text-xl text-center text-charcoal">
                 Fifty-seven years of ring bologna, franks and meat sticks, and the reviews to match.
             </p>    
         </section>
         <section class="bg-parchment flex flex-col py-14 md:py-20 px-6 items-center justify-center gap-6 md:gap-10">
-            <p class="text-base md:text-xl text-center text-rust font-secondary uppercase">Customer Reviews</p>
+            <p class="text-xl text-center text-rust font-secondary font-bold uppercase">Customer Reviews</p>
             <h1 class="text-4xl md:text-7xl text-navy font-heading text-center">Good meat. Good words.</h1>
                 <div id="rating-summary"></div>
                 <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
@@ -42,7 +46,7 @@
                     What our customers say.
                 </h2>
                 <p class="font-secondary text-base
-                        text-rust text-center mb-5">
+                        text-charcoal text-center mb-5">
                     Swipe or drag to explore reviews
                 </p>
                 <div

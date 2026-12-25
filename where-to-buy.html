@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/stores.js" type="module"></script>
     <title>Where to buy</title>
 </head>
 <body>
     <main-layout>
-        <section class="bg-cream flex flex-col items-center justify-center text-center gap-3 md:gap-0 py-12 md:py-20 px-6">
+        <section class="bg-cream flex flex-col items-center justify-center text-center gap-3 md:gap-0 py-8 md:py-20 px-6">
             <h1 class="font-heading text-hero leading-[1.1] md:leading-normal text-navy">
                 Where to buy Hippey's
             </h1>
@@ -18,14 +22,9 @@
                 On the shelf at your local store, or delivered to your door.
             </p>
         </section>
-        <section id="stores" class="bg-parchment py-14 md:py-20">
+        <section id="stores" class="bg-parchment py-8 md:py-20">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-6 md:gap-8">
-                <div class="flex flex-col gap-3 text-center">
-                    <h2 class="font-heading text-page-title leading-tight text-navy">Find a store</h2>
-                    <p class="text-lg">
-                        Not every store carries every item. Call first to check they have the one you want.
-                    </p>
-                </div>
+                <h2 class="font-heading text-page-title leading-tight text-navy text-center">Find a store</h2>
                 <form id="store-search" role="search"
                     class="flex flex-col md:flex-row md:items-end gap-4 w-full max-w-3xl mx-auto">
                     <div class="flex flex-col gap-1 grow">
@@ -41,7 +40,10 @@
                         <span>Use my location</span>
                     </button>
                 </form>
-                <p id="store-status" role="status" class="text-lg text-center">Loading stores…</p>
+                <div class="flex flex-col gap-1 text-lg text-center">
+                    <p id="store-status" role="status">Loading stores…</p>
+                    <p>Not every store carries every item. Call first to check they have the one you want.</p>
+                </div>
                 <!-- js/stores.js fills this from data/stores.json -->
                 <ul id="store-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6"></ul>
                 <button type="button" id="store-more" class="btn btn-secondary self-center" hidden>

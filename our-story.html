@@ -3,22 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna-italic.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/photos/old-plant.webp" fetchpriority="high">
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="js/layout.js" defer blocking="render"></script>
     <title>Our Story</title>
 </head>
 <body>
     <main-layout>
-            <section class="min-h-[max(24rem,calc(100svh-14rem))] md:min-h-svh bg-[url('https://denvermeats.com/wp-content/uploads/2024/01/Old-Pic.jpg')] bg-cover bg-center bg-no-repeat motion-safe:lg:bg-fixed flex flex-col items-center justify-center text-center gap-5 px-6 md:px-20 py-10">
+            <section class="min-h-[max(24rem,calc(100svh-14rem))] md:min-h-svh bg-[url('./assets/photos/old-plant.webp')] bg-cover bg-center bg-no-repeat motion-safe:lg:bg-fixed flex flex-col items-center justify-center text-center gap-5 px-6 md:px-20 py-10">
             <p class="text-base md:text-xl text-center text-rust font-secondary uppercase">since 1969</p>
             <h1 class="text-5xl md:text-8xl text-navy font-heading">Fifty-seven years on Railroad Street</h1>
             <h2 class="text-base md:text-2xl italic">Same building. Same hickory. Third generation.</h2>
         </section>
         <section class="bg-cream flex flex-col md:flex-row px-6 lg:px-20 xl:px-50 py-14 md:py-20 items-center justify-center gap-8 md:gap-10">
             <img
-                src="https://denvermeats.com/wp-content/uploads/2024/01/Old-Pic.jpg"
+                src="./assets/photos/old-plant.webp"
                 alt="Franks"
                 width="960" height="840"
+                loading="lazy"
                 class="w-full md:w-1/2 xl:w-150 h-auto object-cover md:p-3"
             >
             <div class="flex flex-col gap-3">
@@ -97,6 +104,7 @@
                 src="./assets/photos/matt-forney.webp"
                 alt="Matt Forney"
                 width="1200" height="800"
+                loading="lazy"
                 class="w-full md:w-1/2 xl:w-150 h-auto object-cover md:p-3"
             >
         </section>
@@ -143,7 +151,7 @@
             <p class="text-lg md:text-2xl text-white text-right">
                 — Sample Customer A
             </p>
-            <a href="./reviews.html" class="self-end inline-flex items-center min-h-11 text-navy text-lg md:text-2xl text-right italic mt-6 md:mt-10 hover:mr-10 transition-all duration-300 ease-in-out">
+            <a href="./reviews.html" class="self-end inline-flex items-center min-h-11 text-white underline underline-offset-4 text-lg md:text-2xl text-right italic mt-6 md:mt-10 hover:mr-10 transition-all duration-300 ease-in-out">
                 Read reviews →
             </a>
             <div class="flex flex-col sm:flex-row sm:items-center justify-center gap-4 md:gap-20 mt-4 md:mt-0">

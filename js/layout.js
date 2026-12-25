@@ -67,8 +67,9 @@ class MainLayout extends HTMLElement {
 
                 <!-- Phone menu: drops down like a curtain -->
                 <dialog id="menu" class="curtain" aria-label="Main menu">
-                    <div class="min-h-full flex flex-col px-6 pt-4 pb-8">
-                        <div class="flex items-center justify-between gap-4">
+                    <div class="min-h-full flex flex-col px-6 pb-8">
+                        <div class="sticky top-0 z-10 -mx-6 px-6 py-3 bg-navy
+                                    flex items-center justify-between gap-4">
                             <a href="./index.html" class="w-32 shrink-0">
                                 <img src="./assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
