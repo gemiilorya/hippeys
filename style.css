@@ -43,6 +43,11 @@
     --color-rust-light: #D88B51; /* rust text on navy */
     --color-charcoal: #2A2622;
 
+    /* Shadows in warm brown, so they sit on the cream instead of graying it */
+    --shadow-md: 0 4px 6px -1px rgb(74 44 16 / 0.16), 0 2px 4px -2px rgb(74 44 16 / 0.14);
+    --shadow-lg: 0 10px 15px -3px rgb(74 44 16 / 0.18), 0 4px 6px -4px rgb(74 44 16 / 0.14);
+    --shadow-xl: 0 20px 25px -5px rgb(74 44 16 / 0.2), 0 8px 10px -6px rgb(74 44 16 / 0.14);
+
     --font-heading: "Alfa Slab One", serif;
     --font-secondary: "Rokkitt", serif;
     --font-body: "Unna", Georgia, serif;
