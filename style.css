@@ -831,7 +831,7 @@ body {
             flex flex-col items-center justify-center gap-6;
     }
 
-    .hd-troupe { @apply flex justify-center h-[min(44svh,58vw)] min-h-28 max-h-104; }
+    .hd-troupe { @apply flex justify-center h-[min(24svh,9rem)] md:h-[min(24svh,11rem)] min-h-20; }
 
     @media (prefers-reduced-motion: no-preference) {
         /* One beat is 480ms. The footer dogs stop after 8 beats. */

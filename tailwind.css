@@ -4220,10 +4220,12 @@ body {
   }
   .hd-troupe {
     display: flex;
-    height: min(44svh, 58vw);
-    max-height: calc(var(--spacing) * 104);
-    min-height: calc(var(--spacing) * 28);
+    height: min(24svh, 9rem);
+    min-height: calc(var(--spacing) * 20);
     justify-content: center;
+    @media (width >= 48rem) {
+      height: min(24svh, 11rem);
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .hd-curtain, .hd-go {

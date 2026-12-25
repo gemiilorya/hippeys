@@ -121,7 +121,7 @@ class MainLayout extends HTMLElement {
                         <div id="contact">
                             <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider mb-2">Come visit us</h2>
                             <address class="text-body not-italic">
-                                <p>340 Railroad St.<br>Denver, PA 17517</p>
+                                <p>350 Railroad St.<br>Denver, PA 17517</p>
                                 <p class="mt-2">
                                     <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br class="pointer-coarse:hidden">
                                     <a href="mailto:matt@hippeysmeats.com" class="footer-link wrap-anywhere">matt@hippeysmeats.com</a>
