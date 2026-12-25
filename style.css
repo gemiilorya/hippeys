@@ -154,6 +154,7 @@
 @keyframes dust { from { transform: none; opacity: 0.3; } to { transform: translate(40px, -14px); opacity: 0; } }
 
 /* Dancing hot dog keyframes */
+@keyframes map-dot { from { transform: scale(0); } }
 @keyframes hd-groove {
     0%, 50%, 100% { transform: none; }
     12% { transform: translateY(6px) scaleY(0.95); }
@@ -676,6 +677,14 @@ body {
         @apply flex justify-center gap-2 md:gap-6 h-36 md:h-48 pt-4 bg-parchment overflow-x-clip;
     }
 
+    /* Store map: js/store-map.js adds the dots and the flying hot dog */
+    .store-map { @apply relative border-2 border-navy bg-cream; container-type: inline-size; }
+    .map-dot { fill: var(--color-rust); stroke: white; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+    .map-hero { @apply absolute top-0 left-0 size-0 pointer-events-none; }
+    .map-hop { transform-origin: 0 0; }
+    .map-hop .hd { width: clamp(4.5rem, 17cqw, 6.5rem); translate: -38% -99%; }
+    .map-waiting .map-dot { transform: scale(0); }
+
     .hd-curtain {
         @apply fixed inset-0 z-100 bg-cream border-b-8 border-rust
             flex flex-col items-center justify-center gap-6;
@@ -693,6 +702,12 @@ body {
         :is(.hd-curtain, .hd-go) .hd-leg-b { animation: hd-kick 240ms calc(var(--i) * 120ms) calc(var(--beats) * 2) ease-in-out alternate-reverse; }
         :is(.hd-curtain, .hd-go) .hd-cape { animation: cape-flap 480ms var(--beats) ease-in-out alternate; }
         :is(.hd-curtain, .hd-go) .hd-wave { animation: hd-wave 480ms calc(var(--i) * 120ms) var(--beats) ease-in-out alternate; }
+
+        .map-open .map-dot { animation: map-dot 420ms var(--wait) cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+        .map-flying .hd-cape { animation: cape-flap 160ms infinite ease-in-out alternate; }
+        .map-hop :is(.hd-leg-a, .hd-leg-b) { transition: transform 200ms; }
+        .map-flying .hd-leg-a { transform: rotate(-30deg); }
+        .map-flying .hd-leg-b { transform: rotate(-42deg); }
 
         .hd-offstage .hd { opacity: 0; }
         .hd-go .hd-walk { animation: hd-walk 900ms calc(var(--i) * 120ms) cubic-bezier(0.22, 1, 0.36, 1) backwards; }

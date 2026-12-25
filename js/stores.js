@@ -219,6 +219,9 @@ async function start() {
         return;
     }
 
+    // "Find a store" on other pages sends the town here
+    input.value = new URLSearchParams(location.search).get("q") ?? "";
+
     input.addEventListener("input", () => {
         shown = PAGE_SIZE;
         render();
