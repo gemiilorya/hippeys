@@ -947,6 +947,9 @@ body {
         --gmp-mat-font-family: var(--font-body);
         --gmp-mat-color-primary: var(--color-navy);
         --gmp-star-rating-color: var(--color-rust);
+        --gmp-mat-color-secondary-container: var(--color-parchment);
+        --gmp-mat-color-on-secondary-container: var(--color-navy);
+        --gmp-button-border-radius: 0;
     }
 
     /* A print taped to the page */
