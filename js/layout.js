@@ -203,3 +203,4 @@ ${hasOwnForm ? "" : `
 
 customElements.define('main-layout', MainLayout);
 import("./blog.js");
+import("../comments/comments.js"); // review comments: delete this line to turn them off

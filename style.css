@@ -2,6 +2,7 @@
 @import "./css/google-reviews.css";
 @import "./css/facebook-phone.css";
 @import "./css/blog.css";
+@source not "./comments";
 
 @font-face {
     font-family: "Alfa Slab One";

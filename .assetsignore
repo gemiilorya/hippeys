@@ -1,0 +1,12 @@
+# Files Cloudflare should not publish
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+comments/README.md
+comments/worker.js
