@@ -79,9 +79,10 @@
     }
 }
 
-@keyframes hero-drift {
-    to { transform: translateY(13.5%); } /* 16% of extra photo / 116% */
-}
+@keyframes plate-in { from { opacity: 0; scale: 0.9; } }
+@keyframes plate-turn { to { rotate: 14deg; } }
+@keyframes bit-in { from { opacity: 0; scale: 0.6; } }
+@keyframes bit-drift { to { translate: 0 var(--drift, 0); } }
 
 @keyframes stamp-turn {
     to { transform: rotate(200deg); }
@@ -138,6 +139,15 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+:root {
+    --header-height: 4.5rem;
+    scroll-padding-top: calc(var(--header-height) + 1rem); /* the header stays on screen */
+}
+
+@media (min-width: 64rem) {
+    :root { --header-height: 6rem; }
+}
+
 @layer base {
     /* The page stays put behind the phone menu */
     html:has(#menu[open]) {
@@ -158,45 +168,6 @@ body {
 
     :focus-visible {
         outline-offset: 2px;
-    }
-}
-
-#navbar .mobile-nav-links {
-    border-color: transparent;
-    background-image:
-        linear-gradient(var(--color-navy), var(--color-navy)),
-        linear-gradient(var(--color-navy), var(--color-navy));
-    background-size: 100% 1px, 100% 1px;
-    background-position: center top, center bottom;
-    background-repeat: no-repeat;
-}
-
-@media (max-width: 780px) {
-    #navbar .mobile-nav-links {
-        width: 90%;
-        margin-inline: auto;
-        max-width: 100%;
-        justify-content: flex-start;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 5px 16px;
-    }
-
-    #navbar .mobile-nav-links::-webkit-scrollbar {
-        display: none;
-    }
-
-    #navbar .mobile-nav-links .menu {
-        flex: 0 0 auto;
-        flex-wrap: nowrap;
-        white-space: nowrap;
-    }
-
-    #navbar .mobile-nav-links .menu a,
-    #navbar .mobile-nav-links > a {
-        flex: 0 0 auto;
-        white-space: nowrap;
     }
 }
 
@@ -328,13 +299,47 @@ body {
 
     /* Home hero. Everything here is finished and still without motion; the
        animations are only added for people who allow them. */
-    .hero-photo {
-        @apply absolute inset-x-0 bottom-0 w-full max-w-none h-[116%] object-cover;
+    /* Home opener: food on a round navy plate, spilling past its edge */
+    .plate {
+        @apply relative aspect-square w-full max-w-88 md:max-w-none mx-auto;
+    }
+
+    .plate::before {
+        @apply absolute inset-[7%] rounded-full bg-navy content-[''];
+    }
+
+    .plate img {
+        @apply absolute h-auto max-w-none;
+        filter: drop-shadow(0 18px 20px rgb(20 12 6 / 0.35));
+    }
+
+    .plate .plate-food { @apply w-[64%] left-[17%] top-0; }
+    .plate .plate-slice { @apply w-[17%] right-0 top-[7%]; --drift: -70px; }
+    .plate .plate-franks { @apply w-[33%] left-0 bottom-[3%]; rotate: -9deg; --drift: 50px; }
+
+    .plate-note {
+        @apply absolute right-0 bottom-[3%] w-44 lg:w-56 p-3 lg:p-4
+            bg-white border border-charcoal/20 text-small text-charcoal
+            transition-colors duration-150 hover:border-rust;
     }
 
     .hero-stamp {
-        @apply absolute right-4 sm:right-8 lg:right-16 bottom-0 translate-y-1/2
-            size-28 md:size-40 text-navy pointer-events-none;
+        @apply absolute left-0 top-[4%] w-[26%] h-auto text-navy pointer-events-none;
+    }
+
+    /* Product card with the food standing out of its top edge */
+    .pop {
+        @apply flex flex-col items-center gap-2 mt-20 lg:mt-26 p-5 pt-0 lg:p-7 lg:pt-0 text-center
+            bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150;
+    }
+
+    .pop-food {
+        @apply flex items-end justify-center h-48 lg:h-60 -mt-14 lg:-mt-18 mb-3;
+    }
+
+    .pop-food img {
+        @apply h-full w-auto max-w-full object-contain transition-[translate] duration-200 ease-out;
+        filter: drop-shadow(0 12px 12px rgb(20 12 6 / 0.25));
     }
 
     .hero-stamp-ring {
@@ -346,7 +351,7 @@ body {
     }
 
     .tied svg {
-        @apply absolute pointer-events-none overflow-visible fill-none stroke-cream;
+        @apply absolute pointer-events-none overflow-visible fill-none stroke-navy;
         stroke-linecap: round;
         stroke-linejoin: round;
     }
@@ -368,16 +373,22 @@ body {
     }
 
     .tied-bow circle {
-        @apply fill-cream;
+        @apply fill-navy;
     }
 
     @media (prefers-reduced-motion: no-preference) {
         /* Browsers without scroll timelines show a still hero */
         @supports (animation-timeline: scroll()) {
-            .hero-photo {
-                animation: hero-drift linear both;
-                animation-timeline: scroll(root);
-                animation-range: 0 100svh;
+            .plate-food {
+                animation: plate-in 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards, plate-turn linear both;
+                animation-timeline: auto, scroll(root);
+                animation-range: normal, 0 100svh;
+            }
+
+            .plate-bit {
+                animation: bit-in 600ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
+                animation-timeline: auto, scroll(root);
+                animation-range: normal, 0 100svh;
             }
 
             .hero-stamp-ring {
@@ -405,6 +416,8 @@ body {
             .tied:hover .tied-bow {
                 animation: var(--bow-tie), bow-tug 450ms ease-out;
             }
+
+            .pop:hover .pop-food img { translate: 0 -8px; }
         }
     }
 

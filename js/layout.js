@@ -4,54 +4,36 @@ class MainLayout extends HTMLElement {
 
         this.innerHTML = `
             <a href="#main" class="skip-link">Skip to content</a>
-            <header>
-                <div id="navbar" class="relative z-50 w-full bg-parchment
-                                    flex flex-col items-center justify-center">
-                    <!-- Contact bar -->
-                    <div class="w-full max-w-275 px-4
-                                flex flex-wrap items-center justify-center
-                                font-secondary text-small text-center
-                                gap-x-5 pointer-fine:py-3">
-                        <a href="tel:+17173366577" class="nav-link inline-flex items-center pointer-coarse:min-h-11">Call 717-336-6577</a>
-                        <a href="#contact" class="nav-link inline-flex items-center pointer-coarse:min-h-11 uppercase tracking-wider">Contact</a>
-                    </div>
+            <header id="navbar" class="sticky top-0 z-50 bg-parchment border-b border-navy/20">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12 min-h-(--header-height) py-2
+                            flex flex-wrap items-center justify-between gap-x-3 xl:gap-x-8">
                     <!-- Logo -->
-                    <a href="./index.html" class="block w-[clamp(140px,22vw,260px)] max-w-[65vw] my-1 md:my-2">
+                    <a href="./index.html" class="shrink-0">
                         <img src="./assets/photos/logo.webp"
                             alt="Denver Meat Co. — Hippey's"
                             width="1842" height="854"
-                            class="w-full h-auto">
+                            class="w-[min(6rem,26vw)] xs:w-28 lg:w-36 xl:w-41 h-auto">
                     </a>
                     <!-- Desktop navigation -->
                     <nav aria-label="Main"
-                        class="hidden md:flex items-stretch
-                                w-[95%] lg:w-[85%] xl:w-[75%] 2xl:w-[70%]
-                                mx-auto mt-3 mb-5
-                                border-y border-navy
-                                font-secondary text-small text-navy uppercase tracking-wider">
-                        <div class="flex flex-1 min-w-0 flex-wrap
-                                    items-center justify-evenly gap-x-3 gap-y-2 px-3 py-4">
-                            <a href="./products.html" class="nav-link whitespace-nowrap">Our Meats</a>
-                            <a href="./how-we-make-it.html" class="nav-link whitespace-nowrap">How We Make It</a>
-                            <a href="./recipes.html" class="nav-link whitespace-nowrap">Recipes</a>
-                            <a href="./our-story.html" class="nav-link whitespace-nowrap">Our Story</a>
-                            <a href="./wholesale.html" class="nav-link whitespace-nowrap">For Retailers</a>
-                        </div>
-                        <a href="./where-to-buy.html"
-                        class="btn btn-nav shrink-0 px-3 lg:px-6 xl:px-8 py-4
-                                text-small whitespace-nowrap">
+                        class="hidden lg:flex items-center gap-x-4 xl:gap-x-8 ms-auto
+                                font-secondary text-body text-navy">
+                        <a href="./products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
+                        <a href="./how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
+                        <a href="./recipes.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Recipes</a>
+                        <a href="./our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
+                        <a href="./wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
+                        <a href="#contact" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
+                    </nav>
+                    <!-- Main action, then the menu button on phones and tablets -->
+                    <div class="flex items-center gap-2 xs:gap-4 font-secondary text-navy">
+                        <a href="./where-to-buy.html" class="btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
                             <span>Where to Buy</span>
                         </a>
-                    </nav>
-                    <!-- Phone bar: menu button and main action -->
-                    <div class="md:hidden w-full mt-2 px-6 py-2
-                                border-t border-navy/20
-                                flex flex-wrap items-center justify-between gap-x-3 gap-y-2
-                                font-secondary text-navy uppercase tracking-wider">
                         <button type="button" id="menu-open"
                             aria-haspopup="dialog" aria-controls="menu"
-                            class="inline-flex items-center gap-2 min-h-12 pe-1
-                                text-small uppercase tracking-wider cursor-pointer">
+                            class="lg:hidden inline-flex items-center gap-2 min-h-11 ps-1
+                                text-small font-bold cursor-pointer">
                             <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor"
                                 stroke-width="2" aria-hidden="true">
@@ -59,9 +41,6 @@ class MainLayout extends HTMLElement {
                             </svg>
                             Menu
                         </button>
-                        <a href="./where-to-buy.html" class="btn btn-nav min-h-12 px-4 py-2 text-small">
-                            <span>Where to Buy</span>
-                        </a>
                     </div>
                 </div>
 
