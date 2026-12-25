@@ -48,22 +48,26 @@
     --breakpoint-xs: 30rem;
     --breakpoint-3xl: 120rem;
 
-    /* Heading typography */
-    --text-hero: clamp(2.5rem, 6.25vw, 7.5rem);
-    --text-page-title: clamp(2.25rem, 4.5vw, 5rem);
-    --text-section: clamp(1.875rem, 3.5vw, 3.75rem);
-    --text-subheading: clamp(1.5rem, 2.5vw, 2.5rem);
-    --text-card-title: clamp(1.1875rem, 1.75vw, 1.75rem);
-
-    /* Body typography */
-    --text-body-large: clamp(1.125rem, 1.4vw, 1.375rem);
-    --text-body-fluid: clamp(1rem, 1.15vw, 1.125rem);
-    --text-small-fluid: clamp(0.875rem, 1vw, 1rem);
-    --text-caption: clamp(0.75rem, 0.9vw, 0.875rem);
-
-    /* Navigation and buttons */
-    --text-nav-fluid: clamp(0.875rem, 1vw, 1rem);
-    --text-button-fluid: clamp(0.875rem, 1.1vw, 1.125rem);
+    /* Type scale. Body is 19px. Going up, each step is x1.5 on desktop and
+       x1.25 on phones; small is body / 1.2. Use one role per piece of text:
+       display or title once per page, then headline, subhead, body, small.
+       Rust text on cream needs 19px bold or 24px, so never use it at small. */
+    --text-*: initial;
+    --text-small: 1rem;
+    --text-small--line-height: 1.4;
+    --text-body: 1.1875rem;
+    --text-body--line-height: 1.5;
+    --text-subhead: clamp(1.5rem, 1.383rem + 0.497vw, 1.78125rem);
+    --text-subhead--line-height: 1.3;
+    --text-headline: clamp(1.875rem, 1.538rem + 1.436vw, 2.6875rem);
+    --text-headline--line-height: 1.15;
+    --text-headline--letter-spacing: -0.01em;
+    --text-title: clamp(2.3125rem, 1.613rem + 2.983vw, 4rem);
+    --text-title--line-height: 1.1;
+    --text-title--letter-spacing: -0.01em;
+    --text-display: clamp(min(2.875rem, 13vw), 1.580rem + 5.525vw, 6rem);
+    --text-display--line-height: 1.05;
+    --text-display--letter-spacing: -0.015em;
 }
 
 /* js/layout.js adds the header and footer. Until it has run, the page stays
@@ -83,6 +87,8 @@ body {
     background: var(--color-cream);
     color: var(--color-charcoal);
     font-family: 'Unna', Georgia, sans-serif;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -101,6 +107,8 @@ body {
 
     p {
         text-wrap: pretty;
+        max-width: 100%;
+        overflow-wrap: break-word;
     }
 
     :focus-visible {
@@ -152,12 +160,12 @@ body {
         @apply sr-only top-4 start-4 focus:not-sr-only
             focus:absolute focus:z-60
             focus:bg-navy focus:text-cream focus:px-6 focus:py-3
-            font-secondary text-lg;
+            font-secondary text-body;
     }
 
-    /* Bold at 20px: rust on cream or parchment only passes contrast as large text */
+    /* Bold: rust on cream or parchment only passes contrast as large text */
     .eyebrow {
-        @apply font-secondary font-bold text-xl text-rust text-balance uppercase;
+        @apply font-secondary font-bold text-body text-rust text-balance uppercase tracking-wider;
     }
 
     .nav-link {
@@ -185,7 +193,7 @@ body {
 
     .curtain-link {
         @apply flex items-center min-h-14 py-1
-            font-heading text-[clamp(1.625rem,9vw,2rem)] leading-tight
+            font-heading text-headline
             decoration-rust-light underline-offset-8 hover:underline
             aria-[current=page]:underline aria-[current=page]:decoration-4;
     }
@@ -242,7 +250,7 @@ body {
     .btn {
         @apply relative isolate inline-flex items-center justify-center overflow-hidden
             border px-[min(1.5rem,6vw)] md:px-8 py-3
-            font-secondary text-lg md:text-xl text-center
+            font-secondary text-body text-center
             cursor-pointer
             transition-[color,border-color,scale] duration-150 ease-out
             active:scale-[0.96]
@@ -277,7 +285,7 @@ body {
         @apply border-2 border-navy rounded-md
             px-4 md:px-6 py-2.5 min-h-11
             font-secondary font-bold
-            text-base md:text-xl
+            text-small
             text-navy bg-transparent
             whitespace-nowrap cursor-pointer
             transition-colors duration-200;

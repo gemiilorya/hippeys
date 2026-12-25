@@ -15,32 +15,32 @@
 <body>
     <main-layout>
         <section class="bg-cream flex flex-col items-center justify-center text-center gap-3 md:gap-0 py-8 md:py-20 px-6">
-            <h1 class="font-heading text-hero leading-[1.1] md:leading-normal text-navy">
+            <h1 class="font-heading text-display leading-[1.1] md:leading-normal text-navy">
                 Where to buy Hippey's
             </h1>
-            <p class="font-secondary text-subheading text-rust">
+            <p class="font-secondary text-subhead text-rust">
                 On the shelf at your local store, or delivered to your door.
             </p>
         </section>
         <section id="stores" class="bg-parchment py-8 md:py-20">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-6 md:gap-8">
-                <h2 class="font-heading text-page-title leading-tight text-navy text-center">Find a store</h2>
+                <h2 class="font-heading text-headline leading-tight text-navy text-center">Find a store</h2>
                 <form id="store-search" role="search"
                     class="flex flex-col md:flex-row md:items-end gap-4 w-full max-w-3xl mx-auto">
                     <div class="flex flex-col gap-1 grow">
-                        <label for="store-query" class="text-lg">Town, ZIP or store name</label>
+                        <label for="store-query" class="text-body">Town, ZIP or store name</label>
                         <input id="store-query" type="search" name="q"
                             autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
                             class="w-full min-w-0 min-h-13 px-4 py-3
                                 bg-white border border-navy/60
-                                text-navy font-body text-lg
+                                text-navy font-body text-body
                                 focus:border-rust transition-colors">
                     </div>
                     <button type="button" id="store-locate" class="btn btn-primary">
                         <span>Use my location</span>
                     </button>
                 </form>
-                <div class="flex flex-col gap-1 text-lg text-center">
+                <div class="flex flex-col gap-1 text-body text-center">
                     <p id="store-status" role="status">Loading stores…</p>
                     <p>Not every store carries every item. Call first to check they have the one you want.</p>
                 </div>
@@ -52,10 +52,10 @@
             </div>
         </section>
         <section id="order-online" class="bg-cream flex flex-col items-center justify-center text-center py-14 md:py-20 px-6 gap-6 md:gap-10">
-            <h2 class="font-heading text-page-title text-navy">
+            <h2 class="font-heading text-headline text-navy">
                 Out of state?
             </h2>
-            <p class="text-body-fluid">
+            <p class="text-body">
                 Order Hippey's online from PA General Store, shipped to your door.
             </p>
             <a
@@ -65,10 +65,10 @@
             </a>
         </section>
         <section class="bg-parchment flex flex-col items-center justify-center text-center py-14 md:py-20 px-6 gap-6 md:gap-10">
-            <h3 class="font-heading text-page-title text-navy">
+            <h3 class="font-heading text-headline text-navy">
                 Buy straight from Railroad Street
             </h3>
-            <p class="text-body-fluid">
+            <p class="text-body">
                 A few times a year we open the doors for a factory sale. Get the next date first.
             </p>
             <a
@@ -86,11 +86,11 @@
                 <!-- Copy -->
                 <div>
                     <p class="font-secondary font-bold uppercase
-                            tracking-widest text-parchment text-base mb-2">
+                            tracking-widest text-parchment text-body mb-2">
                         For retailers
                     </p>
 
-                    <h2 class="font-heading text-2xl md:text-4xl">
+                    <h2 class="font-heading text-subhead">
                         Want Hippey's in your store?
                     </h2>
                 </div>
@@ -99,7 +99,7 @@
                 <a href="./wholesale.html"
                 class="inline-flex items-center justify-center gap-4
                         border border-cream px-8 py-3
-                        font-secondary font-bold text-xl
+                        font-secondary font-bold text-body
                         sm:whitespace-nowrap
                         hover:bg-cream hover:text-navy
                         transition-colors duration-300">
@@ -115,7 +115,7 @@
 
                 <!-- Section heading -->
                 <div class="flex items-center justify-center gap-4 md:gap-6 mb-8">
-                    <h2 class="font-heading text-2xl md:text-4xl text-navy">
+                    <h2 class="font-heading text-subhead text-navy">
                         Areas we serve
                     </h2>
                 </div>
@@ -123,8 +123,8 @@
                 <!-- Locations -->
                 <ul class="flex flex-wrap items-center justify-center
                         gap-x-4 gap-y-3 md:gap-x-6
-                        font-secondary font-bold text-xl
-                        md:text-2xl text-navy">
+                        font-secondary font-bold text-body
+                        text-navy">
 
                     <li>Denver</li>
 
@@ -153,7 +153,7 @@
                 <!-- Service area link -->
                 <a href="https://denvermeats.com/service-area"
                 class="inline-flex items-center min-h-11 mt-6 font-secondary font-bold
-                        text-xl text-rust underline underline-offset-8
+                        text-body text-rust underline underline-offset-8
                         decoration-1 hover:text-navy
                         transition-colors duration-200">
                     View our service area &rarr;

@@ -103,9 +103,9 @@ function createStoreCard(store) {
         .join(" ");
 
     item.className = "flex flex-col gap-1 min-w-0 wrap-break-word bg-white border border-charcoal/20 px-5 pt-5 pb-3";
-    name.className = "font-secondary font-bold text-xl text-navy";
-    address.className = "text-lg";
-    links.className = "mt-auto pt-1 flex flex-wrap gap-x-6 font-secondary text-lg text-navy";
+    name.className = "font-secondary font-bold text-body text-navy";
+    address.className = "text-body";
+    links.className = "mt-auto pt-1 flex flex-wrap gap-x-6 font-secondary text-body text-navy";
 
     name.textContent = store.name;
     address.append(store.address, document.createElement("br"), place);
