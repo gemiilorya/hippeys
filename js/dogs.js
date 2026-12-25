@@ -46,7 +46,7 @@ const PAGES = {
     "ring-bologna": ["hula"],
     "franks": ["pan"],
     "meat-sticks": ["sticks"],
-    "how-we-make-it": ["dance", "dance"],
+    "how-we-make-it": ["dance"],
     "our-story": ["year"],
     "where-to-buy": ["here"],
     "wholesale": ["crates"],
@@ -79,7 +79,11 @@ const pageName = path => path.split("/").pop().replace(/\.html$/, "") || "index"
 
 window.drawHotDog = drawDog; // js/store-map.js
 window.hotDogStage = () =>
-    `<div class="hd-stage" aria-hidden="true">${(PAGES[pageName(location.pathname)] ?? ["dance"]).map(drawDog).join("")}</div>`;
+    `<div class="hd-stage" aria-hidden="true">
+        <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="#E6CF9E" d="M0 92C160 34 300 40 470 84S800 20 990 58s300 24 450-20V200H0Z"/><path fill="#DDBF86" d="M0 142c200-54 380-42 560-8s420-62 880-10v76H0Z"/></svg>
+        <img class="scene-plant" src="./assets/scenes/plant.webp" alt="" width="1000" height="475" loading="lazy">
+        <img class="scene-truck" src="./assets/scenes/truck.webp" alt="" width="458" height="290" loading="lazy">
+        ${(PAGES[pageName(location.pathname)] ?? ["dance"]).map(drawDog).join("")}</div>`;
 
 document.body.insertAdjacentHTML("afterbegin", PARTS);
 
