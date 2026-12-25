@@ -7,7 +7,7 @@
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
-    <link rel="preload" as="image" href="./assets/products/ring-regular-whole.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="./assets/products/franks-original.webp" fetchpriority="high">
     <link rel="stylesheet" href="tailwind.css">
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
@@ -24,7 +24,7 @@
                 <div class="rise flex flex-col items-start gap-3 lg:gap-4">
                     <p class="eyebrow">Railroad Street, Denver, PA</p>
                     <h1 class="text-title leading-none text-navy font-heading">Smoked <br>with wood. <br>Made in <br>Denver, PA.</h1>
-                    <p class="text-body italic max-w-[44ch] text-balance">Ring bologna, franks and meat sticks. Same recipe, same building since 1969.</p>
+                    <p class="text-body italic max-w-[44ch] text-balance">Franks, meat sticks and ring bologna. Same recipe, same building since 1969.</p>
                     <div class="flex flex-col xs:flex-row md:max-xl:flex-col gap-4 xs:gap-6 md:max-xl:gap-4 w-full xs:w-auto mt-3">
                     <!-- Butcher's string: runs around the button, then ties a bow -->
                     <span class="tied">
@@ -45,10 +45,10 @@
                 </div>
                 <!-- The plate. To change the food, swap in any photo with a transparent background -->
                 <div class="plate">
-                    <img src="./assets/products/ring-regular-whole.webp" alt="A pack of Hippey’s Ring Bologna, with franks and a bologna beside it"
-                        width="520" height="860" fetchpriority="high" class="plate-food" data-move="swing">
-                    <img src="./assets/products/ring-regular.webp" alt="" width="206" height="559" class="plate-bit plate-slice" data-move="drop">
-                    <img src="./assets/products/franks-original.webp" alt="" width="800" height="582" class="plate-bit plate-franks" data-move="roll">
+                    <img src="./assets/products/franks-original.webp" alt="A pack of Hippey’s Original Franks, with meat sticks and a ring bologna beside it"
+                        width="800" height="582" fetchpriority="high" class="plate-food" data-move="swing">
+                    <img src="./assets/products/sticks-smoked.webp" alt="" width="554" height="860" class="plate-bit plate-sticks" data-move="drop">
+                    <img src="./assets/products/ring-regular-whole.webp" alt="" width="520" height="860" class="plate-bit plate-ring" data-move="roll">
                     <!-- Stamp: turns as the page scrolls. Repeats what the page already says -->
                     <svg class="hero-stamp" viewBox="0 0 160 160" aria-hidden="true">
                         <circle cx="80" cy="80" r="79" class="fill-cream"/>
@@ -107,7 +107,7 @@
                 </div>
             </div>
         </section>
-        <section id="meats" class="bg-cream py-8 lg:py-10">
+        <section id="products" class="bg-cream py-8 lg:py-10">
             <div class="max-w-7xl mx-auto px-6 lg:px-12">
                 <div class="flex flex-col gap-1 text-center">
                     <h2 class="text-headline leading-tight font-heading text-navy">The meats</h2>
@@ -116,14 +116,6 @@
                     </p>
                 </div>
                 <div class="grid md:grid-cols-3 *:min-w-0 gap-4 lg:gap-6 mt-5 md:mt-0">
-                    <a href="./ring-bologna.html" class="pop group">
-                        <span class="pop-food"><img data-move="swing" src="./assets/products/ring-regular-whole.webp" alt="" width="520" height="860" loading="lazy"></span>
-                        <span class="pop-text">
-                            <strong class="block text-subhead leading-tight font-secondary text-navy uppercase">Ring Bologna</strong>
-                            <span>Horseshoe-shaped and hickory-smoked. Regular, Honey, Garlic, Jalapeño &amp; Cheese and Fine Ground.</span>
-                            <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See ring bologna</span>
-                        </span>
-                    </a>
                     <a href="./franks.html" class="pop group">
                         <span class="pop-food"><img data-move="roll" src="./assets/products/franks-original.webp" alt="" width="800" height="582" loading="lazy"></span>
                         <span class="pop-text">
@@ -140,6 +132,14 @@
                             <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See meat sticks</span>
                         </span>
                     </a>
+                    <a href="./ring-bologna.html" class="pop group">
+                        <span class="pop-food"><img data-move="swing" src="./assets/products/ring-regular-whole.webp" alt="" width="520" height="860" loading="lazy"></span>
+                        <span class="pop-text">
+                            <strong class="block text-subhead leading-tight font-secondary text-navy uppercase">Ring Bologna</strong>
+                            <span>Horseshoe-shaped and hickory-smoked. Regular, Honey, Garlic, Jalapeño &amp; Cheese and Fine Ground.</span>
+                            <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See ring bologna</span>
+                        </span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -152,7 +152,7 @@
         </section>
         <section id="testimonials" class="bg-cream py-8 lg:py-10">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center justify-center gap-6 md:gap-10 lg:gap-16">
-                <div class="flex flex-col items-start gap-3 min-w-0 md:max-w-lg">
+                <div class="flex flex-col items-start gap-3 min-w-0 md:w-5/12">
                     <p class="eyebrow">What people say</p>
                     <h2 class="font-heading text-headline leading-tight text-navy">Good meat. Good words.</h2>
                     <blockquote class="text-subhead leading-snug italic">
@@ -176,8 +176,8 @@
                         <img src="./assets/photos/smokehouse-racks.webp" alt="Ring bologna hanging on racks in the Hippey’s smokehouse" width="1707" height="2560" loading="lazy" class="story-photo ">
                         <span class="story-text">
                             <span class="eyebrow">How we make it</span>
-                            <strong class="block text-subhead leading-tight font-heading font-normal text-navy">Some smoked meat is smoked with a liquid. Ours is smoked with wood.</strong>
-                            <span>Hours over real hickory in Denver, PA.</span>
+                            <strong class="block text-subhead leading-tight font-heading font-normal text-navy">Smoked with real hickory wood, in small batches.</strong>
+                            <span>Hours in our own smokehouse in Denver, PA.</span>
                             <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See how we make it</span>
                         </span>
                     </a>
@@ -185,31 +185,33 @@
                         <img src="./assets/photos/matt-forney.webp" alt="Matt Forney" width="1200" height="800" loading="lazy" class="story-photo object-[center_20%]">
                         <span class="story-text">
                             <span class="eyebrow">Our story</span>
-                            <strong class="block text-subhead leading-tight font-heading font-normal text-navy">“Same hickory. That’s the whole secret.”</strong>
-                            <span>Matt Forney, third generation.</span>
+                            <strong class="block text-subhead leading-tight font-heading font-normal text-navy">Three generations. Same street, same smokehouse.</strong>
+                            <span>Meet Matt Forney, George Sirianni’s grandson.</span>
                             <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">Read our story</span>
                         </span>
                     </a>
                 </div>
             </div>
         </section>
-        <section id="timeline" class="bg-cream py-8 lg:py-10">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12">
-                <h2 class="text-headline leading-tight font-heading text-navy mb-5">Fifty-seven years on Railroad Street</h2>
-                <ol class="milestones">
-                    <li>
-                        <strong class="block font-heading font-normal text-subhead leading-tight text-rust">1969</strong>
-                        Jay Hippey and George Sirianni open Denver Meat Co. on Railroad Street.
-                    </li>
-                    <li>
-                        <strong class="block font-heading font-normal text-subhead leading-tight text-rust">July 2025</strong>
-                        The Daily Meal ranks our Chili Cheese Franks #1 in the country.
-                    </li>
-                    <li>
-                        <strong class="block font-heading font-normal text-subhead leading-tight text-rust">Today</strong>
-                        George’s grandson, Matt Forney, runs the plant. Same building, same hickory.
-                    </li>
-                </ol>
+        <section id="facebook" class="bg-cream py-8 lg:py-10 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 lg:gap-20">
+                <div class="flex flex-col items-start gap-3 min-w-0 md:max-w-md">
+                    <p class="eyebrow">On Facebook</p>
+                    <h2 class="font-heading text-headline leading-tight text-navy">See what we’re up to</h2>
+                    <p class="text-body">Hot dogs, new flavors and factory sale dates, straight from Railroad Street.</p>
+                    <a href="https://www.facebook.com/HippeysMeats" class="btn btn-nav mt-2"><span>See our latest posts</span></a>
+                </div>
+                <!-- Facebook's own page feed in a phone. The link behind it shows if Facebook is blocked -->
+                <div class="phone">
+                    <div class="phone-screen">
+                        <a href="https://www.facebook.com/HippeysMeats" tabindex="-1" aria-hidden="true">
+                            <img src="./assets/photos/logo.webp" alt="" width="1842" height="854" loading="lazy">
+                            Open Hippey’s on Facebook
+                        </a>
+                        <iframe title="Latest posts from Hippey’s Facebook page" loading="lazy" width="280" height="500"
+                            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FHippeysMeats&amp;tabs=timeline&amp;width=280&amp;height=500&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false"></iframe>
+                    </div>
+                </div>
             </div>
         </section>
         <section id="retailers" class="bg-parchment py-6">

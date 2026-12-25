@@ -1209,6 +1209,9 @@
   .decoration-rust {
     text-decoration-color: var(--color-rust);
   }
+  .decoration-rust-light {
+    text-decoration-color: var(--color-rust-light);
+  }
   .underline-offset-4 {
     text-underline-offset: 4px;
   }
@@ -1585,6 +1588,9 @@
     .md\:w-2\/5 {
       width: calc(2 / 5 * 100%);
     }
+    .md\:w-5\/12 {
+      width: calc(5 / 12 * 100%);
+    }
     .md\:w-44 {
       width: calc(var(--spacing) * 44);
     }
@@ -1609,8 +1615,8 @@
     .md\:max-w-85 {
       max-width: calc(var(--spacing) * 85);
     }
-    .md\:max-w-lg {
-      max-width: var(--container-lg);
+    .md\:max-w-md {
+      max-width: var(--container-md);
     }
     .md\:flex-1 {
       flex: 1;
@@ -1662,6 +1668,9 @@
     }
     .md\:gap-10 {
       gap: calc(var(--spacing) * 10);
+    }
+    .md\:gap-12 {
+      gap: calc(var(--spacing) * 12);
     }
     .md\:gap-14 {
       gap: calc(var(--spacing) * 14);
@@ -2875,21 +2884,23 @@ body {
     filter: drop-shadow(0 18px 20px rgb(20 12 6 / 0.35));
   }
   .plate .plate-food {
-    top: 1%;
-    left: 20%;
-    width: 59%;
+    top: 17%;
+    left: 7%;
+    z-index: 1;
+    width: 88%;
   }
-  .plate .plate-slice {
-    top: 5%;
-    right: 1%;
-    width: 15%;
-    rotate: 12deg;
+  .plate .plate-sticks {
+    top: calc(2% * -1);
+    right: 6%;
+    width: 25%;
+    rotate: 14deg;
     --drift: -70px;
   }
-  .plate .plate-franks {
-    bottom: 3%;
-    left: 0px;
-    width: 36%;
+  .plate .plate-ring {
+    bottom: 0px;
+    left: 4%;
+    z-index: 2;
+    width: 25%;
     rotate: -9deg;
     --drift: 50px;
   }
@@ -2906,6 +2917,7 @@ body {
     position: absolute;
     right: 0px;
     bottom: 3%;
+    z-index: 2;
     width: calc(var(--spacing) * 44);
     border-style: var(--tw-border-style);
     border-width: 1px;
@@ -3174,10 +3186,10 @@ body {
     .plate-food {
       animation: plate-swing 2400ms ease-in-out backwards;
     }
-    .plate-franks {
+    .plate-ring {
       animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
-    .plate-slice {
+    .plate-sticks {
       animation: plate-drop 900ms 500ms backwards;
     }
     @supports (animation-timeline: scroll()) {
@@ -3186,12 +3198,12 @@ body {
         animation-timeline: auto, scroll(root);
         animation-range: normal, 0 100svh;
       }
-      .plate-franks {
+      .plate-ring {
         animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
         animation-timeline: auto, scroll(root);
         animation-range: normal, 0 100svh;
       }
-      .plate-slice {
+      .plate-sticks {
         animation: plate-drop 900ms 500ms backwards, bit-drift linear both;
         animation-timeline: auto, scroll(root);
         animation-range: normal, 0 100svh;
@@ -4513,6 +4525,50 @@ body {
     --gmp-mat-color-secondary-container: var(--color-parchment);
     --gmp-mat-color-on-secondary-container: var(--color-navy);
     --gmp-button-border-radius: 0;
+  }
+  .phone {
+    flex-shrink: 0;
+    border-radius: 2.5rem;
+    background-color: var(--color-navy);
+    padding: calc(var(--spacing) * 2.5);
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .phone-screen {
+    position: relative;
+    height: calc(var(--spacing) * 125);
+    width: calc(var(--spacing) * 70);
+    overflow: hidden;
+    border-radius: 1.9rem;
+    background-color: var(--color-white);
+  }
+  .phone-screen a {
+    position: absolute;
+    inset: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 6);
+    text-align: center;
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-navy);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+  .phone-screen img {
+    height: auto;
+    width: calc(var(--spacing) * 40);
+  }
+  .phone-screen iframe {
+    position: relative;
+    display: block;
+    border-style: var(--tw-border-style);
+    border-width: 0px;
   }
   .print {
     position: relative;

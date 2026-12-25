@@ -404,9 +404,9 @@ body {
         filter: drop-shadow(0 18px 20px rgb(20 12 6 / 0.35));
     }
 
-    .plate .plate-food { @apply w-[59%] left-[20%] top-[1%]; }
-    .plate .plate-slice { @apply w-[15%] right-[1%] top-[5%]; rotate: 12deg; --drift: -70px; }
-    .plate .plate-franks { @apply w-[36%] left-0 bottom-[3%]; rotate: -9deg; --drift: 50px; }
+    .plate .plate-food { @apply w-[88%] left-[7%] top-[17%] z-1; }
+    .plate .plate-sticks { @apply w-[25%] right-[6%] -top-[2%]; rotate: 14deg; --drift: -70px; }
+    .plate .plate-ring { @apply w-[25%] left-[4%] bottom-0 z-2; rotate: -9deg; --drift: 50px; }
 
     .plate-food, .pop-food [data-move="swing"] { transform-origin: 50% 0; }
     .plate { transition: transform 250ms ease-out; }
@@ -415,7 +415,7 @@ body {
     .photo { @apply overflow-hidden; }
 
     .plate-note {
-        @apply absolute right-0 bottom-[3%] w-44 lg:w-56 p-3 lg:p-4
+        @apply absolute z-2 right-0 bottom-[3%] w-44 lg:w-56 p-3 lg:p-4
             bg-white border border-charcoal/20 text-small text-charcoal
             transition-colors duration-150 hover:border-rust;
     }
@@ -486,8 +486,8 @@ body {
         /* Home hero: each product arrives its own way. Where scroll timelines
            exist, the plate also turns as you scroll. */
         .plate-food { animation: plate-swing 2400ms ease-in-out backwards; }
-        .plate-franks { animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-        .plate-slice { animation: plate-drop 900ms 500ms backwards; }
+        .plate-ring { animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .plate-sticks { animation: plate-drop 900ms 500ms backwards; }
 
         @supports (animation-timeline: scroll()) {
             .plate-food {
@@ -496,13 +496,13 @@ body {
                 animation-range: normal, 0 100svh;
             }
 
-            .plate-franks {
+            .plate-ring {
                 animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
             }
 
-            .plate-slice {
+            .plate-sticks {
                 animation: plate-drop 900ms 500ms backwards, bit-drift linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
@@ -952,6 +952,13 @@ body {
         --gmp-mat-color-on-secondary-container: var(--color-navy);
         --gmp-button-border-radius: 0;
     }
+
+    /* A phone showing our Facebook page */
+    .phone { @apply shrink-0 rounded-[2.5rem] bg-navy p-2.5 shadow-xl; }
+    .phone-screen { @apply relative w-70 h-125 overflow-hidden rounded-[1.9rem] bg-white; }
+    .phone-screen a { @apply absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-body font-bold text-navy underline underline-offset-4; }
+    .phone-screen img { @apply w-40 h-auto; }
+    .phone-screen iframe { @apply relative block border-0; }
 
     /* A print taped to the page */
     .print { @apply relative bg-white p-2 md:p-3 shadow-lg; rotate: var(--tilt, -2deg); }

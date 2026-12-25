@@ -1,6 +1,6 @@
 // Live rating and reviews from Google, shown in Google's own box on the home
 // and reviews pages. Google does not allow saving Maps reviews, so nothing is
-// stored here. If Google cannot be reached, the box hides itself.
+// stored here. If Google cannot be reached, a link takes the place of the box.
 
 // This is a test key (100 views a day). Before launch, swap in a key that is
 // limited to this website in Google Cloud: anyone can see it here.
@@ -9,11 +9,16 @@ const place = "ChIJS47CGqYTxokRfx66lqDxTRw"; // Denver Meat Company
 
 const box = document.getElementById("google-reviews");
 
+function showLink() {
+    box.className = "google-reviews-link";
+    box.innerHTML = `<a href="https://www.google.com/maps/place/?q=place_id:${place}" class="btn btn-secondary"><span>Read our reviews on Google</span></a>`;
+}
+
 function loadMaps() {
     return new Promise((resolve, reject) => {
         window.googleReviewsReady = resolve;
         // Google calls this when it refuses the key
-        window.gm_authFailure = () => { box.hidden = true; };
+        window.gm_authFailure = showLink;
 
         const script = document.createElement("script");
         script.src = "https://maps.googleapis.com/maps/api/js?" + new URLSearchParams({
@@ -39,7 +44,7 @@ async function showReviews() {
         document.createElement("gmp-place-rating"),
         document.createElement("gmp-place-reviews"),
     );
-    details.addEventListener("gmp-error", () => { box.hidden = true; });
+    details.addEventListener("gmp-error", showLink);
 
     box.append(details);
 }
@@ -51,7 +56,7 @@ if (key && box) {
         if (!entries.some(entry => entry.isIntersecting)) return;
         observer.disconnect();
         showReviews().catch(error => {
-            box.hidden = true;
+            showLink();
             console.error("Google reviews:", error);
         });
     }, { rootMargin: "300px" }).observe(box);
