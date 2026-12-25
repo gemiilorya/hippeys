@@ -125,7 +125,7 @@ class MainLayout extends HTMLElement {
                                     width="1842" height="854" loading="lazy"
                                     class="w-full h-auto">
                             </a>
-                            <p class="font-heading text-cream text-subhead text-balance">Smoked with wood. Tied by hand.</p>
+                            <p class="font-heading text-cream text-subhead text-balance">Smoked with wood. Made in Denver, PA.</p>
                             <p class="text-body">Smoked over real hickory on Railroad Street in Denver, PA, since 1969.</p>
                         </div>
                         <!-- Contact information -->

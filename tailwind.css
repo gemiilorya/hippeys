@@ -2103,24 +2103,28 @@
     transform: translateY(-7px) rotate(-1deg);
   }
 }
-@keyframes tug {
-  45%, 60% {
-    transform: rotate(8deg);
+@keyframes hoist {
+  from, 15% {
+    transform: rotate(-86deg);
+  }
+  75% {
+    transform: rotate(5deg);
   }
 }
-@keyframes cord-pull {
-  45%, 60% {
-    transform: rotate(-5.5deg) scale(1.15, 0.8);
+@keyframes hoist-level {
+  from, 15% {
+    transform: rotate(86deg);
+  }
+  75% {
+    transform: rotate(-5deg);
   }
 }
-@keyframes ring-squeeze {
-  45%, 60% {
-    transform: scale(0.94, 1.03);
+@keyframes heave {
+  15% {
+    transform: scale(1.02, 0.96);
   }
-}
-@keyframes bow-pop {
-  45%, 60% {
-    transform: scale(1.14, 0.92) rotate(6deg);
+  75% {
+    transform: scale(0.98, 1.03);
   }
 }
 @keyframes poke {
@@ -2836,14 +2840,11 @@ body {
   .scene .sway {
     transform-origin: 6px -64px;
   }
-  .scene .ring {
-    transform-origin: 4px 230px;
+  .scene .hoist {
+    transform-origin: 152px 205px;
   }
-  .scene .scene-bow {
-    transform-origin: 28px 16px;
-  }
-  .scene .pull {
-    transform-origin: 146px 226px;
+  .scene .hoist-ring {
+    transform-origin: 66px 124px;
   }
   @media (prefers-reduced-motion: no-preference) {
     .scene.wait .mover {
@@ -2870,17 +2871,18 @@ body {
     .play .crate-b {
       animation: crate-hop 420ms 60ms 6 ease-out;
     }
-    .scene-tie.play .dog {
-      animation: tug 1.1s 3 ease-in-out;
+    .play .hoist {
+      animation: hoist 1.8s ease-in-out backwards;
     }
-    .play .pull {
-      animation: cord-pull 1.1s 3 ease-in-out;
+    .play .hoist-ring {
+      animation: hoist-level 1.8s ease-in-out backwards;
     }
-    .play .ring {
-      animation: ring-squeeze 1.1s 3 ease-in-out;
+    .scene-hang.play .dog {
+      animation: heave 1.8s ease-in-out;
     }
-    .play .scene-bow {
-      animation: bow-pop 1.1s 3 ease-in-out;
+    .scene-hang.play .hoist .sway {
+      animation-delay: 1.6s;
+      animation-iteration-count: 2;
     }
     .play .poke {
       animation: poke 900ms 4 ease-in-out;

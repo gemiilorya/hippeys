@@ -114,10 +114,9 @@
 @keyframes wheel-roll { from { transform: rotate(540deg); } }
 @keyframes leg-swing { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
 @keyframes crate-hop { 35% { transform: translateY(-7px) rotate(-1deg); } }
-@keyframes tug { 45%, 60% { transform: rotate(8deg); } }
-@keyframes cord-pull { 45%, 60% { transform: rotate(-5.5deg) scale(1.15, 0.8); } }
-@keyframes ring-squeeze { 45%, 60% { transform: scale(0.94, 1.03); } }
-@keyframes bow-pop { 45%, 60% { transform: scale(1.14, 0.92) rotate(6deg); } }
+@keyframes hoist { from, 15% { transform: rotate(-86deg); } 75% { transform: rotate(5deg); } }
+@keyframes hoist-level { from, 15% { transform: rotate(86deg); } 75% { transform: rotate(-5deg); } }
+@keyframes heave { 15% { transform: scale(1.02, 0.96); } 75% { transform: scale(0.98, 1.03); } }
 @keyframes poke { 50% { transform: rotate(-9deg) translate(14px, -10px); } }
 @keyframes fire-flicker { from { transform: scale(1, 0.9); } to { transform: scale(0.95, 1.16); } }
 @keyframes ring-sway { 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
@@ -521,9 +520,8 @@ body {
     .scene .poke { transform-origin: 150px 205px; }
     .scene .fire { transform-origin: 160px 456px; }
     .scene .sway { transform-origin: 6px -64px; }
-    .scene .ring { transform-origin: 4px 230px; }
-    .scene .scene-bow { transform-origin: 28px 16px; }
-    .scene .pull { transform-origin: 146px 226px; } /* the bow, so the far end follows his hand */
+    .scene .hoist { transform-origin: 152px 205px; }
+    .scene .hoist-ring { transform-origin: 66px 124px; }
 
     @media (prefers-reduced-motion: no-preference) {
         .scene.wait .mover { opacity: 0; }
@@ -537,10 +535,10 @@ body {
         .play .crate-a { animation: crate-hop 420ms 6 ease-out; }
         .play .crate-b { animation: crate-hop 420ms 60ms 6 ease-out; }
 
-        .scene-tie.play .dog { animation: tug 1.1s 3 ease-in-out; }
-        .play .pull { animation: cord-pull 1.1s 3 ease-in-out; }
-        .play .ring { animation: ring-squeeze 1.1s 3 ease-in-out; }
-        .play .scene-bow { animation: bow-pop 1.1s 3 ease-in-out; }
+        .play .hoist { animation: hoist 1.8s ease-in-out backwards; }
+        .play .hoist-ring { animation: hoist-level 1.8s ease-in-out backwards; }
+        .scene-hang.play .dog { animation: heave 1.8s ease-in-out; }
+        .scene-hang.play .hoist .sway { animation-delay: 1.6s; animation-iteration-count: 2; }
 
         .play .poke { animation: poke 900ms 4 ease-in-out; }
         .play .fire { animation: fire-flicker 300ms 14 ease-in-out alternate; }
