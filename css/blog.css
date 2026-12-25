@@ -1,0 +1,9 @@
+/* The newest blog posts, above the footer. Built by js/blog.js */
+@layer components {
+    .posts { @apply grid md:grid-cols-3 *:min-w-0 gap-4 md:gap-6; }
+    .post { @apply grid grid-cols-[min(6.5rem,32%)_minmax(0,1fr)] md:flex md:flex-col bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150; }
+    .post img { @apply size-full object-cover md:h-auto md:aspect-3/2; }
+    .post-text { @apply col-start-2 flex flex-col gap-1 p-4 min-w-0 wrap-break-word; }
+    .post-title { @apply block text-body leading-snug font-secondary text-navy underline-offset-4 decoration-rust; }
+    .post:hover .post-title { @apply underline; }
+}

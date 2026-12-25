@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./css/google-reviews.css";
+@import "./css/facebook-phone.css";
+@import "./css/blog.css";
 
 @font-face {
     font-family: "Alfa Slab One";
@@ -943,27 +946,6 @@ body {
 
     /* Cutouts have no photo edge */
     :is(.rack, .crew, .carry, .arch, .road, .hd-stage, .scroll) img { outline: none; }
-
-    /* Google's own reviews box (js/google-reviews.js). Keep Google's logo and names visible. */
-    .google-reviews { @apply w-full max-w-100 shrink-0 h-120 bg-white; }
-    .google-reviews-home { @apply h-88 md:flex-1 md:shrink lg:max-w-136; }
-    .google-reviews gmp-place-details {
-        @apply block w-full border-navy/20 rounded-none;
-        height: 100%; color-scheme: light; background-color: #fff;
-        --gmp-mat-font-family: var(--font-body);
-        --gmp-mat-color-primary: var(--color-navy);
-        --gmp-star-rating-color: var(--color-rust);
-        --gmp-mat-color-secondary-container: var(--color-parchment);
-        --gmp-mat-color-on-secondary-container: var(--color-navy);
-        --gmp-button-border-radius: 0;
-    }
-
-    /* A phone showing our Facebook page */
-    .phone { @apply shrink-0 rounded-[2.5rem] bg-navy p-2.5 shadow-xl; }
-    .phone-screen { @apply relative w-70 h-125 overflow-hidden rounded-[1.9rem] bg-white; }
-    .phone-screen a { @apply absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-body font-bold text-navy underline underline-offset-4; }
-    .phone-screen img { @apply w-40 h-auto; }
-    .phone-screen iframe { @apply relative block border-0; }
 
     /* A print taped to the page */
     .print { @apply relative bg-white p-2 md:p-3 shadow-lg; rotate: var(--tilt, -2deg); }
