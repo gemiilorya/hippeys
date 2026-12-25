@@ -41,7 +41,7 @@ class MainLayout extends HTMLElement {
                                 stroke-width="2" aria-hidden="true">
                                 <path d="M2 5H22M2 12H22M2 19H22"/>
                             </svg>
-                            Menu
+                            <span class="max-[18rem]:sr-only">Menu</span>
                         </button>
                     </div>
                 </div>
@@ -51,7 +51,7 @@ class MainLayout extends HTMLElement {
                     <div class="min-h-full flex flex-col px-6 pb-8">
                         <div class="sticky top-0 z-10 -mx-6 px-6 py-3 bg-navy
                                     flex items-center justify-between gap-4">
-                            <a href="./index.html" class="w-32 shrink-0">
+                            <a href="./index.html" class="w-[min(8rem,36vw)] shrink-0">
                                 <img src="./assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
                                     width="1842" height="854"
@@ -68,14 +68,14 @@ class MainLayout extends HTMLElement {
                                 </svg>
                             </button>
                         </div>
-                        <nav aria-label="Main" class="flex flex-col my-auto py-6">
+                        <nav aria-label="Main" class="curtain-nav">
                         <a href="./products.html" class="curtain-link">Our Meats</a>
                         <a href="./how-we-make-it.html" class="curtain-link">How We Make It</a>
                         <a href="./our-story.html" class="curtain-link">Our Story</a>
                         <a href="./reviews.html" class="curtain-link">Reviews</a>
                         <a href="./wholesale.html" class="curtain-link">For Retailers</a>
                         </nav>
-                        <div class="flex flex-col gap-3">
+                        <div class="curtain-foot">
                             <a href="./where-to-buy.html" class="btn btn-secondary">
                                 <span>Where to Buy</span>
                             </a>
@@ -195,7 +195,7 @@ ${hasOwnForm ? "" : `
         });
 
         // The menu button is gone from this width up, so the menu goes too
-        window.matchMedia("(min-width: 48rem)").addEventListener("change", event => {
+        window.matchMedia("(min-width: 64rem)").addEventListener("change", event => {
             if (event.matches) menu.close();
         });
     }

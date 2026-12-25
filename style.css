@@ -306,6 +306,16 @@ body {
         background: transparent;
     }
 
+    .curtain-nav { @apply flex flex-col my-auto py-6; }
+    .curtain-foot { @apply flex flex-col gap-3; }
+
+    /* Phone on its side: two columns, so nothing falls off the screen */
+    @media (max-height: 30rem) and (min-width: 30rem) {
+        .curtain-nav { @apply grid grid-cols-[auto_auto] justify-start gap-x-10 py-2; }
+        .curtain-foot { @apply flex-row flex-wrap items-center justify-between gap-x-6; }
+        .curtain-foot > div { @apply grow; }
+    }
+
     .curtain-link {
         @apply flex items-center min-h-14 py-1
             font-heading text-headline
