@@ -5,22 +5,15 @@ class MainLayout extends HTMLElement {
         this.innerHTML = `
             <a href="#main" class="skip-link">Skip to content</a>
             <header>
-                <nav id="navbar" class="relative z-50 w-full bg-parchment
-                                    transition-colors duration-300 ease-in-out
+                <div id="navbar" class="relative z-50 w-full bg-parchment
                                     flex flex-col items-center justify-center">
                     <!-- Contact bar -->
                     <div class="w-full max-w-275 px-4
                                 flex flex-wrap items-center justify-center
                                 font-secondary text-small-fluid text-center
                                 gap-x-5 gap-y-2 py-3">
-                        <a href="tel:+17173366577"
-                        class="nav-link py-1">
-                            Call 717-336-6577
-                        </a>
-                        <a href="#contact"
-                        class="nav-link py-1 uppercase tracking-wider">
-                            Contact
-                        </a>
+                        <a href="tel:+17173366577" class="nav-link py-1">Call 717-336-6577</a>
+                        <a href="#contact" class="nav-link py-1 uppercase tracking-wider">Contact</a>
                     </div>
                     <!-- Logo -->
                     <a href="./index.html" class="block w-[clamp(160px,22vw,260px)] max-w-[65vw] my-2">
@@ -30,103 +23,87 @@ class MainLayout extends HTMLElement {
                             class="w-full h-auto">
                     </a>
                     <!-- Desktop navigation -->
-                    <div class="hidden md:flex items-stretch
+                    <nav aria-label="Main"
+                        class="hidden md:flex items-stretch
                                 w-[95%] lg:w-[85%] xl:w-[75%] 2xl:w-[70%]
                                 mx-auto mt-3 mb-5
                                 border-y border-navy
                                 font-secondary text-nav-fluid text-navy uppercase tracking-wider">
-                        <!-- Navigation links -->
                         <div class="flex flex-1 min-w-0 flex-wrap
                                     items-center justify-evenly gap-x-3 gap-y-2 px-3 py-4">
-                            <a href="./our-story.html"
-                            class="nav-link whitespace-nowrap">
-                                Our Story
-                            </a>
-                            <a href="./how-we-make-it.html"
-                            class="nav-link whitespace-nowrap">
-                                How We Make It
-                            </a>
-                            <a href="./products.html"
-                            class="nav-link whitespace-nowrap">
-                                Our Meats
-                            </a>
-                            <a href="./recipes.html"
-                            class="nav-link whitespace-nowrap">
-                                Recipes
-                            </a>
-                            <a href="./wholesale.html"
-                            class="nav-link whitespace-nowrap">
-                                For Retailers
-                            </a>
+                            <a href="./products.html" class="nav-link whitespace-nowrap">Our Meats</a>
+                            <a href="./how-we-make-it.html" class="nav-link whitespace-nowrap">How We Make It</a>
+                            <a href="./recipes.html" class="nav-link whitespace-nowrap">Recipes</a>
+                            <a href="./our-story.html" class="nav-link whitespace-nowrap">Our Story</a>
+                            <a href="./wholesale.html" class="nav-link whitespace-nowrap">For Retailers</a>
                         </div>
-                        <!-- Where to Buy button -->
                         <a href="./where-to-buy.html"
                         class="btn btn-nav shrink-0 px-3 lg:px-6 xl:px-8 py-4
                                 text-button-fluid whitespace-nowrap">
-                            <span class="relative z-10">Where to Buy</span>
+                            <span>Where to Buy</span>
+                        </a>
+                    </nav>
+                    <!-- Phone bar: menu button and main action -->
+                    <div class="md:hidden w-full mt-3 px-6 py-3
+                                border-t border-navy/20
+                                flex items-center justify-between gap-4
+                                font-secondary text-navy uppercase tracking-wider">
+                        <button type="button" id="menu-open"
+                            aria-haspopup="dialog" aria-controls="menu"
+                            class="inline-flex items-center gap-3 min-h-12 pe-3
+                                text-base uppercase tracking-wider cursor-pointer">
+                            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="2" aria-hidden="true">
+                                <path d="M2 5H22M2 12H22M2 19H22"/>
+                            </svg>
+                            Menu
+                        </button>
+                        <a href="./where-to-buy.html" class="btn btn-nav min-h-12 px-5 py-2 text-base">
+                            <span>Where to Buy</span>
                         </a>
                     </div>
-                    <!-- Mobile and split-screen navigation -->
-                    <details class="group md:hidden w-full mt-3 border-t border-navy/20">
-                        <!-- Mobile menu toggle -->
-                        <summary class="flex items-center justify-between
-                                        w-full px-6 py-4 cursor-pointer
-                                        list-none [&::-webkit-details-marker]:hidden
-                                        font-secondary text-nav-fluid text-navy uppercase tracking-wider">
-                            <span>Menu</span>
-                            <!-- Animated hamburger icon -->
-                            <span class="relative block w-6 h-5" aria-hidden="true">
-                                <span class="absolute left-0 top-0 w-full h-0.5 bg-navy
-                                            motion-safe:transition-[top,rotate] duration-300
-                                            group-open:top-2 group-open:rotate-45">
-                                </span>
-                                <span class="absolute left-0 top-2 w-full h-0.5 bg-navy
-                                            transition-opacity duration-300
-                                            group-open:opacity-0">
-                                </span>
-                                <span class="absolute left-0 top-4 w-full h-0.5 bg-navy
-                                            motion-safe:transition-[top,rotate] duration-300
-                                            group-open:top-2 group-open:-rotate-45">
-                                </span>
-                            </span>
-                        </summary>
-                        <!-- Mobile navigation links -->
-                        <div class="bg-parchment border-t border-navy/20
-                                    flex flex-col items-stretch
-                                    px-6 pb-6 font-secondary text-nav-fluid text-navy uppercase tracking-wider">
-                            <a href="./our-story.html"
-                            class="py-3 border-b border-navy/15
-                                    nav-link">
-                                Our Story
+                </div>
+
+                <!-- Phone menu: drops down like a curtain -->
+                <dialog id="menu" class="curtain" aria-label="Main menu">
+                    <div class="min-h-full flex flex-col px-6 pt-4 pb-8">
+                        <div class="flex items-center justify-between gap-4">
+                            <a href="./index.html" class="w-32 shrink-0">
+                                <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png"
+                                    alt="Denver Meat Co. — Hippey's"
+                                    width="1842" height="854"
+                                    class="w-full h-auto">
                             </a>
-                            <a href="./how-we-make-it.html"
-                            class="py-3 border-b border-navy/15
-                                    nav-link">
-                                How We Make It
-                            </a>
-                            <a href="./products.html"
-                            class="py-3 border-b border-navy/15
-                                    nav-link">
-                                Our Meats
-                            </a>
-                            <a href="./recipes.html"
-                            class="py-3 border-b border-navy/15
-                                    nav-link">
-                                Recipes
-                            </a>
-                            <a href="./wholesale.html"
-                            class="py-3 border-b border-navy/15
-                                    nav-link">
-                                For Retailers
-                            </a>
-                            <!-- Mobile CTA -->
-                            <a href="./where-to-buy.html"
-                            class="btn btn-nav w-full mt-5">
-                                <span class="relative z-10">Where to Buy</span>
-                            </a>
+                            <button type="button" id="menu-close" autofocus
+                                class="inline-flex items-center gap-2 min-h-12 ps-3
+                                    font-secondary text-base uppercase tracking-wider cursor-pointer">
+                                Close
+                                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <path d="M5 5L19 19M19 5L5 19"/>
+                                </svg>
+                            </button>
                         </div>
-                    </details>
-                </nav>
+                        <nav aria-label="Main" class="flex flex-col my-auto py-6">
+                        <a href="./products.html" class="curtain-link">Our Meats</a>
+                        <a href="./how-we-make-it.html" class="curtain-link">How We Make It</a>
+                        <a href="./recipes.html" class="curtain-link">Recipes</a>
+                        <a href="./our-story.html" class="curtain-link">Our Story</a>
+                        <a href="./wholesale.html" class="curtain-link">For Retailers</a>
+                        </nav>
+                        <div class="flex flex-col gap-3">
+                            <a href="./where-to-buy.html" class="btn btn-secondary">
+                                <span>Where to Buy</span>
+                            </a>
+                            <div class="flex flex-wrap justify-between gap-x-6 text-lg">
+                                <a href="tel:+17173366577" class="footer-link py-2.5">Call 717-336-6577</a>
+                                <a href="#contact" class="footer-link py-2.5">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                </dialog>
             </header>
             <main id="main" tabindex="-1" class="flex-1 outline-none">
             ${pageContent}
@@ -244,10 +221,26 @@ class MainLayout extends HTMLElement {
         // Mark the current page in both navigations
         const page = location.pathname.split("/").pop() || "index.html";
 
-        this.querySelectorAll("#navbar .nav-link").forEach(link => {
+        this.querySelectorAll("header a").forEach(link => {
             if (link.getAttribute("href") === `./${page}`) {
                 link.setAttribute("aria-current", "page");
             }
+        });
+
+        // Phone menu. showModal() handles Escape, the focus trap and focus return
+        const menu = this.querySelector("#menu");
+
+        this.querySelector("#menu-open").addEventListener("click", () => {
+            menu.showModal();
+        });
+
+        menu.addEventListener("click", event => {
+            if (event.target.closest("#menu-close, a")) menu.close();
+        });
+
+        // The menu button is gone from this width up, so the menu goes too
+        window.matchMedia("(min-width: 48rem)").addEventListener("change", event => {
+            if (event.matches) menu.close();
         });
     }
 }

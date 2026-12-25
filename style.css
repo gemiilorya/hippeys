@@ -42,6 +42,11 @@ body {
 }
 
 @layer base {
+    /* The page stays put behind the phone menu */
+    html:has(#menu[open]) {
+        overflow: hidden;
+    }
+
     h1, h2, h3 {
         text-wrap: balance;
     }
@@ -110,6 +115,74 @@ body {
     .nav-link {
         @apply py-1 underline-offset-4 decoration-rust hover:underline
             aria-[current=page]:underline aria-[current=page]:decoration-2;
+    }
+
+    /* Phone menu: a full-screen panel that drops from the top */
+    .curtain {
+        @apply w-full max-w-none h-dvh max-h-none
+            bg-navy text-cream
+            overflow-y-auto overscroll-contain;
+        opacity: 0;
+        transition: opacity 150ms ease-out,
+            display 150ms allow-discrete, overlay 150ms allow-discrete;
+    }
+
+    .curtain[open] {
+        opacity: 1;
+    }
+
+    .curtain::backdrop {
+        background: transparent;
+    }
+
+    .curtain-link {
+        @apply flex items-center min-h-14 py-1
+            font-heading text-[clamp(1.625rem,9vw,2rem)] leading-tight
+            decoration-rust-light underline-offset-8 hover:underline
+            aria-[current=page]:underline aria-[current=page]:decoration-4;
+    }
+
+    @starting-style {
+        .curtain[open] {
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .curtain {
+            opacity: 1;
+            translate: 0 -100%;
+            transition: translate 250ms ease-out,
+                display 250ms allow-discrete, overlay 250ms allow-discrete;
+        }
+
+        .curtain[open] {
+            translate: 0 0;
+            transition-duration: 400ms;
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .curtain[open] .curtain-link {
+            transition: opacity 300ms ease-out, translate 300ms ease-out;
+        }
+
+        .curtain[open] .curtain-link:nth-child(1) { transition-delay: 100ms; }
+        .curtain[open] .curtain-link:nth-child(2) { transition-delay: 140ms; }
+        .curtain[open] .curtain-link:nth-child(3) { transition-delay: 180ms; }
+        .curtain[open] .curtain-link:nth-child(4) { transition-delay: 220ms; }
+        .curtain[open] .curtain-link:nth-child(5) { transition-delay: 260ms; }
+
+        @starting-style {
+            .curtain[open] {
+                opacity: 1;
+                translate: 0 -100%;
+            }
+
+            .curtain[open] .curtain-link {
+                opacity: 0;
+                translate: 0 -12px;
+            }
+        }
     }
 
     .footer-link {
