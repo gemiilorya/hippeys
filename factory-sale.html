@@ -3,77 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/photos/factory-building.webp" fetchpriority="high">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
+    <script src="js/layout.js" defer blocking="render"></script>
     <title>Factory Sale</title>
 </head>
 <body>
     <main-layout>
-        <section class="bg-[url('./assets/Factory%20Building.png')]
-                min-h-[clamp(350px,40vw,500px)]
-                bg-cover bg-center bg-no-repeat relative isolate
+        <section class="bg-[url('./assets/photos/factory-building.webp')]
+                min-h-[18rem] md:min-h-[clamp(350px,40vw,500px)]
+                bg-navy bg-cover bg-center bg-no-repeat relative isolate
                 flex flex-col justify-end
                 px-5 sm:px-10 lg:px-20
-                pt-40 pb-5 md:pb-8
+                pt-16 md:pt-40 pb-6 md:pb-8
                 before:absolute before:inset-0
                 before:content-['']
                 before:bg-linear-to-b
                 before:from-transparent
-                before:from-30%
-                md:before:from-[66.67%]
+                before:from-0%
+                before:via-navy/75
+                before:via-25% md:before:via-45%
                 before:to-navy
                 before:to-100%
                 before:-z-10
                 before:pointer-events-none">
             <div class="relative text-white w-full">
-                <h1 class="font-heading text-page-title leading-tight">
+                <h1 class="font-heading text-title leading-tight">
                     Factory sale on Railroad Street
                 </h1>
-                <p class="font-secondary text-subheading mt-2">
-                    Straight from the smokehouse, a few times a year.
+                <p class="font-secondary text-subhead mt-2">
+                    Straight from the smokehouse. Bring a cooler.
                 </p>
+                <a href="#notify" class="btn btn-accent mt-4">
+                    <span>Get the next date</span>
+                </a>
             </div>
         </section>
         <section class="bg-cream flex flex-col items-center justify-center
                         px-5 sm:px-8 lg:px-10 py-10 md:py-16 lg:py-20">
-            <div class="border border-gray-500 border-t-4 border-t-rust
+            <div class="border border-navy/40 border-t-4 border-t-rust
                         w-full max-w-250 px-5 sm:px-8 lg:px-10 py-5">
-                <p class="text-card-title text-rust font-secondary">
+                <p class="text-body text-rust font-secondary font-bold">
                     Next sale
                 </p>
-                <h2 class="text-section font-heading text-navy">
+                <h2 class="text-headline font-heading text-navy">
                     No date yet.
                 </h2>
-                <p class="text-body-fluid">
+                <p class="text-body">
                     Sign up below and you'll hear first.<br>
                     350 Railroad St, Denver, PA 17517
                 </p>
-                <hr class="border-gray-400 my-4">
+                <hr class="border-navy/25 my-4">
                 <div class="grid grid-cols-1
                             sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
                             gap-4 sm:gap-6">
                     <div class="flex flex-col gap-1">
-                        <h3 class="text-body-large font-heading text-navy uppercase">
+                        <h3 class="text-body font-heading text-navy uppercase">
                             What's on sale
                         </h3>
-                        <p class="text-body-fluid">
-                            [Products and prices]
+                        <p class="text-body">
+                            Irregular and seconds hot dogs, marked down. Same meat, same smoke, just a little crooked. Regular packs too.
                         </p>
                     </div>
-                    <div class="border-t sm:border-t-0 sm:border-l border-gray-400"></div>
+                    <div class="border-t sm:border-t-0 sm:border-l border-navy/25"></div>
                     <div class="flex flex-col gap-1">
-                        <h3 class="text-body-large font-heading text-navy uppercase">
+                        <h3 class="text-body font-heading text-navy uppercase">
                             Payment
                         </h3>
-                        <p class="text-body-fluid">
-                            [Cash/Card]
+                        <p class="text-body">
+                            Cash only. No holds, no pre-orders.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="bg-navy flex flex-col items-center justify-center py-8 gap-2">
-            <h2 class="font-heading text-white text-section">
+        <section id="notify" class="bg-navy flex flex-col items-center justify-center py-8 gap-2">
+            <h2 class="font-heading text-white text-headline text-center px-6">
                 Get the next date first
             </h2>
             <div class="flex w-full gap-5">
@@ -89,7 +100,7 @@
                         required
                         class="w-full md:flex-1 min-w-0 px-4 py-3
                             bg-cream border border-cream/50
-                            text-body-fluid
+                            text-body
                             focus:outline-none focus:border-cream
                             transition-colors duration-300"
                     />
@@ -103,7 +114,7 @@
                         required
                         class="w-full md:flex-1 min-w-0 px-4 py-3
                             bg-cream border border-cream/50
-                            text-body-fluid
+                            text-body
                             focus:outline-none focus:border-cream
                             transition-colors duration-300"
                     />
@@ -112,8 +123,8 @@
                         type="submit"
                         class="relative isolate inline-flex items-center justify-center
                                 overflow-hidden border border-rust bg-rust
-                                px-8 py-3 font-secondary font-bold text-body-large
-                                text-cream whitespace-nowrap cursor-pointer
+                                px-[min(2rem,6vw)] md:px-8 py-3 font-secondary font-bold text-body
+                                text-white sm:whitespace-nowrap cursor-pointer
                                 transition-colors duration-300
                                 before:absolute before:inset-0 before:z-0
                                 before:scale-0 before:bg-cream before:content-['']
@@ -124,15 +135,16 @@
                     </button>
                 </form>    
             </div>
-            <p class="text-body-large text-white mt-2">
+            <p class="text-body text-white mt-2">
                 One email per sale. No spam.
             </p>
+            <a href="https://www.facebook.com/HippeysMeats" class="inline-flex items-center min-h-11 text-body text-white underline underline-offset-4 decoration-rust-light">Follow us on Facebook for sale dates</a>
         </section>
         <section class="bg-cream px-6 py-12 md:py-16">
             <div class="max-w-6xl mx-auto">
                 <!-- Section heading -->
                 <h2 class="font-heading text-navy
-                        text-section mb-8">
+                        text-headline mb-8">
                     Getting here
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-2
@@ -141,14 +153,15 @@
                     <a href="https://www.google.com/maps/search/?api=1&query=Denver+Meat+Company+Denver+PA"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="View Denver Meat Company on Google Maps"
                     class="relative block overflow-hidden
                             aspect-video border border-navy/40
                             bg-parchment">
                         <!-- Cropped map screenshot -->
                         <img
-                            src="./assets/Map.png"
-                            alt="Map showing Denver Meat Company on Railroad Street"
+                            src="./assets/photos/map.webp"
+                            alt="Open Denver Meat Company, Railroad Street, in Google Maps"
+                            width="1440" height="900"
+                            loading="lazy"
                             class="absolute max-w-none w-[129.73%]
                                 h-auto left-[-11.71%] top-[-20.8%]"
                         />
@@ -156,13 +169,13 @@
                         <span class="absolute top-3 left-3 z-10
                                     bg-cream border border-navy/40
                                     px-4 py-1.5
-                                    font-body italic text-body-fluid text-navy">
+                                    font-body italic text-body text-navy">
                             Map preview
                         </span>
                         <!-- Source attribution -->
                         <span class="absolute bottom-0 right-0
                                     bg-cream/90 px-2 py-1
-                                    text-small-fluid font-body text-charcoal">
+                                    text-small font-body text-charcoal">
                             Google Maps · Map data &copy; 2026
                         </span>
                     </a>
@@ -170,18 +183,14 @@
                     <div class="md:border-l md:border-navy/30
                                 md:pl-8 lg:pl-10">
                         <h3 class="font-heading text-navy
-                                text-card-title">
+                                text-subhead">
                             350 Railroad St,
                             <br>
                             Denver, PA 17517
                         </h3>
-                        <p class="font-body text-charcoal text-body-large
+                        <p class="font-body text-charcoal text-body
                                 leading-relaxed mt-4">
-                            Park [where]. Follow the signs to [entrance].
-                        </p>
-                        <p class="font-body text-charcoal/70 italic
-                                text-body-large mt-3">
-                            Parking and entrance details to be confirmed.
+                            Walk in, check the posted list, and tell us what you want. We pull it from the cooler and hand it over. First come, first served.
                         </p>
                         <!-- Directions button -->
                         <a href="https://www.google.com/maps/dir/?api=1&destination=Denver+Meat+Company+Denver+PA"
@@ -190,7 +199,7 @@
                         class="w-fit relative isolate inline-flex
                                 overflow-hidden border border-rust bg-rust
                                 px-8 py-3 mt-6
-                                font-secondary font-bold text-body-large text-cream
+                                font-secondary font-bold text-body text-white
                                 transition-colors duration-300
                                 before:absolute before:inset-0 before:z-0
                                 before:scale-0 before:bg-navy
@@ -215,7 +224,7 @@
                             items-center justify-between gap-6">
                     <!-- Heading -->
                     <h2 class="font-heading text-navy
-                            text-section
+                            text-headline
                             text-center lg:text-left">
                         Can't make it?
                     </h2>
@@ -225,11 +234,11 @@
                                 w-full lg:w-auto
                                 lg:border-l lg:border-navy/30 lg:pl-8">
                         <!-- Primary button -->
-                        <a href="/where-to-buy"
+                        <a href="./where-to-buy.html"
                         class="relative isolate inline-flex
                                 items-center justify-center overflow-hidden
                                 border border-navy bg-navy px-8 py-3
-                                font-secondary text-body-large
+                                font-secondary text-body
                                 text-cream whitespace-nowrap
                                 transition-colors duration-300
                                 before:absolute before:inset-0 before:z-0
@@ -243,11 +252,11 @@
                             </span>
                         </a>
                         <!-- Secondary button -->
-                        <a href="/products"
+                        <a href="./products.html"
                         class="relative isolate inline-flex
                                 items-center justify-center overflow-hidden
                                 border border-navy bg-transparent px-8 py-3
-                                font-secondary text-body-large
+                                font-secondary text-body
                                 text-navy whitespace-nowrap
                                 transition-colors duration-300
                                 before:absolute before:inset-0 before:z-0

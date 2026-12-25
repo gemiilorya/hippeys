@@ -1,307 +1,206 @@
 class MainLayout extends HTMLElement {
     connectedCallback() {
         const pageContent = this.innerHTML;
+        // These pages have their own factory sale form, so the footer skips it
+        const hasOwnForm = /^(index|factory-sale)?(\.html)?$/.test(location.pathname.split("/").pop());
 
         this.innerHTML = `
-            <header>
-                <nav id="navbar" class="relative z-50 w-full bg-parchment
-                                    transition-colors duration-300 ease-in-out
-                                    flex flex-col items-center justify-center">
-                    <!-- Contact bar -->
-                    <div class="w-full max-w-275 px-4
-                                flex flex-wrap items-center justify-center
-                                font-secondary text-small-fluid text-center
-                                gap-x-5 gap-y-2 py-3">
-                        <a href="tel:+17173366577"
-                        class="hover:text-rust transition-colors duration-300">
-                            Call 717-336-6577
-                        </a>
-                        <a href="./contact.html"
-                        class="uppercase hover:text-rust transition-colors duration-300">
-                            Contact
-                        </a>
-                    </div>
+            <a href="#main" class="skip-link">Skip to content</a>
+            <header id="navbar" class="sticky top-0 z-50 bg-parchment border-b border-navy/20">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12 min-h-(--header-height) py-2
+                            flex flex-wrap items-center justify-between gap-x-3 xl:gap-x-8">
                     <!-- Logo -->
-                    <a href="/" class="block w-[clamp(160px,22vw,260px)] max-w-[65vw] my-2">
-                        <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png"
+                    <a href="./index.html" class="shrink-0">
+                        <img src="./assets/photos/logo.webp"
                             alt="Denver Meat Co. — Hippey's"
-                            class="w-full h-auto">
+                            width="1842" height="854"
+                            class="w-[min(6rem,26vw)] xs:w-28 lg:w-36 xl:w-41 h-auto">
                     </a>
                     <!-- Desktop navigation -->
-                    <div class="hidden md:flex items-stretch
-                                w-[95%] lg:w-[85%] xl:w-[75%] 2xl:w-[70%]
-                                mx-auto mt-3 mb-5
-                                border-y border-navy
-                                font-secondary text-nav-fluid text-navy uppercase">
-                        <!-- Navigation links -->
-                        <div class="flex flex-1 min-w-0 flex-wrap
-                                    items-center justify-evenly gap-x-3 gap-y-2 px-3 py-4">
-                            <a href="./index.html"
-                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
-                                Our Story
-                            </a>
-                            <a href="./how-we-make-it.html"
-                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
-                                How We Make It
-                            </a>
-                            <a href="./our-meats.html"
-                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
-                                Our Meats
-                            </a>
-                            <a href="./recipes.html"
-                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
-                                Recipes
-                            </a>
-                            <a href="./for-retailers.html"
-                            class="whitespace-nowrap hover:text-rust transition-colors duration-300">
-                                For Retailers
-                            </a>
-                        </div>
-                        <!-- Where to Buy button -->
-                        <a href="./where-to-buy.html"
-                        class="relative isolate inline-flex shrink-0
-                                items-center justify-center overflow-hidden
-                                border border-navy bg-navy
-                                px-3 lg:px-6 xl:px-8 py-4
-                                font-secondary text-button-fluid text-cream
-                                whitespace-nowrap transition-colors duration-300
-                                before:absolute before:inset-0 before:z-0
-                                before:scale-0 before:bg-cream before:content-['']
-                                before:transition-transform before:duration-300
-                                hover:text-navy hover:before:scale-100">
-                            <span class="relative z-10">Where to Buy</span>
+                    <nav aria-label="Main"
+                        class="hidden lg:flex items-center gap-x-4 xl:gap-x-8 ms-auto
+                                font-secondary text-body text-navy">
+                        <a href="./products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
+                        <a href="./how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
+                        <a href="./our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
+                        <a href="./reviews.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Reviews</a>
+                        <a href="./wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
+                        <a href="#contact" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
+                    </nav>
+                    <!-- Main action, then the menu button on phones and tablets -->
+                    <div class="flex items-center gap-2 xs:gap-4 font-secondary text-navy">
+                        <a href="./where-to-buy.html" class="btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
+                            <span>Where to Buy</span>
                         </a>
+                        <button type="button" id="menu-open"
+                            aria-haspopup="dialog" aria-controls="menu"
+                            class="lg:hidden inline-flex items-center gap-2 min-h-11 ps-1
+                                text-small font-bold cursor-pointer">
+                            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="2" aria-hidden="true">
+                                <path d="M2 5H22M2 12H22M2 19H22"/>
+                            </svg>
+                            <span class="max-[18rem]:sr-only">Menu</span>
+                        </button>
                     </div>
-                    <!-- Mobile and split-screen navigation -->
-                    <details class="group md:hidden w-full mt-3 border-t border-navy/20">
-                        <!-- Mobile menu toggle -->
-                        <summary class="flex items-center justify-between
-                                        w-full px-6 py-4 cursor-pointer
-                                        list-none [&::-webkit-details-marker]:hidden
-                                        font-secondary text-nav-fluid text-navy uppercase">
-                            <span>Menu</span>
-                            <!-- Animated hamburger icon -->
-                            <span class="relative block w-6 h-5" aria-hidden="true">
-                                <span class="absolute left-0 top-0 w-full h-0.5 bg-navy
-                                            transition-all duration-300
-                                            group-open:top-2 group-open:rotate-45">
-                                </span>
-                                <span class="absolute left-0 top-2 w-full h-0.5 bg-navy
-                                            transition-opacity duration-300
-                                            group-open:opacity-0">
-                                </span>
-                                <span class="absolute left-0 top-4 w-full h-0.5 bg-navy
-                                            transition-all duration-300
-                                            group-open:top-2 group-open:-rotate-45">
-                                </span>
-                            </span>
-                        </summary>
-                        <!-- Mobile navigation links -->
-                        <div class="bg-parchment border-t border-navy/20
-                                    flex flex-col items-stretch
-                                    px-6 pb-6 font-secondary text-nav-fluid text-navy uppercase">
-                            <a href="./index.html"
-                            class="py-3 border-b border-navy/15
-                                    hover:text-rust transition-colors duration-300">
-                                Our Story
+                </div>
+
+                <!-- Phone menu: drops down like a curtain -->
+                <dialog id="menu" class="curtain" aria-label="Main menu">
+                    <div class="min-h-full flex flex-col px-6 pb-8">
+                        <div class="sticky top-0 z-10 -mx-6 px-6 py-3 bg-navy
+                                    flex items-center justify-between gap-4">
+                            <a href="./index.html" class="w-[min(8rem,36vw)] shrink-0">
+                                <img src="./assets/photos/logo.webp"
+                                    alt="Denver Meat Co. — Hippey's"
+                                    width="1842" height="854"
+                                    class="w-full h-auto">
                             </a>
-                            <a href="./how-we-make-it.html"
-                            class="py-3 border-b border-navy/15
-                                    hover:text-rust transition-colors duration-300">
-                                How We Make It
-                            </a>
-                            <a href="./our-meats.html"
-                            class="py-3 border-b border-navy/15
-                                    hover:text-rust transition-colors duration-300">
-                                Our Meats
-                            </a>
-                            <a href="./recipes.html"
-                            class="py-3 border-b border-navy/15
-                                    hover:text-rust transition-colors duration-300">
-                                Recipes
-                            </a>
-                            <a href="./for-retailers.html"
-                            class="py-3 border-b border-navy/15
-                                    hover:text-rust transition-colors duration-300">
-                                For Retailers
-                            </a>
-                            <!-- Mobile CTA -->
-                            <a href="./where-to-buy.html"
-                            class="w-full relative isolate inline-flex items-center justify-center
-                                    overflow-hidden border border-navy bg-navy
-                                    px-6 py-3 mt-5 font-secondary text-button-fluid text-cream
-                                    transition-colors duration-300
-                                    before:absolute before:inset-0 before:z-0
-                                    before:scale-0 before:bg-cream before:content-['']
-                                    before:transition-transform before:duration-300
-                                    hover:text-navy hover:before:scale-100">
-                                <span class="relative z-10">Where to Buy</span>
-                            </a>
+                            <button type="button" id="menu-close" autofocus
+                                class="inline-flex items-center gap-2 min-h-12 ps-3
+                                    font-secondary text-small uppercase tracking-wider cursor-pointer">
+                                Close
+                                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <path d="M5 5L19 19M19 5L5 19"/>
+                                </svg>
+                            </button>
                         </div>
-                    </details>
-                </nav>
+                        <nav aria-label="Main" class="curtain-nav">
+                        <a href="./products.html" class="curtain-link">Our Meats</a>
+                        <a href="./how-we-make-it.html" class="curtain-link">How We Make It</a>
+                        <a href="./our-story.html" class="curtain-link">Our Story</a>
+                        <a href="./reviews.html" class="curtain-link">Reviews</a>
+                        <a href="./wholesale.html" class="curtain-link">For Retailers</a>
+                        </nav>
+                        <div class="curtain-foot">
+                            <a href="./where-to-buy.html" class="btn btn-secondary">
+                                <span>Where to Buy</span>
+                            </a>
+                            <div class="flex flex-wrap justify-between gap-x-6 text-body">
+                                <a href="tel:+17173366577" class="footer-link py-2.5">Call 717-336-6577</a>
+                                <a href="#contact" class="footer-link py-2.5">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                </dialog>
             </header>
-            <main class="flex-1">
+            <main id="main" tabindex="-1" class="flex-1 outline-none">
             ${pageContent}
             </main>
+            <!-- Reserved for the WordPress blog: js/blog.js -->
+            <latest-posts></latest-posts>
+            ${window.hotDogStage?.() ?? ""}
             <footer class="bg-navy text-parchment font-body">
-                <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 md:pt-10 pb-6">
 
                     <!-- Main footer -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2
-                                lg:grid-cols-[1.3fr_0.9fr_0.7fr_0.8fr]
-                                gap-10 lg:gap-12">
+                    <div class="grid grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[1.4fr_0.8fr_1.1fr] gap-x-8 gap-y-8 lg:gap-12">
 
                         <!-- Brand statement -->
-                        <div class="flex flex-col gap-3">
-                        <a href="/" class="w-35 md:w-50 max-w-[70vw] ml-5">
-                            <img src="https://denvermeats.com/wp-content/uploads/2026/11/denver_meat_co_hippeys_transparent.png" alt="Denver Meat Co. — Hippey's">
-                        </a>
-                            <h4 class="font-heading text-cream text-2xl">Smoked with wood. Tied by hand.</h4>
-                            <p class="text-lg">Smoked over real hickory on Railroad Street in Denver, PA, since 1969</p>
-                            <p class="text-lg text-[#D88B51] font-secondary uppercase">est. 1969 ● denver, pa</p>
-                        </div>
-                        <!-- Contact information -->
-                        <div class="flex flex-col gap-3">
-                            <h5 class="font-secondary text-[#D88B51]  text-2xl uppercase">Come Visit Us</h5>
-                            <div class="flex flex-col">
-                                <p class="text-lg">350 Railroad St.</p>
-                                <p class="text-lg">Denver, PA 17517</p>
-                            </div>
-                            <div class="flex flex-col">
-                                <p class="text-lg">717-336-6577</p>
-                                <a href="mailto:matt@hippeysmeats.com">
-                                    <p class="text-lg">matt@hippeysmeats.com</p>
-                                </a>
-                            </div>
+                        <div class="col-span-2 lg:col-span-1 flex items-center lg:items-start gap-4 lg:gap-6">
+                            <a href="./index.html" class="w-28 md:w-44 shrink-0">
+                                <img src="./assets/photos/logo.webp"
+                                    alt="Denver Meat Co. — Hippey's"
+                                    width="1842" height="854" loading="lazy"
+                                    class="w-full h-auto">
+                            </a>
+                            <p class="font-heading text-cream text-subhead text-balance min-w-0">Smoked with wood. Made in Denver, PA.</p>
                         </div>
                         <!-- Explore -->
-                        <div class="flex flex-col">
-                            <h5 class="font-secondary text-[#D88B51]  text-2xl uppercase mb-3">explore</h5>
-                            <a href="">
-                                <p class="text-lg">Where to Buy</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Factory Sale</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Recipes</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">FAQs</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Blog</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Reviews</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">For Retailers</p>
-                            </a>
-                        </div>    
-
-                        <!-- Areas we serve -->
-                        <div class="flex flex-col">
-                            <h5 class="font-secondary text-[#D88B51]  text-2xl uppercase mb-3">Areas We Serve</h5>
-                            <a href="">
-                                <p class="text-lg">Denver</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Pittsburgh</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Philadelphia</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Baltimore</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">Washington, D.C.</p>
-                            </a>
-                            <a href="">
-                                <p class="text-lg">New York</p>
-                            </a>
-                        </div>  
-
+                        <nav aria-label="Footer">
+                            <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider mb-2">Explore</h2>
+                            <!-- TODO: add a Blog link once that page exists -->
+                            <ul class="text-body">
+                                <li><a href="./where-to-buy.html" class="footer-link">Where to Buy</a></li>
+                                <li><a href="./factory-sale.html" class="footer-link">Factory Sale</a></li>
+                                <li><a href="./products.html#faq" class="footer-link">FAQs</a></li>
+                                <li><a href="./reviews.html" class="footer-link">Reviews</a></li>
+                                <li><a href="./wholesale.html" class="footer-link">For Retailers</a></li>
+                            </ul>
+                        </nav>
+                        <!-- Contact information -->
+                        <div id="contact">
+                            <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider mb-2">Come visit us</h2>
+                            <address class="text-body not-italic">
+                                <p>350 Railroad St.<br>Denver, PA 17517</p>
+                                <p class="mt-2">
+                                    <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br class="pointer-coarse:hidden">
+                                    <a href="mailto:mattf@hippeysmeats.com" class="footer-link wrap-anywhere">mattf@hippeysmeats.com</a>
+                                </p>
+                            </address>
+                        </div>
                     </div>
+${hasOwnForm ? "" : `
+                    <!-- Newsletter. TODO: needs an action; submitting currently sends nothing -->
+                    <form class="mt-8 pt-6 border-t border-parchment/25 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
+                        <label for="newsletter-email" class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</label>
+                        <span class="flex flex-col xs:flex-row gap-3 xs:gap-0 md:w-[27rem]">
+                            <input
+                                id="newsletter-email"
+                                type="email"
+                                name="email"
+                                autocomplete="email"
+                                spellcheck="false"
+                                placeholder="name@example.com"
+                                required
+                                class="w-full min-w-0 px-4 py-3 bg-cream border border-cream
+                                    text-navy font-body text-body placeholder:text-charcoal/75"
+                            >
+                            <button type="submit" class="btn btn-accent shrink-0">
+                                <span>Notify me</span>
+                            </button>
+                        </span>
+                    </form>`}
 
-                    <!-- Newsletter -->
-                    <div class="border-t border-parchment/20 mt-12 pt-8">
-
-                        <div class="bg-cream text-navy border-l-4
-                                    border-rust px-8 pt-5 pb-8 flex flex-col
-                                    lg:flex-row items-start lg:items-center
-                                    justify-between gap-6">
-
-                            <!-- Newsletter copy -->
-                            <div class="flex flex-col">
-                                <p class="text-lg text-rust font-secondary uppercase">straight from the smokehouse</p>
-                                <h4 class="font-heading text-navy text-2xl">Be the first to know.</h4>
-                                <p class="text-lg">Hear about our next factory sale.</p>
-                            </div>
-                            <!-- Email form -->
-                            <form class="flex flex-col sm:flex-row w-full lg:w-auto">
-                                <input
-                                    type="email"
-                                    name="email"
-                                    aria-label="Email address"
-                                    autocomplete="email"
-                                    placeholder="Enter your email address"
-                                    required
-                                    class="w-full sm:w-72 px-4 py-3
-                                        bg-transparent border border-navy/50
-                                        text-navy font-body text-lg
-                                        placeholder:text-charcoal/60
-                                        focus:outline-none focus:border-rust
-                                        transition-colors"
-                                />
-                                <button
-                                    type="submit"
-                                    class="relative isolate inline-flex items-center justify-center
-                                            overflow-hidden border border-rust bg-rust
-                                            px-8 py-3 font-secondary font-bold text-xl
-                                            text-cream whitespace-nowrap cursor-pointer
-                                            transition-colors duration-300
-                                            before:absolute before:inset-0 before:z-0
-                                            before:scale-0 before:bg-navy before:content-['']
-                                            before:transition-transform before:duration-300
-                                            hover:border-navy hover:text-cream
-                                            hover:before:scale-100">
-                                    <span class="relative z-10">Notify Me &rarr;</span>
-                                </button>
-                            </form>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Copyright, policies and social links -->
-                    <div class="border-t border-parchment/20 mt-8 pt-6
-                                flex flex-col lg:flex-row
-                                justify-between items-center gap-4
-                                text-sm">
-
-                        <!-- Copyright -->
-                        <p>© 2026 Denver Meat Co.</p>
-                        <!-- Policies -->
-                        <div class="flex gap-5">
-                            <a href="" class="hover:text-[#D88B51]">Privacy Policy</a>
-                            <a href="" class="hover:text-[#D88B51]">Cookie Policy</a>
-                        </div>
-                        <!-- Social links -->
-                        <div class="flex gap-5">
-                            <a href="" class="hover:text-[#D88B51]">Facebook</a>
-                            <a href="" class="hover:text-[#D88B51]">Instagram</a>
-                        </div>
-
-                        <p class="text-xl text-[#D88B51] font-bold">#ILoveHippeys</p>
+                    <!-- Areas we serve: link each one once its page exists -->
+                    <!-- TODO: add Privacy Policy, Cookie Policy and Instagram links once their URLs exist -->
+                    <div class="mt-6 pt-4 border-t border-parchment/25 flex flex-col lg:flex-row justify-between lg:items-center gap-x-8 gap-y-2 text-small">
+                        <p>Serving Denver, Pittsburgh, Philadelphia, Baltimore, Washington, D.C. and New York</p>
+                        <p class="flex flex-wrap items-center gap-x-5">
+                            <span>© 2026 Denver Meat Co.</span>
+                            <a href="https://www.facebook.com/HippeysMeats" class="footer-link inline-flex items-center gap-2 min-h-11">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+                                Facebook
+                            </a>
+                            <span class="font-secondary text-rust-light font-bold">#ILoveHippeys</span>
+                        </p>
                     </div>
 
                 </div>
             </footer>
         `;
+
+        // Mark the current page in both navigations
+        // Cloudflare serves pages without ".html", so compare names without it
+        const page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+
+        this.querySelectorAll("header a").forEach(link => {
+            if (link.getAttribute("href") === `./${page}.html`) {
+                link.setAttribute("aria-current", "page");
+            }
+        });
+
+        // Phone menu. showModal() handles Escape, the focus trap and focus return
+        const menu = this.querySelector("#menu");
+
+        this.querySelector("#menu-open").addEventListener("click", () => {
+            menu.showModal();
+        });
+
+        menu.addEventListener("click", event => {
+            if (event.target.closest("#menu-close, a")) menu.close();
+        });
+
+        // The menu button is gone from this width up, so the menu goes too
+        window.matchMedia("(min-width: 64rem)").addEventListener("change", event => {
+            if (event.matches) menu.close();
+        });
     }
 }
 
 customElements.define('main-layout', MainLayout);
+import("./blog.js");
+import("../comments/comments.js"); // review comments: delete this line to turn them off

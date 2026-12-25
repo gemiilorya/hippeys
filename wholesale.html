@@ -3,263 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/scenes/armful.webp" imagesrcset="./assets/scenes/armful-small.webp 800w, ./assets/scenes/armful.webp 1400w" imagesizes="(min-width: 48rem) 55vw, 100vw" fetchpriority="high">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
+    <script src="js/layout.js" defer blocking="render"></script>
+    <script src="js/motion.js" type="module"></script>
     <title>For Retailers</title>
 </head>
 <body>
     <main-layout>
-        <section class="bg-[url('https://denvermeats.com/wp-content/uploads/2026/11/Wholesale-For-Retailers-4-3.png')]
-                min-h-[clamp(350px,40vw,500px)]
-                bg-cover bg-center bg-no-repeat relative isolate
-                flex flex-col justify-end
-                px-5 sm:px-10 lg:px-20
-                pt-40 pb-5 md:pb-8
-                before:absolute before:inset-0
-                before:content-['']
-                before:bg-linear-to-b
-                before:from-transparent
-                before:from-30%
-                md:before:from-[66.67%]
-                before:to-navy
-                before:to-100%
-                before:-z-10
-                before:pointer-events-none">
-            <div class="relative text-white w-full">
-                <h1 class="font-heading text-page-title leading-tight">
-                    Carry Hippey's
-                </h1>
-                <p class="font-secondary text-subheading mt-2">
-                    Hickory-smoked meats people already ask for by name.
+        <section class="carry torn">
+            <div class="max-w-7xl mx-auto md:grid md:grid-cols-[1fr_1.2fr] lg:grid-cols-[1fr_1.45fr] md:items-center">
+                <div class="carry-photo md:order-2">
+                    <img src="./assets/scenes/armful.webp"
+                        srcset="./assets/scenes/armful-small.webp 800w, ./assets/scenes/armful.webp 1400w"
+                        sizes="(min-width: 48rem) 55vw, 100vw"
+                        alt="Somebody in a Hippey's shirt with both arms full of Hippey's packs"
+                        width="1400" height="933" class="w-full h-auto">
+                    <img class="carry-hop w-[27%] left-[2%] bottom-[7%] -rotate-6" style="--n:0" src="./assets/products/franks-original.webp" alt="" width="800" height="582">
+                    <img class="carry-hop w-[15%] right-[3%] bottom-[5%] rotate-8" style="--n:1" src="./assets/products/ring-regular-whole.webp" alt="" width="520" height="860">
+                </div>
+                <div class="relative px-6 md:pr-0 lg:pl-12 pt-5 pb-12 md:py-14">
+                    <h1 class="font-heading text-display md:max-lg:text-title text-navy">Carry Hippey's</h1>
+                    <p class="font-secondary text-subhead mt-3 text-balance">Hickory-smoked meats people already ask for by name.</p>
+                    <a href="#wholesale-contact" class="btn btn-accent mt-5"><span>Get them in your store</span></a>
+                </div>
+            </div>
+        </section>
+        <section class="bg-cream px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="font-heading text-headline text-navy text-center mb-8">Why stores carry us</h2>
+                <ul class="tags">
+                    <li class="tag" style="--n:0">
+                        <h3 class="font-heading text-subhead text-navy mb-2">Known locally</h3>
+                        <p class="text-body">Made in Lancaster County since 1969.</p>
+                    </li>
+                    <li class="tag" style="--n:1">
+                        <h3 class="font-heading text-subhead text-navy mb-2">Ranked #1</h3>
+                        <p class="text-body">Chili Cheese Franks, The Daily Meal, July 2025.</p>
+                    </li>
+                    <li class="tag" style="--n:2">
+                        <h3 class="font-heading text-subhead text-navy mb-2">Close by</h3>
+                        <p class="text-body">Short trip from our plant to your shelf.</p>
+                    </li>
+                    <li class="tag" style="--n:3">
+                        <h3 class="font-heading text-subhead text-navy mb-2">Family run</h3>
+                        <p class="text-body">You talk to us, not a call center.</p>
+                    </li>
+                </ul>
+                <p class="text-body text-center text-balance mt-8 max-w-3xl mx-auto">
+                    Already on the shelf at Redner's, Stauffer's of Kissel Hill, Dutch-Way, Shady Maple,
+                    S. Clyde Weaver and Family Owned Markets.
+                    <a href="./where-to-buy.html" class="inline-block py-2 underline decoration-rust underline-offset-4 text-navy">See every store</a>
                 </p>
             </div>
         </section>
-        <section class="bg-cream px-5 sm:px-10 lg:px-20 py-12 md:py-20">
-            <div class="max-w-7xl mx-auto">
-                <h2 class="font-heading text-section text-navy text-center mb-10">
-                    Why stores carry us
-                </h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
-                    <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
-                            Known locally
-                        </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
-                            Sold in Lancaster County since 1969.
-                        </p>
-                    </article>
-                    <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
-                            Award-winning franks
-                        </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
-                            <span class="font-bold text-rust">#1, #2 and #4</span> in The Daily Meal's July 2025 ranking.
-                        </p>
-                    </article>
-                    <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
-                            Made in Denver, PA
-                        </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
-                            Short trip from our plant to your shelf.
-                        </p>
-                    </article>
-                    <article class="border border-navy/20 border-t-4 border-t-rust p-6">
-                        <h3 class="font-heading text-card-title text-navy mb-3">
-                            A real family business
-                        </h3>
-                        <p class="font-body text-body-fluid text-charcoal">
-                            You talk to us, not a call center.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-        <section class="bg-parchment px-5 sm:px-10 lg:px-20 py-12 md:py-20">
-            <div class="max-w-7xl mx-auto">
-                <h2 class="font-heading text-section text-navy text-center mb-10">
-                    Our product range
-                </h2>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-                    <!-- Ring Bologna -->
-                    <a href="/products/ring-bologna" class="group flex flex-col text-center">
-                        <div class="overflow-hidden aspect-square bg-cream">
-                            <img src="./assets/Ring Bologna.png"
-                                alt="Hippey's Ring Bologna"
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
-                            Ring Bologna
-                        </h3>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-heading text-headline text-navy text-center mb-8">What you can stock</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-8 arches">
+                    <a href="./ring-bologna.html" class="pop group flex flex-col text-center">
+                        <span class="arch"><img data-move="swing" src="./assets/products/ring-regular-whole.webp" alt="Hippey's Ring Bologna" width="520" height="860" loading="lazy"></span>
+                        <span class="font-heading text-subhead text-navy mt-3 group-hover:text-rust transition-colors">Ring Bologna</span>
                     </a>
-                    <!-- Franks -->
-                    <a href="/products/franks" class="group flex flex-col text-center">
-                        <div class="overflow-hidden aspect-square bg-cream">
-                            <img src="./assets/Franks.png"
-                                alt="Hippey's Franks"
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
-                            Franks
-                        </h3>
+                    <a href="./franks.html" class="pop group flex flex-col text-center">
+                        <span class="arch"><img data-move="drop" src="./assets/products/franks-original.webp" alt="A pack of Hippey's Original Franks" width="800" height="582" loading="lazy"></span>
+                        <span class="font-heading text-subhead text-navy mt-3 group-hover:text-rust transition-colors">Franks</span>
                     </a>
-                    <!-- Meat Sticks -->
-                    <a href="/products/meat-sticks" class="group flex flex-col text-center">
-                        <div class="overflow-hidden aspect-square bg-cream">
-                            <img src="./assets/Meat Sticks.png"
-                                alt="Hippey's Meat Sticks"
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
-                            Meat Sticks
-                        </h3>
+                    <a href="./meat-sticks.html" class="pop group flex flex-col text-center">
+                        <span class="arch"><img data-move="swing" src="./assets/products/sticks-smoked.webp" alt="A pack of Hippey's Smoked Snack Sticks" width="554" height="860" loading="lazy"></span>
+                        <span class="font-heading text-subhead text-navy mt-3 group-hover:text-rust transition-colors">Meat Sticks</span>
                     </a>
-                    <!-- Deli Meats -->
-                    <a href="/products" class="group flex flex-col text-center">
-                        <div class="overflow-hidden aspect-square bg-cream">
-                            <img src="./assets/Deli Meats.png"
-                                alt="Hippey's Deli Meats"
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <h3 class="font-heading text-card-title text-navy mt-4 group-hover:text-rust transition-colors duration-300">
-                            Deli Meats
-                        </h3>
-                        <p class="font-body text-body-fluid text-charcoal mt-2">
-                            Minced Bologna &amp; Old Fashion Sweet Bologna
-                        </p>
+                    <a href="./products.html" class="pop group flex flex-col text-center">
+                        <span class="arch"><img data-move="roll" src="./assets/products/sweet-bologna.webp" alt="Hippey's Old Fashioned Sweet Bologna, whole and sliced" width="752" height="860" loading="lazy"></span>
+                        <span class="font-heading text-subhead text-navy mt-3 group-hover:text-rust transition-colors">Sweet Bologna</span>
                     </a>
                 </div>
                 <!-- Confirm case packs, sizes and minimums with Matt -->
-                <div class="flex justify-center mt-10">
-                    <a href="/products"
-                    class="w-fit relative isolate inline-flex items-center justify-center
-                            overflow-hidden border border-rust bg-rust px-8 py-3
-                            font-secondary text-body-large md:text-xl text-cream
-                            transition-colors duration-300
-                            before:absolute before:inset-0 before:z-0
-                            before:scale-0 before:bg-navy before:content-['']
-                            before:transition-transform before:duration-300
-                            hover:border-navy hover:text-cream hover:before:scale-100">
-                        <span class="relative z-10">See all products &rarr;</span>
-                    </a>
-                </div>
             </div>
         </section>
-        <section class="bg-cream px-5 sm:px-10 lg:px-20 py-12 md:py-20">
+        <section id="wholesale-contact" class="bg-cream px-6 lg:px-12 py-12 md:py-16 overflow-x-clip">
             <div class="max-w-6xl mx-auto">
-                <h2 class="font-heading text-section text-navy text-center mb-12">
-                    How it works
-                </h2>
-                <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-                    <!-- Step 1 -->
-                    <li class="relative flex flex-col items-center text-center">
-                        <div class="relative z-10 flex items-center justify-center
-                                    size-16 md:size-20 rounded-full bg-rust text-cream
-                                    font-heading text-3xl md:text-4xl">
-                            1
-                        </div>
-                        <span aria-hidden="true"
-                            class="hidden md:block absolute top-10 left-1/2
-                                    w-[calc(100%+2.5rem)] border-t border-dashed border-rust/50">
-                        </span>
-                        <h3 class="font-heading text-card-title text-navy mt-6">
-                            Get in touch.
-                        </h3>
-                    </li>
-                    <!-- Step 2 -->
-                    <li class="relative flex flex-col items-center text-center">
-                        <div class="relative z-10 flex items-center justify-center
-                                    size-16 md:size-20 rounded-full bg-rust text-cream
-                                    font-heading text-3xl md:text-4xl">
-                            2
-                        </div>
-                        <span aria-hidden="true"
-                            class="hidden md:block absolute top-10 left-1/2
-                                    w-[calc(100%+2.5rem)] border-t border-dashed border-rust/50">
-                        </span>
-                        <h3 class="font-heading text-card-title text-navy mt-6">
-                            We send product info and pricing.
-                        </h3>
-                    </li>
-                    <!-- Step 3 -->
-                    <li class="relative flex flex-col items-center text-center">
-                        <div class="relative z-10 flex items-center justify-center
-                                    size-16 md:size-20 rounded-full bg-rust text-cream
-                                    font-heading text-3xl md:text-4xl">
-                            3
-                        </div>
-                        <h3 class="font-heading text-card-title text-navy mt-6">
-                            We set up delivery or distribution.
-                        </h3>
-                    </li>
+                <h2 class="font-heading text-headline text-navy text-center">Want Hippey's in your store?</h2>
+                <div class="road"><img src="./assets/scenes/truck.webp" alt="" width="458" height="290" loading="lazy"></div>
+                <ol class="grid md:grid-cols-3 gap-4 md:gap-8 mt-6">
+                    <li class="flex md:flex-col items-center md:text-center gap-4"><span class="flex shrink-0 items-center justify-center size-12 rounded-full bg-rust text-cream font-heading text-subhead" aria-hidden="true">1</span><span class="font-heading text-subhead text-navy">You call or email.</span></li>
+                    <li class="flex md:flex-col items-center md:text-center gap-4"><span class="flex shrink-0 items-center justify-center size-12 rounded-full bg-rust text-cream font-heading text-subhead" aria-hidden="true">2</span><span class="font-heading text-subhead text-navy">We send products and pricing.</span></li>
+                    <li class="flex md:flex-col items-center md:text-center gap-4"><span class="flex shrink-0 items-center justify-center size-12 rounded-full bg-rust text-cream font-heading text-subhead" aria-hidden="true">3</span><span class="font-heading text-subhead text-navy">We set up delivery.</span></li>
                 </ol>
                 <!-- Confirm delivery area and distributors with Matt -->
-            </div>
-        </section>
-        <section class="bg-cream px-6 py-12 md:py-16">
-            <div class="max-w-6xl mx-auto">
-                <div class="bg-parchment border border-navy/40
-                            px-6 py-8 lg:px-10
-                            flex flex-col lg:flex-row
-                            items-center justify-between gap-8">
-                    <!-- Heading and phone number -->
-                    <div class="flex flex-col gap-3 text-center lg:text-left">
-                        <h2 class="font-heading text-section text-navy">
-                            Want Hippey's in your store?
-                        </h2>
-                        <p class="font-body text-body-fluid text-charcoal">
-                            Give us a call at
-                            <a href="tel:+17173366577"
-                            class="font-bold text-rust underline underline-offset-4
-                                    hover:text-navy transition-colors duration-300">
-                                717-336-6577
-                            </a>
-                        </p>
-                    </div>
-                    <!-- Contact and secondary links -->
-                    <div class="flex flex-col items-center justify-center gap-5
-                                w-full lg:w-auto lg:shrink-0
-                                lg:border-l lg:border-navy/30 lg:pl-8">
-                        <!-- Primary button -->
-                        <a href="mailto:mattf@hippeysmeats.com"
-                        class="w-full sm:w-fit relative isolate inline-flex
-                                items-center justify-center overflow-hidden
-                                border border-navy bg-navy px-8 py-3
-                                font-secondary text-body-large
-                                text-cream whitespace-nowrap
-                                transition-colors duration-300
-                                before:absolute before:inset-0 before:z-0
-                                before:scale-0 before:bg-rust
-                                before:content-['']
-                                before:transition-transform before:duration-300
-                                hover:border-rust hover:text-cream
-                                hover:before:scale-100">
-                            <span class="relative z-10">
-                                Email for wholesale &rarr;
-                            </span>
-                        </a>
-                        <!-- Secondary links -->
-                        <div class="flex flex-wrap items-center justify-center
-                                    gap-x-4 gap-y-2 font-secondary text-body-fluid">
-                            <a href="/how-we-make-it"
-                            class="text-navy underline underline-offset-4
-                                    hover:text-rust transition-colors duration-300">
-                                How we make it &rarr;
-                            </a>
-                            <span aria-hidden="true" class="hidden sm:block text-rust">
-                                &bull;
-                            </span>
-                            <a href="/contact"
-                            class="text-navy underline underline-offset-4
-                                    hover:text-rust transition-colors duration-300">
-                                Contact page &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mt-8">
+                    <a href="mailto:mattf@hippeysmeats.com" class="btn btn-accent"><span>Email for wholesale</span></a>
+                    <a href="tel:+17173366577" class="btn btn-secondary"><span>Call 717-336-6577</span></a>
                 </div>
             </div>
         </section>

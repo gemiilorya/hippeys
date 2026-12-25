@@ -1,23 +1,14 @@
 [
     {
         "id": 1,
-        "name": "Sample Customer A",
-        "product": "Ring Bologna",
-        "rating": 5,
-        "review": "Replace this with an authentic customer review."
+        "name": "The Daily Meal",
+        "product": "Chili Cheese Franks, ranked #1",
+        "review": "The best hot dogs I've ever tasted. In fact, I ate enough of these to put myself into a mild food coma."
     },
     {
         "id": 2,
-        "name": "Sample Customer B",
-        "product": "Chili Cheese Franks",
-        "rating": 5,
-        "review": "Replace this with an authentic customer review."
-    },
-    {
-        "id": 3,
-        "name": "Sample Customer C",
-        "product": "Meat Sticks",
-        "rating": 3.4,
-        "review": "Replace this with an authentic customer review."
+        "name": "Hippey's fans",
+        "product": "Garlic Ring Bologna, on Facebook",
+        "review": "Not subtle and that's the point."
     }
 ]

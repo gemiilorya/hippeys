@@ -3,55 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
+    <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/reviews.js" type="module"></script>
+    <script src="js/google-reviews.js" type="module"></script>
     <title>Reviews</title>
 </head>
 <body>
     <main-layout>
-        <section id="header" class="bg-cream flex flex-col py-20 items-center justify-center gap-10 md:gap-20">
-            <h1 class="text-4xl md:text-7xl font-heading text-navy text-center px-3 md:px-50">
-                What people say about Hippey's
-            </h1>
-            <p class="text-[15px] md:text-xl text-center text-rust font-secondary">
-                Fifty-seven years of ring bologna, franks and meat sticks, and the reviews to match.
-            </p>    
-        </section>
-        <section class="bg-parchment flex flex-col py-20 items-center justify-center gap-10">
-            <p class="text-[15px] md:text-xl text-center text-rust font-secondary uppercase">Customer Reviews</p>
-            <h1 class="text-4xl md:text-7xl text-navy font-heading text-center">Good meat. Good words.</h1>
-                <div id="rating-summary"></div>
-                <div class="flex justify-center gap-4">
-                    <a
-                        href=""
-                        class="relative isolate flex overflow-hidden border border-navy bg-navy px-8 py-3 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-navy hover:before:scale-100"
-                        >
-                        <span class="relative z-10">Leave a Google review</span>
-                    </a>
-                    <a
-                        href="https://facebook.com/HippeysMeats"
-                        class="relative isolate overflow-hidden border border-white bg-white px-8 py-3 font-secondary text-xs text-navy transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                        >
-                        <span class="relative z-10">Review us on Facebook</span>
-                    </a>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 max-w-6xl mx-auto">
+                <div class="flex flex-col items-center gap-5 text-center min-w-0 max-w-xl">
+                    <h1 class="text-title text-navy font-heading">Good meat. Good words.</h1>
+                    <p class="text-body">
+                        Fifty-seven years of ring bologna, franks and meat sticks, and the reviews to match.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto mt-2">
+                        <a
+                            href="https://www.google.com/search?q=denver+meat+company#lrd=0x89c613a61ac28e4b:0x1c4df1a096ba1e7f,3"
+                            class="btn btn-nav">
+                            <span>Leave a Google review</span>
+                        </a>
+                        <a
+                            href="https://facebook.com/HippeysMeats"
+                            class="btn btn-secondary">
+                            <span>Review us on Facebook</span>
+                        </a>
+                    </div>
                 </div>
-        </section>          
-        <section class="bg-cream py-20 px-6">
+                <!-- Filled in by js/google-reviews.js -->
+                <div id="google-reviews" class="google-reviews" role="region" aria-label="Google reviews" hidden></div>
+            </div>
+        </section>
+        <section class="bg-cream py-12 md:py-16 px-6">
             <div class="max-w-7xl mx-auto">
-                <h2 class="font-heading text-navy text-4xl
-                        md:text-5xl text-center mb-5">
+                <h2 class="font-heading text-navy text-headline
+                        text-center mb-5">
                     What our customers say.
                 </h2>
-                <p class="font-secondary text-sm
-                        text-rust text-center mb-5">
+                <p class="md:hidden font-secondary text-small
+                        text-charcoal text-center mb-5">
                     Swipe or drag to explore reviews
                 </p>
                 <div
                     id="review-grid"
                     tabindex="0"
                     aria-label="Customer reviews"
-                    class="flex gap-6 overflow-x-auto
+                    class="flex justify-center-safe gap-6 overflow-x-auto
                         snap-x snap-mandatory
                         cursor-grab select-none
                         scrollbar-none
@@ -61,25 +65,23 @@
                 </div>
             </div>
         </section>
-        <section class="bg-parchment py-20 flex flex-col items-center justify-center text-center gap-10">
-            <h2 class="font-heading text-navy text-4xl md:text-5xl">
+        <section class="bg-parchment py-14 md:py-20 px-6 flex flex-col items-center justify-center text-center gap-6 md:gap-10">
+            <h2 class="font-heading text-navy text-headline">
                 Got a Hippey's story?
             </h2>
-            <p class="text-[15px] md:text-xl">
+            <p class="text-body">
                 Post it with #ILoveHippeys and we might share it.
             </p>
-            <div class="flex text-xs md:text-xl gap-5 md:gap-15">
+            <div class="flex flex-col sm:flex-row gap-4 md:gap-15 w-full sm:w-auto">
                 <a
-                    href=""
-                    class="relative isolate flex overflow-hidden border border-navy bg-navy px-8 py-3 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-navy hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Try our meats</span>
+                    href="./products.html"
+                    class="btn btn-nav">
+                    <span>Try our meats</span>
                 </a>
                 <a
-                    href=""
-                    class="relative isolate overflow-hidden border border-white bg-white px-8 py-3 font-secondary text-xs text-navy transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Where to buy</span>
+                    href="./where-to-buy.html"
+                    class="btn btn-secondary">
+                    <span>Where to buy</span>
                 </a>
             </div>
         </section>

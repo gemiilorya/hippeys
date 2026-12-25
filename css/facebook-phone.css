@@ -1,0 +1,21 @@
+/* A phone showing our Facebook page. Built by js/facebook-phone.js */
+@layer components {
+    /* Sizes are in px because Facebook's feed is: in rem, the phone outgrows it when text is set larger */
+    facebook-phone { @apply relative block shrink-0 w-[300px] h-[580px] mt-[92px] p-[10px] rounded-[40px] bg-navy shadow-xl; }
+    .phone-screen { @apply relative w-[280px] h-[560px] overflow-hidden rounded-[30px] bg-white; }
+    .phone-screen a { @apply absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-body font-bold text-navy underline underline-offset-4; }
+    .phone-screen img { @apply w-40 h-auto; }
+    .phone-screen iframe { @apply relative block border-0; }
+
+    .phone-dog { @apply absolute left-[70px] bottom-[calc(100%-3px)]; }
+    .phone-dog .hd { @apply w-[140px] h-auto; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .phone-wait .phone-dog { opacity: 0; }
+        .phone-land { animation: phone-dip 520ms 330ms ease-out; }
+        .phone-land .phone-dog { animation: phone-drop 420ms cubic-bezier(0.5, 0, 0.9, 0.6) backwards; }
+    }
+}
+
+@keyframes phone-drop { from { transform: translate(60px, -170px) rotate(38deg); opacity: 0; } 25% { opacity: 1; } }
+@keyframes phone-dip { 25% { transform: translateY(12px) rotate(1.2deg); } 60% { transform: translateY(-4px) rotate(-0.4deg); } }

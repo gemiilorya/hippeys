@@ -1,0 +1,7 @@
+# Cloudflare: keep fonts and photos in the visitor's browser between pages
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/photos/*
+  Cache-Control: public, max-age=86400
+/assets/products/*
+  Cache-Control: public, max-age=86400

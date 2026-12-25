@@ -3,159 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/products/ring-regular.webp" fetchpriority="high">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
+    <script src="js/layout.js" defer blocking="render"></script>
+    <script src="js/motion.js" type="module"></script>
+    <script src="js/spin.js" type="module"></script>
+    <script src="js/store-map.js" type="module"></script>
     <title>Ring Bologna</title>
 </head>
 <body>
     <main-layout>
-        <section class="bg-cream flex items-center justify-center py-20 px-30">
-            <img 
-                src="https://denvermeats.com/wp-content/uploads/2026/11/A3-—-Ring-Bologna-Card-3-4-.png" 
-                alt="Ring Bologna card"
-                class="w-150 h-auto"
-            >
-            <div class="flex flex-col px-10 gap-3">
-                <p class="font-secondary text-rust text-card-title uppercase">ring bologna</p>
-                <h1 class="text-section font-heading text-navy leading-tight">
+        <section class="spin" data-page="ring-bologna" aria-label="Ring bologna flavors">
+            <div class="spin-text">
+                <p class="font-secondary font-bold text-rust text-body uppercase tracking-wider">ring bologna</p>
+                <h1 class="text-headline font-heading text-navy leading-tight">
                     The ring bologna Lancaster County grew up on
                 </h1>
-                <p class="text-body-fluid">
-                    Horseshoe-shaped, tied by hand and smoked over real hickory on Railroad Street. Slice it thick for a board, fry it for breakfast, or eat it straight from the fridge. Nobody's judging.
+                <p class="text-body">
+                    Horseshoe-shaped and smoked over real hickory here in Denver, PA. Slice it thick for a board, fry it for breakfast, or eat it straight from the fridge. Nobody's judging.
                 </p>
-                <div class="flex gap-5">
+                <div class="flex flex-col lg:flex-row gap-4 lg:gap-5 mt-2">
                     <a
-                        href=""
-                        class="w-fit relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-body-large text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                        >
-                        <span class="relative z-10">Where to buy</span>
+                        href="./where-to-buy.html"
+                        class="btn btn-accent">
+                        <span>Where to buy</span>
                     </a>
                     <a
-                        href=""
-                        class="w-fit relative isolate overflow-hidden border border-navy bg-white px-8 py-3 font-secondary text-body-large text-navy transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                        >
-                        <span class="relative z-10">Order Online</span>
+                        href="https://pageneralstore.com/collections/hippeys-meats"
+                        class="btn btn-secondary">
+                        <span>Order Online</span>
                     </a>
                 </div>
             </div>
+            <div class="spin-side">
+                <div class="spin-stage">
+                    <div class="spin-fade"><div class="spin-wheel"></div></div>
+                    <div class="spin-plate"><img src="./assets/products/ring-regular.webp" alt="Regular Ring Bologna" width="206" height="559" fetchpriority="high"></div>
+                    <p class="spin-name spin-tag">Regular Ring Bologna</p>
+                    <div class="spin-controls" hidden>
+                        <button type="button" class="spin-prev" aria-label="Previous product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                        <button type="button" class="spin-pause" aria-label="Pause the wheel" aria-pressed="false"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="spin-bars" d="M8 6v12M16 6v12"/><path class="spin-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+                        <button type="button" class="spin-next" aria-label="Next product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="spin-host">
+                    <div class="spin-dog" aria-hidden="true"></div>
+                    <div class="spin-bubble"><p class="spin-line">Pick a flavor. Give it a spin!</p></div>
+                </div>
+            </div>
         </section>
-        <section class="bg-parchment flex flex-col items-center justify-center py-20">
-            <h2 class="font-heading text-navy text-section mb-10">
+        <section class="bg-parchment flex flex-col items-center justify-center py-14 md:py-20 px-6">
+            <h2 class="font-heading text-navy text-headline mb-10">
                 Flavors
             </h2>
-            <div class="flex gap-5 text-center">
-                <div class="flex flex-col">
-                    <div class="bg-gray-400 w-75 h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
-                        Original
+            <div class="flex flex-wrap justify-center gap-x-5 gap-y-8 w-full text-center">
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-regular.webp" alt="Regular Ring Bologna" width="206" height="559" loading="lazy"></div>
+                    <h3 class="text-body font-secondary font-bold text-rust">
+                        Regular
                     </h3>
-                    <p class="text-body-fluid">
+                    <p class="text-body">
                         The one your grandparents bought.
                     </p>
                 </div>
-                <div class="flex flex-col">
-                    <div class="bg-gray-400 w-75 h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
-                        Garlic
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-honey.webp" alt="Honey Ring Bologna" width="210" height="442" loading="lazy"></div>
+                    <h3 class="text-body font-secondary font-bold text-rust">
+                        Honey
                     </h3>
-                    <p class="text-body-fluid">
-                        More garlic. That's it
+                    <p class="text-body">
+                        A sweeter, smoky ring.
                     </p>
                 </div>
-                <div class="flex flex-col">
-                    <div class="bg-gray-400 w-75 h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
-                        Jalapeño & Cheese
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-garlic.webp" alt="Garlic Ring Bologna" width="505" height="860" loading="lazy"></div>
+                    <h3 class="text-body font-secondary font-bold text-rust">
+                        Garlic
                     </h3>
-                    <p class="text-body-fluid">
+                    <p class="text-body">
+                        More garlic. That’s it.
+                    </p>
+                </div>
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-jalapeno.webp" alt="Jalapeño &amp; Cheese Ring Bologna" width="557" height="860" loading="lazy"></div>
+                    <h3 class="text-body font-secondary font-bold text-rust">
+                        Jalapeño &amp; Cheese
+                    </h3>
+                    <p class="text-body">
                         A little heat, a lot of cheese.
                     </p>
                 </div>
-                <div class="flex flex-col">
-                    <div class="bg-gray-400 w-75 h-50"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
-                        Honey
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-fine-ground.webp" alt="Fine Ground Ring Bologna" width="560" height="860" loading="lazy"></div>
+                    <h3 class="text-body font-secondary font-bold text-rust">
+                        Fine Ground
                     </h3>
-                    <p class="text-body-fluid">
-                        A sweeter, smoky ring.
+                    <p class="text-body">
+                        Ground finer, for a smoother slice.
                     </p>
                 </div>
             </div>
         </section>
-        <section class="bg-cream flex flex-col items-center justify-center py-20">
-            <h2 class="font-heading text-navy text-section mb-10">
+        <section class="bg-cream flex flex-col items-center justify-center py-14 md:py-20 px-6">
+            <h2 class="font-heading text-navy text-headline mb-10">
                 How to serve
             </h2>
-            <div class="flex text-center gap-8">
+            <div class="grid md:grid-cols-3 gap-8 w-full max-w-316 text-center">
                 <div class="flex flex-col items-center">
-                    <div class="bg-gray-400 aspect-video w-100"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <img src="./assets/photos/ring-bologna-board.webp" alt="Ring bologna cut into rounds" width="1200" height="800" loading="lazy" class="w-full h-36 sm:h-56 md:h-auto md:aspect-video object-cover">
+                    <h3 class="text-body font-secondary font-bold text-rust">
                         Fried for breakfast
                     </h3>
-                    <p class="text-body-fluid">
+                    <p class="text-body">
                         Slice into rounds, fry until the edges curl, serve with eggs.
                     </p>
                 </div>
                 <div class="flex flex-col items-center">
                     <img 
-                        src="https://denvermeats.com/wp-content/uploads/2022/11/Charcuterie-Board.png" 
-                        alt="Ring Bologna card"
-                        class="aspect-video w-100 object-cover"
+                        src="./assets/photos/bologna-board.webp" 
+                        alt="Slices of ring bologna on a board with cheese"
+                        width="500" height="500"
+                        loading="lazy"
+                        class="w-full h-36 sm:h-56 md:h-auto md:aspect-video object-cover"
                     >
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <h3 class="text-body font-secondary font-bold text-rust">
                         On a board
                     </h3>
-                    <p class="text-body-fluid">
+                    <p class="text-body">
                         Thick rounds with sharp cheese, mustard and crackers.
                     </p>
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="bg-gray-400 aspect-video w-100"></div>
-                    <h3 class="text-card-title font-secondary text-rust">
+                    <img src="./assets/photos/pasta.webp" alt="Pasta salad with coins of ring bologna" width="900" height="600" loading="lazy" class="w-full h-36 sm:h-56 md:h-auto md:aspect-video object-cover">
+                    <h3 class="text-body font-secondary font-bold text-rust">
                         In the pan
                     </h3>
-                    <p class="text-body-fluid">
+                    <p class="text-body">
                         Cut into coins and add to pierogi, potatoes or peppers.
                     </p>
                 </div>
             </div>
-            <div class="text-center mt-6">
-                <a href="/faqs"
-                class="font-secondary font-bold text-xl text-rust
-                        hover:text-navy transition-colors">
-                    Ring bologna recipes &rarr;
-                </a>
-            </div>
         </section>
-        <section class="bg-navy text-white flex items-center justify-center gap-20">
-            <h4 class="font-headline text-subheading italic">"Every ring is tied by hand — look for the string at the top."</h4>
-            <a href="/faqs"
-                class="font-secondary font-bold text-xl text-rust
+        <section class="bg-navy text-white flex items-center justify-center gap-4 lg:gap-20 flex-col md:flex-row text-center px-6 py-6 md:py-4">
+            <h4 class="font-headline text-subhead italic">“It hangs, it smokes, and it keeps the curve.”</h4>
+            <a href="./how-we-make-it.html"
+                class="inline-flex items-center min-h-11 font-secondary font-bold text-body text-white
                 transition-colors">
                 How we make it &rarr;
             </a>
         </section>
-        <section class="bg-parchment flex flex-col items-center justify-center py-20">
-            <h2 class="text-section font-heading text-navy mb-10">
+        <section class="bg-parchment flex flex-col items-center justify-center py-14 md:py-20 px-6">
+            <h2 class="text-headline font-heading text-navy mb-10">
                 You might also like
             </h2>
-            <div class="flex gap-10">
+            <div class="flex flex-wrap justify-center gap-4 md:gap-10">
                 <a
-                    href=""
-                    class="w-fit relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-body-large text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Franks</span>
+                    href="./franks.html"
+                    class="btn btn-secondary">
+                    <span>Franks</span>
                 </a>
                 <a
-                    href=""
-                    class="w-fit relative isolate flex overflow-hidden border border-rust bg-rust px-8 py-3 font-secondary text-body-large text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Meat Sticks</span>
+                    href="./meat-sticks.html"
+                    class="btn btn-secondary">
+                    <span>Meat Sticks</span>
                 </a>
             </div>
         </section>
-        <section class="bg-rust flex items-center justify-center text-white text-body-large py-5">
-            Questions or bulk orders? Call 717-336-6577.
+        <section id="where-to-buy" class="bg-cream py-14 lg:py-20 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12
+                        grid md:grid-cols-[1fr_1.35fr] *:min-w-0 items-center gap-8 lg:gap-16">
+                <div class="flex flex-col items-start gap-4 lg:gap-5">
+                    <h2 class="text-headline leading-tight text-navy font-heading">
+                        Find Hippey’s near you
+                    </h2>
+                    <p class="text-body">
+                        At Redner’s, Weis, Weaver’s and more: over 260 stores, most of them right here in Pennsylvania.
+                    </p>
+                    <form action="./where-to-buy.html#stores" role="search" class="w-full max-w-md flex flex-col gap-1">
+                        <label for="map-query" class="text-body">Town or ZIP code</label>
+                        <div class="flex flex-wrap gap-3">
+                            <input id="map-query" type="search" name="q"
+                                autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                                class="grow basis-44 min-w-0 min-h-13 px-4 py-3 bg-white border border-navy/60
+                                    text-navy font-body text-body focus:border-rust transition-colors">
+                            <button type="submit" class="btn btn-accent max-sm:w-full"><span>Find a store</span></button>
+                        </div>
+                    </form>
+                    <p class="text-body">
+                        Out of state? <a href="./where-to-buy.html#order-online" class="inline-flex items-center min-h-11 underline underline-offset-4 decoration-rust">Order online</a>
+                    </p>
+                </div>
+                <div>
+                    <div class="store-map">
+                        <img src="./assets/store-map.svg" alt="Map of Pennsylvania with a dot for each town that carries Hippey’s. Lancaster County is highlighted." width="640" height="403" loading="lazy" class="w-full h-auto">
+                    </div>
+                    <div class="map-caption min-h-30 md:min-h-23 pt-2 text-body text-center"></div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-rust flex items-center justify-center text-white text-body text-center py-5 px-6">
+            <p>Questions or bulk orders? Call <a href="tel:+17173366577" class="whitespace-nowrap underline underline-offset-4 inline-flex items-center min-h-11">717-336-6577</a>.</p>
         </section>
     </main-layout>
 </body>

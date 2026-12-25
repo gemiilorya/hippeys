@@ -1,0 +1,20 @@
+{
+  // How Cloudflare publishes the site. The first settings match what Cloudflare
+  // made by itself before this file existed.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hippeys-1",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+
+  // Review comments: see comments/README.md before removing any of this
+  "main": "comments/worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/comments", "/api/comments/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "COMMENTS", "class_name": "Comments" }]
+  },
+  "migrations": [{ "tag": "comments-1", "new_sqlite_classes": ["Comments"] }]
+}

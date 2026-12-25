@@ -3,160 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/layout.js" defer></script>
-    <script src="js/head.js" defer></script>
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna-italic.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/scenes/crew.webp" imagesrcset="./assets/scenes/crew-small.webp 800w, ./assets/scenes/crew.webp 1500w" imagesizes="(min-width: 48rem) 47rem, 112vw" fetchpriority="high">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
+    <script src="js/layout.js" defer blocking="render"></script>
+    <script src="js/motion.js" type="module"></script>
     <title>Our Story</title>
 </head>
 <body>
     <main-layout>
-            <section class="min-h-screen bg-[url('https://denvermeats.com/wp-content/uploads/2024/01/Old-Pic.jpg')] bg-cover bg-center bg-no-repeat bg-fixed flex flex-col items-center justify-center text-center gap-5 px-20">
-            <p class="text-[15px] md:text-xl text-center text-rust font-secondary uppercase">since 1969</p>
-            <h1 class="text-5xl md:text-8xl text-navy font-heading">Fifty-seven years on Railroad Street</h1>
-            <h2 class="text-[15px] md:text-2xl italic">Same building. Same hickory. Third generation.</h2>
-        </section>
-        <section class="bg-cream flex flex-col md:flex-row px-0 md:px-50 py-20 items-center justify-center gap-10">
-            <img
-                src="https://denvermeats.com/wp-content/uploads/2024/01/Old-Pic.jpg"
-                alt="Franks"
-                class="w-150 h-full object-cover p-3"
-            >
-            <div class="flex flex-col gap-3">
-                <h2 class="text-4xl md:text-5xl text-navy text-center md:text-start font-heading">
-                    How it started
-                </h2>
-                <p class="text-[15px] md:text-xl md:text-start text-center px-5 md:px-0">
-                    In 1969, Jay Hippey and George Sirianni bought the old meat plant on Railroad Street in
-                    Denver, Pennsylvania. They made ring bologna and franks the way their customers'
-                    grandparents knew them: good beef and pork, tied by hand, smoked over hickory. They 
-                    sold them under the Hippey's name, and people in Lancaster County have been buying 
-                    them since.
-                </p>
-                <blockquote class="items-center justify-center border-l-2 border-rust pl-5 py-2 mt-6 italic font-secondary text-xs md:text-lg text-navy ml-3 md:ml-0">
-                    The Hippey family's meat-making roots go back to 1969.
-                </blockquote>
+        <section class="crew torn">
+            <div class="crew-rays" aria-hidden="true"></div>
+            <p class="font-secondary font-bold text-body text-rust uppercase tracking-wider mb-2">Since 1969</p>
+            <h1 class="text-display text-navy font-heading">Fifty-seven years<br class="max-sm:hidden"> on Railroad Street</h1>
+            <div class="crew-group">
+            <img class="crew-photo"
+                src="./assets/scenes/crew.webp"
+                srcset="./assets/scenes/crew-small.webp 800w, ./assets/scenes/crew.webp 1500w"
+                sizes="(min-width: 48rem) 47rem, 112vw"
+                alt="Three smiling men in Hippey's caps and shirts, arms around each other's shoulders"
+                width="1500" height="900">
+                <img class="crew-hop w-[19%] left-[5%] sm:left-[-4%] bottom-[-3%] -rotate-8" style="--n:0" src="./assets/products/ring-regular-whole.webp" alt="" width="520" height="860">
+                <img class="crew-hop w-[27%] right-[5%] sm:right-[-9%] bottom-[3%] rotate-6" style="--n:1" src="./assets/products/franks-original.webp" alt="" width="800" height="582">
             </div>
         </section>
-        <section class="bg-parchment flex flex-col gap-10 py-20 px-5 md:px-30">
-            <h2 class="text-4xl md:text-5xl text-start md:text-center text-navy font-heading">
-                Simple timeline
-            </h2>
-            <hr class="h-px border-0 bg-navy md:hidden">
-            <div class="flex flex-col md:flex-row gap-10 text-start md:text-center md:items-center">
-                <div class="flex flex-col gap-5">
-                    <h3 class="text-3xl md:text-4xl text-rust font-heading">
-                        1969
-                    </h3>
-                    <p class="text-[15px] md:text-lg px-0 md:px-5">
-                        Jay Hippey and George Sirianni open Denver Meat Co. on Railroad Street.
+        <section class="bg-cream py-12 md:py-16 px-6 lg:px-12">
+            <div class="max-w-5xl mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-[0.85fr_1fr] gap-8 md:gap-14 items-center">
+                <figure class="print w-64 max-w-full md:w-full mx-auto" style="--tilt:-3deg">
+                    <img src="./assets/photos/old-plant.webp"
+                        alt="A faded print of the old meat plant on Railroad Street, with two people at the door"
+                        width="960" height="840" loading="lazy">
+                </figure>
+                <div class="flex flex-col gap-4">
+                    <h2 class="text-headline text-navy font-heading">How it started</h2>
+                    <p class="text-body">
+                        In 1969, Jay Hippey and George Sirianni started Denver Meat Co. with a recipe
+                        and a building on Railroad Street. They didn't have a marketing department.
+                        They had a smokehouse and a decision not to cut corners.
                     </p>
-                </div>
-                <hr class="h-px border-0 bg-gray-500 md:hidden">
-                <div class="vl border-l-2 border-rust h-50 mx-2 hidden md:block"></div>
-                <div class="flex flex-col gap-5">
-                    <h3 class="text-3xl md:text-4xl text-rust font-heading">
-                        [YEAR]
-                    </h3>
-                    <p class="text-[15px] md:text-lg px-0 md:px-5">
-                        [A milestone from Matt: new smokehouse, first grocery chain, a new product]
-                    </p>
-                </div>
-                <hr class="h-px border-0 bg-gray-500 md:hidden">
-                <div class="vl border-l-2 border-rust h-50 mx-2 hidden md:block"></div>
-                <div class="flex flex-col gap-5">
-                    <h3 class="text-3xl md:text-4xl text-rust font-heading">
-                        Today
-                    </h3>
-                    <p class="text-[15px] md:text-lg px-0 md:px-5">
-                        George's grandson, Matt Forney, runs the plant. Same building, same hickory.
-                    </p>
+                    <p class="text-subhead font-secondary text-rust font-bold">If it ain't broke, don't fix it.</p>
                 </div>
             </div>
         </section>
-        <section class="bg-cream flex flex-col md:flex-row py-20 px-2 md:px-50 items-center justify-center">
-            <div class="flex flex-col gap-5">
-                <h2 class="font-heading text-4xl md:text-5xl text-navy px-5 text-center md:text-start">
-                    Meet Matt Forney
-                </h2>
-                <p class="text-center md:text-start text-lg md:text-2xl px-5">
-                    Matt grew up around the smokehouse. He's George Sirianni's 
-                    grandson and now runs Denver Meat Co. day to day, from the 
-                    hickory in the smokehouse to the trucks leaving for 
-                    Redner's and Weis. 
-                </p>
-                <div class="flex gap-2 items-center justify-center md:justify-start px-5">
-                    <span class="font-heading text-9xl text-rust" aria-hidden="true">&ldquo;</span>
-                    <p class="text-lg md:text-2xl italic text-center md:text-start">
-                        [One or two sentences from Matt about why they still <br/>
-                        do it this way]
-                    </p>
-                    <span class="font-heading text-9xl text-rust" aria-hidden="true">&rdquo;</span>
-                </div>
-            </div>
-            <img
-                src="https://denvermeats.com/wp-content/uploads/2026/11/JSF_7056-scaled.jpg"
-                alt="Matt Forney"
-                class="w-150 h-full object-cover p-3"
-            >
-        </section>
-        <section class="bg-parchment flex flex-col items-center justify-center py-20 px-5 md:px-0 gap-10 md:gap-15">
-            <h2 class="font-heading text-navy text-4xl md:text-5xl text-start md:text-center">
-                Values
-            </h2>
-            <hr class="h-px border-0 bg-navy md:hidden">
-            <div class="flex flex-col md:flex-row gap-10 text-start md:text-center md:items-center px-0 md:px-30">
-                <div class="flex flex-col gap-5">
-                    <h3 class="text-3xl md:text-4xl text-rust font-heading">
-                        Made here
-                    </h3>
-                    <p class="text-lg">
-                        Every Hippey's product is made in our Denver, PA plant.
-                    </p>
-                </div>
-                <hr class="h-px border-0 bg-gray-500 md:hidden">
-                <div class="vl border-l-2 border-rust h-50 mx-2 hidden md:block"></div>
-                <div class="flex flex-col gap-5">
-                    <h3 class="text-3xl md:text-4xl text-rust font-heading">
-                        Made the slow way
-                    </h3>
-                    <p class="text-lg">
-                        Real hickory smoke and hand-tied casings.
-                    </p>
-                </div>
-                <hr class="h-px border-0 bg-gray-500 md:hidden">
-                <div class="vl border-l-2 border-rust h-50 mx-2 hidden md:block"></div>
-                <div class="flex flex-col gap-5">
-                    <h3 class="text-3xl md:text-4xl text-rust font-heading">
-                        Made for here
-                    </h3>
-                    <p class="text-lg">
-                        Sold at the stores and markets Lancaster County already shops at.
-                    </p>
+        <section class="bg-parchment py-12 md:py-16 px-6 lg:px-12 overflow-x-clip">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-headline text-center text-balance text-navy font-heading mb-8">One street, fifty-seven years</h2>
+                <div class="scroll">
+                    <div class="scroll-paper">
+                        <ol class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-4 gap-8 md:gap-6">
+                            <li class="max-md:grid max-md:grid-cols-[5rem_minmax(0,1fr)] gap-x-4">
+                                <img src="./assets/products/ring-regular-whole-thumb.webp" alt="" class="h-20 md:h-24 w-auto mb-3 max-md:row-span-2">
+                                <h3 class="text-subhead text-rust font-heading">1969</h3>
+                                <p class="text-body">Jay Hippey and George Sirianni start Denver Meat Co.</p>
+                            </li>
+                            <li class="max-md:grid max-md:grid-cols-[5rem_minmax(0,1fr)] gap-x-4">
+                                <img src="./assets/products/franks-chili-cheese-thumb.webp" alt="" class="h-20 md:h-24 w-auto object-contain mb-3 max-md:row-span-2">
+                                <h3 class="text-subhead text-rust font-heading">July 2025</h3>
+                                <p class="text-body">The Daily Meal ranks our Chili Cheese Franks #1.</p>
+                            </li>
+                            <li class="max-md:grid max-md:grid-cols-[5rem_minmax(0,1fr)] gap-x-4">
+                                <img src="./assets/scenes/truck.webp" alt="" class="h-20 md:h-24 w-auto max-w-full object-contain mb-3 max-md:row-span-2">
+                                <h3 class="text-subhead text-rust font-heading">August 2026</h3>
+                                <p class="text-body">Doors open for our very first Factory Sale.</p>
+                            </li>
+                            <li class="max-md:grid max-md:grid-cols-[5rem_minmax(0,1fr)] gap-x-4">
+                                <img src="./assets/photos/matt-forney.webp" alt="" class="size-20 md:size-24 rounded-full object-cover object-[64%_30%] mb-3 max-md:row-span-2">
+                                <h3 class="text-subhead text-rust font-heading">Today</h3>
+                                <p class="text-body">Matt Forney, George's grandson, runs the same smokehouse.</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="scroll-roll" aria-hidden="true"></div>
                 </div>
             </div>
         </section>
-        <section class="bg-rust flex flex-col py-20 px-5 md:px-30">
-            <h2 class="font-heading text-2xl md:text-4xl text-white italic">
-                "Best ring bologna around. Been buying Hippey's for years."
-            </h2>
-            <p class="text-lg md:text-2xl text-white text-right">
-                — Sample Customer A
-            </p>
-            <a href="" class="text-navy text-lg md:text-2xl text-right italic mt-10 hover:mr-10 transition-all duration-300 ease-in-out">
-                Read reviews →
-            </a>
-            <div class="flex text-xs md:text-xl items-center justify-center gap-5 md:gap-20">
-                <a
-                    href=""
-                    class="relative isolate flex overflow-hidden border border-navy bg-navy px-8 py-3 font-secondary text-xs text-white transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-white before:content-[''] before:transition-transform before:duration-300 hover:border-white hover:text-navy hover:before:scale-100"
-                    >
-                    <span class="relative z-10">How we make it</span>
-                </a>
-                <a
-                    href=""
-                    class="relative isolate overflow-hidden border border-white bg-white px-8 py-3 font-secondary text-xs text-navy transition-colors duration-300 md:text-xl before:absolute before:inset-0 before:z-0 before:scale-0 before:bg-navy before:content-[''] before:transition-transform before:duration-300 hover:border-navy hover:text-white hover:before:scale-100"
-                    >
-                    <span class="relative z-10">Where to buy</span>
-                </a>
+        <section class="bg-cream py-12 md:py-16 px-6 lg:px-12">
+            <div class="max-w-5xl mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-[1fr_1.1fr] gap-8 md:gap-14 items-center">
+                <div class="flex flex-col gap-4 max-md:order-2">
+                    <h2 class="font-heading text-headline text-navy">Meet Matt Forney</h2>
+                    <p class="text-body">
+                        Matt is George Sirianni's grandson. He runs the same smokehouse, with the
+                        same recipe, on the same street. Nobody has found a good reason to change it.
+                    </p>
+                </div>
+                <figure class="print" style="--tilt:2deg">
+                    <img src="./assets/photos/matt-forney.webp" alt="Matt Forney with a rack of smoked franks"
+                        width="1200" height="800" loading="lazy" class="aspect-[3/2]">
+                    <figcaption>Matt, in the smokehouse</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="bg-parchment pt-12 md:pt-16 pb-6">
+            <h2 class="font-heading text-navy text-headline text-center px-6 mb-4">What we stand by</h2>
+            <div class="prints max-w-6xl mx-auto" tabindex="0" role="group" aria-label="Photos: what we stand by">
+                <figure class="print" style="--n:0;--tilt:-2deg">
+                    <img src="./assets/photos/hat.webp" alt="Looking down at a Hippey's Hot Dogs cap" width="900" height="1215" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Made here, in Denver, PA</figcaption>
+                </figure>
+                <figure class="print" style="--n:1;--tilt:1.5deg">
+                    <img src="./assets/photos/cooler-floor.webp" alt="A worker leaning over a full meat cart in the cooler" width="1000" height="667" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Made the slow way</figcaption>
+                </figure>
+                <figure class="print" style="--n:2;--tilt:-1deg">
+                    <img src="./assets/photos/table-spread.webp" alt="Hands reaching for hot dogs across a full picnic table" width="1000" height="559" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Made for your table</figcaption>
+                </figure>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 px-6 pb-6">
+                <a href="./how-we-make-it.html" class="btn btn-nav"><span>How we make it</span></a>
+                <a href="./where-to-buy.html" class="btn btn-secondary"><span>Where to buy</span></a>
             </div>
         </section>
     </main-layout>
