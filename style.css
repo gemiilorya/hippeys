@@ -167,6 +167,17 @@
 @keyframes hd-walk { from { transform: translateX(260px); opacity: 0; } }
 @keyframes hd-toss { 50% { transform: translateY(-230px) rotate(180deg); } }
 @keyframes hd-flip { from { transform: none; } 50% { transform: translateY(-190px) rotate(270deg); } to { transform: rotate(540deg); } }
+/* The pratfall: he trips, does one and a quarter flips and lands on his face */
+@keyframes hd-slip {
+    from { transform: rotate(-8deg); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+    45% { transform: translateY(-150px) rotate(-250deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+    78% { transform: translateY(116px) rotate(-450deg) scale(0.86, 1.1); }
+    89% { transform: translateY(88px) rotate(-442deg); }
+    to { transform: translateY(116px) rotate(-450deg); }
+}
+@keyframes hd-get-up { from { transform: translateY(116px) rotate(-90deg); } 65% { transform: translateY(-34px) rotate(10deg); } to { transform: none; } }
+@keyframes hd-run-in { from { transform: translateX(620px); } }
+@keyframes hd-splat { from { transform: none; opacity: 1; } 70% { opacity: 1; } to { transform: translate(var(--x), var(--y)); opacity: 0; } }
 @keyframes hd-hula { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
 @keyframes hd-heart { 50% { transform: translateY(-26px) scale(1.18); } }
 @keyframes hd-drop { from { transform: translateY(-100%); } }
@@ -659,6 +670,8 @@ body {
     .hd-leg-a { transform-origin: 200px 392px; }
     .hd-leg-b { transform-origin: 262px 392px; }
     .hd-dog { transform-origin: 232px 478px; }
+    .hd-clumsy { transform-origin: 232px 250px; }
+    .hd-splat { opacity: 0; }
     .hd-wave { transform-origin: 150px 208px; }
     .hd-toss { transform: translateY(calc(var(--n) * -92px)); }
 
@@ -781,7 +794,7 @@ body {
             flex flex-col items-center justify-center gap-6;
     }
 
-    .hd-troupe { @apply flex justify-center h-[min(34svh,30vw)] min-h-28 max-h-72; }
+    .hd-troupe { @apply flex justify-center h-[min(44svh,58vw)] min-h-28 max-h-104; }
 
     @media (prefers-reduced-motion: no-preference) {
         /* One beat is 480ms. The footer dogs stop after 8 beats. */
@@ -808,6 +821,17 @@ body {
         .map-hop :is(.hd-leg-a, .hd-leg-b) { transition: transform 200ms; }
         .map-flying .hd-leg-a { transform: rotate(-30deg); }
         .map-flying .hd-leg-b { transform: rotate(-42deg); }
+
+        /* --slip is when his feet go */
+        .hd-first { --slip: 380ms; }
+        .hd-go { --slip: 520ms; }
+        :is(.hd-curtain, .hd-go) .hd-clumsy { animation: hd-slip 560ms var(--slip, 0ms) both; }
+        .hd-leave .hd-clumsy { animation: none; transform: rotate(-8deg); }
+        .hd-go .hd-clumsy { animation: hd-slip 560ms var(--slip) both, hd-get-up 420ms 1700ms ease-out forwards; }
+        :is(.hd-curtain, .hd-go) .hd-clumsy :is(.hd-leg-a, .hd-leg-b) { animation-duration: 110ms; animation-iteration-count: 18; }
+        :is(.hd-curtain, .hd-go) .hd-splat { animation: hd-splat 480ms var(--slip, 0ms) ease-out; }
+        .hd-leave .hd-splat { animation: none; }
+        .hd-first .hd-walk { animation: hd-run-in 380ms linear backwards; }
 
         .hd-offstage .hd { opacity: 0; }
         .hd-go .hd-walk { animation: hd-walk 900ms calc(var(--i) * 120ms) cubic-bezier(0.22, 1, 0.36, 1) backwards; }
