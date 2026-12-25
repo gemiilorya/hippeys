@@ -7,32 +7,46 @@
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/products/ring-regular.webp" fetchpriority="high">
     <link rel="stylesheet" href="tailwind.css">
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/motion.js" type="module"></script>
+    <script src="js/spin.js" type="module"></script>
     <script src="js/store-map.js" type="module"></script>
     <title>Our Meats</title>
 </head>
 <body>
     <main-layout>
-        <section class="bg-cream pt-0 pb-10 md:py-20">
-            <img
-                src="./assets/photos/hanging-ring-bologna.webp"
-                srcset="./assets/photos/hanging-ring-bologna-small.webp 1200w, ./assets/photos/hanging-ring-bologna.webp 2000w"
-                sizes="100vw"
-                fetchpriority="high"
-                alt="Ring Bologna in a rack"
-                width="2000" height="1335"
-                class="w-full h-44 md:h-100 object-cover object-[center_65%]"
-            >
-            <h1 class="text-display font-heading text-navy text-center px-6 mt-6 mb-2 md:my-0">Our Meats</h1>
-            <p class="text-subhead leading-tight md:leading-normal font-secondary text-rust text-center px-6">Smoked over real hickory in Denver, PA. Here's everything we make.</p>
+        <section class="spin" aria-label="Our meats">
+            <div class="spin-text">
+                <h1 class="text-title leading-[1.1] font-heading text-navy">Our Meats</h1>
+                <p class="text-body">Smoked over real hickory in Denver, PA.</p>
+                <div class="spin-now">
+                    <h2 class="spin-name text-headline leading-tight font-heading text-rust">Regular Ring Bologna</h2>
+                    <a href="./ring-bologna.html" class="spin-link btn btn-accent"><span>See ring bologna</span></a>
+                </div>
+            </div>
+            <div class="spin-side">
+                <div class="spin-stage">
+                    <div class="spin-fade"><div class="spin-wheel"></div></div>
+                    <div class="spin-plate"><img src="./assets/products/ring-regular.webp" alt="Regular Ring Bologna" width="206" height="559" fetchpriority="high"></div>
+                    <div class="spin-controls" hidden>
+                        <button type="button" class="spin-prev" aria-label="Previous product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                        <button type="button" class="spin-pause" aria-label="Pause the wheel" aria-pressed="false"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="spin-bars" d="M8 6v12M16 6v12"/><path class="spin-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+                        <button type="button" class="spin-next" aria-label="Next product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="spin-host">
+                    <div class="spin-dog" aria-hidden="true"></div>
+                    <div class="spin-bubble"><p class="spin-line">Here’s everything we make. Give it a spin!</p></div>
+                </div>
+            </div>
         </section>
         <section class="bg-parchment flex flex-col md:flex-row items-center md:items-stretch justify-center gap-6 lg:gap-10 py-14 md:py-20 px-6">
             <div class="bg-white border border-charcoal/20 w-full max-w-85 pb-5 md:pb-0 md:min-h-130 flex items-center justify-start flex-col">
-                <div class="w-48 max-w-full md:w-full px-3 pt-3"><div class="photo aspect-square"><img src="./assets/photos/main-ring-on-wood.webp" alt="A pack of Hippey’s Ring Bologna" width="708" height="900" loading="lazy" class="w-full h-full object-cover"></div></div>
+                <div class="w-48 max-w-full md:w-full px-3 pt-3 mb-3"><div class="tile aspect-square"><img src="./assets/products/ring-regular-whole.webp" alt="A pack of Hippey’s Ring Bologna" width="520" height="860" loading="lazy"></div></div>
                 <h2 class="text-subhead font-secondary text-navy font-bold uppercase">Ring Bologna</h2>
                 <p class="text-body text-center px-4">
                     Horseshoe-shaped, hickory-smoked, made in Denver, PA.
@@ -49,7 +63,7 @@
                 </a>
             </div>
             <div class="bg-white border border-charcoal/20 w-full max-w-85 pb-5 md:pb-0 md:min-h-130 flex items-center justify-start flex-col">
-                <div class="w-48 max-w-full md:w-full px-3 pt-3"><div class="photo aspect-square"><img src="./assets/photos/main-franks-on-wood.webp" alt="A pack of Hippey’s Original Franks" width="800" height="734" loading="lazy" class="w-full h-full object-cover"></div></div>
+                <div class="w-48 max-w-full md:w-full px-3 pt-3 mb-3"><div class="tile aspect-square"><img src="./assets/products/franks-original.webp" alt="A pack of Hippey’s Original Franks" width="800" height="582" loading="lazy"></div></div>
                 <h2 class="text-subhead font-secondary text-navy font-bold uppercase">Franks</h2>
                 <p class="text-body text-center px-4">
                     #1 THE DAILY MEAL
@@ -66,7 +80,7 @@
                 </a>
             </div>
             <div class="bg-white border border-charcoal/20 w-full max-w-85 pb-5 md:pb-0 md:min-h-130 flex items-center justify-start flex-col">
-                <div class="w-48 max-w-full md:w-full px-3 pt-3"><div class="photo aspect-square"><img src="./assets/photos/real-sticks-on-wood.webp" alt="A pack of Hippey’s Hot Pepper Cheese meat sticks" width="700" height="820" loading="lazy" class="w-full h-full object-cover"></div></div>
+                <div class="w-48 max-w-full md:w-full px-3 pt-3 mb-3"><div class="tile aspect-square"><img src="./assets/products/sticks-smoked.webp" alt="A pack of Hippey’s Smoked Snack Sticks" width="554" height="860" loading="lazy"></div></div>
                 <h2 class="text-subhead font-secondary text-navy font-bold uppercase">Meat Sticks</h2>
                 <p class="text-body text-center px-4">
                     Grab-and-go and lunchbox-ready. 

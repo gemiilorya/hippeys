@@ -1,5 +1,8 @@
-// Store finder on the Where to Buy page.
+// Store finder on the Where to Buy page: a search, a list and a map that show
+// the same stores. The map is in js/finder-map.js; without it the list still works.
 // data/stores.json is sorted by distance from the plant in Denver, PA.
+
+import { createMap } from "./finder-map.js";
 
 const PAGE_SIZE = 12;
 const ZIP_RADIUS = 25; // miles
@@ -15,6 +18,8 @@ const moreButton = document.getElementById("store-more");
 let stores = [];
 let position = null;
 let shown = PAGE_SIZE;
+let map = null;
+let chosen = null;
 
 // "Weaver’s", "weaver's" and "weavers" should all match
 function normalize(text) {
@@ -93,31 +98,12 @@ function createLink(label, href, storeName) {
     return link;
 }
 
-function createStoreCard(store) {
-    const item = document.createElement("li");
-    const name = document.createElement("h3");
-    const address = document.createElement("p");
+const placeOf = store => [`${store.city}, ${store.state}`, store.zip].filter(Boolean).join(" ");
+
+function createStoreLinks(store) {
     const links = document.createElement("div");
-    const place = [`${store.city}, ${store.state}`, store.zip]
-        .filter(Boolean)
-        .join(" ");
 
-    item.className = "flex flex-col gap-1 min-w-0 wrap-break-word bg-white border border-charcoal/20 px-5 pt-5 pb-3";
-    name.className = "font-secondary font-bold text-body text-navy";
-    address.className = "text-body";
-    links.className = "mt-auto pt-1 flex flex-wrap gap-x-6 font-secondary text-body text-navy";
-
-    name.textContent = store.name;
-    address.append(store.address, document.createElement("br"), place);
-
-    if (position) {
-        const miles = milesBetween(position, store);
-
-        address.append(
-            document.createElement("br"),
-            miles < 1 ? "Less than 1 mile away" : `About ${Math.round(miles)} mi away`
-        );
-    }
+    links.className = "flex flex-wrap gap-x-6 font-secondary text-body text-navy";
 
     if (store.phone) {
         links.append(createLink(
@@ -130,13 +116,75 @@ function createStoreCard(store) {
     links.append(createLink(
         "Directions",
         "https://www.google.com/maps/dir/?api=1&destination=" +
-            encodeURIComponent(`${store.name}, ${store.address}, ${place}`),
+            encodeURIComponent(`${store.name}, ${store.address}, ${placeOf(store)}`),
         store.name
     ));
 
-    item.append(name, address, links);
+    return links;
+}
+
+function createStoreRow(store) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    const name = document.createElement("span");
+    const address = document.createElement("span");
+
+    button.type = "button";
+    name.className = "block font-secondary font-bold text-navy";
+    address.className = "block";
+    name.textContent = store.name;
+    address.textContent = `${store.address}, ${placeOf(store)}`;
+    button.append(name, address);
+
+    if (position) {
+        const miles = milesBetween(position, store);
+        const away = document.createElement("span");
+
+        away.className = "block";
+        away.textContent = miles < 1 ? "Less than 1 mile away" : `About ${Math.round(miles)} mi away`;
+        button.append(away);
+    }
+
+    button.addEventListener("click", () => {
+        choose(store);
+        map?.show(store);
+        map?.element.scrollIntoView({ block: "nearest" });
+    });
+
+    item.append(button, createStoreLinks(store));
+    item.store = store;
+    if (store === chosen) button.setAttribute("aria-current", "true");
 
     return item;
+}
+
+// Highlights the store in the list, whether it was picked there or on the map
+function choose(store) {
+    chosen = store;
+
+    const matches = findStores(input.value.trim()).matches;
+
+    if (matches.indexOf(store) >= shown) {
+        shown = matches.indexOf(store) + 1;
+        render();
+    }
+
+    for (const item of list.children) {
+        const button = item.querySelector("button");
+
+        if (item.store !== store) {
+            button.removeAttribute("aria-current");
+            continue;
+        }
+
+        button.setAttribute("aria-current", "true");
+
+        // Scrolls only the list, never the page
+        const panel = list.parentElement;
+        if (panel.scrollHeight > panel.clientHeight) {
+            panel.scrollTop = item.offsetTop - panel.offsetTop - 16;
+        }
+    }
 }
 
 function render() {
@@ -144,7 +192,7 @@ function render() {
     const { matches, nearby } = findStores(query);
     const visible = matches.slice(0, shown);
 
-    list.replaceChildren(...visible.map(createStoreCard));
+    list.replaceChildren(...visible.map(createStoreRow));
     moreButton.hidden = visible.length >= matches.length;
 
     if (!matches.length) {
@@ -177,6 +225,16 @@ function render() {
     }
 }
 
+function showOnMap() {
+    const query = input.value.trim();
+    const { matches } = findStores(query);
+    // A town's own stores set the view; streets that share its name do not
+    const town = normalize(query);
+    const inTown = matches.filter(store => normalize(store.city).startsWith(town));
+
+    map?.showResults(matches, query ? (inTown.length ? inTown : matches) : null);
+}
+
 function locate() {
     const failed = () => {
         locateButton.removeAttribute("aria-disabled");
@@ -195,8 +253,10 @@ function locate() {
         stores.sort((a, b) => milesBetween(position, a) - milesBetween(position, b));
         input.value = "";
         shown = PAGE_SIZE;
+        chosen = null;
         locateButton.removeAttribute("aria-disabled");
         render();
+        map?.showNear(position);
     }, failed, { timeout: 10000, maximumAge: 300000 });
 }
 
@@ -222,9 +282,15 @@ async function start() {
     // "Find a store" on other pages sends the town here
     input.value = new URLSearchParams(location.search).get("q") ?? "";
 
+    let typing = 0;
+
     input.addEventListener("input", () => {
         shown = PAGE_SIZE;
+        chosen = null;
+        list.parentElement.scrollTop = 0;
         render();
+        clearTimeout(typing);
+        typing = setTimeout(showOnMap, 350); // the map waits for a pause in typing
     });
 
     // Results update while typing; this puts the phone keyboard away
@@ -240,10 +306,18 @@ async function start() {
 
         shown += PAGE_SIZE;
         render();
-        list.children[firstNew]?.querySelector("a")?.focus();
+        list.children[firstNew]?.querySelector("button")?.focus();
     });
 
+    try {
+        map = createMap(document.getElementById("store-map"), stores, { onChoose: choose, createLinks: createStoreLinks, placeOf });
+    } catch (error) {
+        console.error("Error loading the map:", error);
+        document.getElementById("store-map").hidden = true;
+    }
+
     render();
+    showOnMap();
 }
 
 if (form) start();

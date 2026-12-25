@@ -7,21 +7,20 @@
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/products/sticks-sweet-bologna.webp" fetchpriority="high">
     <link rel="stylesheet" href="tailwind.css">
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/motion.js" type="module"></script>
+    <script src="js/spin.js" type="module"></script>
     <script src="js/store-map.js" type="module"></script>
     <title>Meat Sticks</title>
 </head>
 <body>
     <main-layout>
-        <section class="bg-cream flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0 py-10 md:py-20 px-6 xl:px-30">
-            <div class="plate plate-product plate-tall plate-drop">
-                <img src="./assets/photos/real-sticks-smoked-cutout.webp" alt="A pack of Hippey’s Smoked Snack Sticks" width="556" height="873" fetchpriority="high" class="plate-food" data-move="drop">
-            </div>
-            <div class="flex flex-col md:ps-8 lg:px-10 gap-3">
+        <section class="spin" data-page="meat-sticks" aria-label="Meat sticks flavors">
+            <div class="spin-text">
                 <p class="font-secondary font-bold text-rust text-body uppercase tracking-wider">meat sticks</p>
                 <h1 class="text-headline font-heading text-navy leading-tight">
                     The 3 PM fix.
@@ -42,6 +41,22 @@
                     </a>
                 </div>
             </div>
+            <div class="spin-side">
+                <div class="spin-stage">
+                    <div class="spin-fade"><div class="spin-wheel"></div></div>
+                    <div class="spin-plate"><img src="./assets/products/sticks-sweet-bologna.webp" alt="Sweet Bologna Sticks" width="599" height="860" fetchpriority="high"></div>
+                    <p class="spin-name spin-tag">Sweet Bologna Sticks</p>
+                    <div class="spin-controls" hidden>
+                        <button type="button" class="spin-prev" aria-label="Previous product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                        <button type="button" class="spin-pause" aria-label="Pause the wheel" aria-pressed="false"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="spin-bars" d="M8 6v12M16 6v12"/><path class="spin-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+                        <button type="button" class="spin-next" aria-label="Next product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="spin-host">
+                    <div class="spin-dog" aria-hidden="true"></div>
+                    <div class="spin-bubble"><p class="spin-line">Pick a flavor. Give it a spin!</p></div>
+                </div>
+            </div>
         </section>
         <section class="bg-parchment flex flex-col items-center justify-center py-14 md:py-20 px-6">
             <h2 class="font-heading text-navy text-headline mb-10">
@@ -49,7 +64,7 @@
             </h2>
             <div class="flex flex-wrap justify-center gap-x-5 gap-y-8 w-full text-center">
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-sweet-bologna.webp" alt="Pack of Sweet Bologna Sticks" width="410" height="555" loading="lazy" class="w-full h-full object-cover object-[center_35%]"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/sticks-sweet-bologna.webp" alt="Sweet Bologna Sticks" width="599" height="860" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Sweet Bologna
                     </h3>
@@ -58,7 +73,7 @@
                     </p>
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-smoked.webp" alt="Pack of Smoked Snack Sticks" width="570" height="835" loading="lazy" class="w-full h-full object-cover object-[center_38%]"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/sticks-smoked.webp" alt="Smoked Snack Sticks" width="554" height="860" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Smoked Snack Sticks
                     </h3>
@@ -67,7 +82,7 @@
                     </p>
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-on-wood.webp" alt="Pack of Hot Pepper Cheese &amp; Meat Sticks" width="700" height="820" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/sticks-hot-pepper.webp" alt="Hot Pepper Cheese &amp; Meat Sticks" width="514" height="860" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Hot Pepper Cheese
                     </h3>

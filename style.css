@@ -149,11 +149,11 @@
 @keyframes poke { 50% { transform: rotate(-9deg) translate(14px, -10px); } }
 @keyframes fire-flicker { from { transform: scale(1, 0.9); } to { transform: scale(0.95, 1.16); } }
 @keyframes ring-sway { 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
-@keyframes smoke-rise { from { transform: translateY(46px); opacity: 0; } 45% { opacity: 0.32; } to { transform: translateY(-40px); opacity: 0; } }
 @keyframes truck-bounce { from { transform: translateY(2px); } to { transform: translateY(-6px); } }
 @keyframes dust { from { transform: none; opacity: 0.3; } to { transform: translate(40px, -14px); opacity: 0; } }
 
 /* Dancing hot dog keyframes */
+@keyframes finder-land { from { transform: translate(140px, -160px) rotate(-40deg); opacity: 0; } }
 @keyframes map-dot { from { transform: scale(0); } }
 @keyframes hd-groove {
     0%, 50%, 100% { transform: none; }
@@ -350,7 +350,7 @@ body {
        animations are only added for people who allow them. */
     /* Home opener: food on a round navy plate, spilling past its edge */
     .plate {
-        @apply relative aspect-square w-full max-w-88 md:max-w-none mx-auto;
+        @apply relative aspect-square w-full max-w-72 md:max-w-112 mx-auto;
     }
 
     .plate::before {
@@ -366,24 +366,8 @@ body {
     .plate .plate-slice { @apply w-[15%] right-[1%] top-[5%]; rotate: 12deg; --drift: -70px; }
     .plate .plate-franks { @apply w-[36%] left-0 bottom-[3%]; rotate: -9deg; --drift: 50px; }
 
-    /* Product pages: one product on a smaller plate */
-    .plate-product {
-        @apply order-last md:order-none shrink-0 max-w-64 md:w-[42%] md:max-w-110 md:mx-0;
-    }
-
-    .plate-tall .plate-food { @apply w-auto h-full left-1/2 top-0 -translate-x-1/2; }
-    .plate-wide .plate-food { @apply w-[92%] left-[4%] top-1/2 -translate-y-1/2; }
-
     .plate-food, .pop-food [data-move="swing"] { transform-origin: 50% 0; }
-    .plate-roll .plate-food, .plate-drop .plate-food { transform-origin: 50% 50%; }
     .plate { transition: transform 250ms ease-out; }
-
-    .plate-smoke {
-        @apply absolute left-[22%] top-[-4%] w-[56%] h-auto pointer-events-none fill-none stroke-[#b9aea2] opacity-0;
-        stroke-width: 6;
-        stroke-linecap: round;
-        filter: blur(3px);
-    }
 
     /* Photo that settles into its frame as it scrolls into view */
     .photo { @apply overflow-hidden; }
@@ -400,13 +384,22 @@ body {
 
     /* Product card with the food standing out of its top edge */
     .pop {
-        @apply flex flex-col items-center gap-2 mt-20 lg:mt-26 p-5 pt-0 lg:p-7 lg:pt-0 text-center
+        @apply grid grid-cols-[min(6.5rem,32%)_minmax(0,1fr)] items-center gap-4 p-4 md:flex md:flex-col md:mt-20 lg:mt-24 md:p-5 md:pt-0 md:gap-2 md:text-center
             bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150;
     }
 
     .pop-food {
-        @apply flex items-end justify-center h-48 lg:h-60 -mt-14 lg:-mt-18 mb-3;
+        @apply flex items-end justify-center h-32 md:h-44 lg:h-52 md:-mt-14 lg:-mt-18;
     }
+    .pop-text { @apply wrap-break-word flex flex-col gap-1 min-w-0 grow text-body; }
+
+    /* Home: recipe and story cards, then the timeline */
+    .story { @apply grid grid-cols-[min(6.5rem,32%)_minmax(0,1fr)] md:flex md:flex-col bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150; }
+    .story-photo { @apply size-full object-cover md:h-40 lg:h-44; }
+    .story-text { @apply wrap-break-word flex flex-col gap-1 p-4 min-w-0 grow text-body; }
+    .milestones { @apply grid md:grid-cols-3 gap-x-8 gap-y-4 text-body border-l-3 md:border-l-0 md:border-t-3 border-rust; }
+    .milestones li { @apply relative pl-6 md:pl-0 md:pt-5; }
+    .milestones li::before { @apply absolute content-[''] size-4 rounded-full bg-navy border-3 border-cream top-1.5 -left-[0.6rem] md:-top-[0.6rem] md:left-0; }
 
     .pop-food img {
         @apply h-full w-auto max-w-full object-contain transition-[translate] duration-200 ease-out;
@@ -481,10 +474,6 @@ body {
         }
 
         /* Product pages: each product arrives its own way, once */
-        .plate-swing .plate-food { animation: plate-swing 2400ms ease-in-out backwards; }
-        .plate-roll .plate-food { animation: plate-roll 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-        .plate-drop .plate-food { animation: plate-drop 900ms backwards; }
-        .plate-smoke { animation: smoke-rise 3200ms 300ms ease-out; }
 
         /* Cards and flavor photos: js/motion.js adds .move-in when they are seen */
         .pop.move-wait [data-move] { opacity: 0; }
@@ -677,6 +666,108 @@ body {
         @apply flex justify-center gap-2 md:gap-6 h-36 md:h-48 pt-4 bg-parchment overflow-x-clip;
     }
 
+    /* Product wheel: js/spin.js. The stage is sized in its own width (cqw). */
+    .spin {
+        @apply relative isolate overflow-clip bg-cream grid items-center gap-x-6 pt-10
+            lg:grid-cols-[1fr_1.3fr] lg:pt-0;
+        padding-inline: max(0px, (100vw - 80rem) / 2);
+    }
+    .spin-text { @apply flex flex-col items-start gap-3 px-6 lg:pl-12 lg:pr-0 lg:py-12; }
+    .spin-now { @apply flex flex-col items-start gap-4 mt-2 lg:mt-6 min-h-38 lg:min-h-46; }
+    .spin-side { @apply relative min-w-0; container-type: inline-size; }
+    .spin-stage {
+        @apply relative mx-auto touch-pan-y select-none;
+        width: min(100cqw, 44rem);
+        container-type: inline-size;
+    }
+    /* Quarter-round tiles in the corner */
+    .spin::before {
+        content: ""; @apply absolute -z-10 left-0 bottom-0 w-72 h-24 hidden lg:block;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='%23EADFC8'%3E%3Cpath d='M0 0A48 48 0 0 1 48 48 48 48 0 0 1 0 0ZM96 0A48 48 0 0 1 48 48 48 48 0 0 1 96 0ZM0 96A48 48 0 0 1 48 48 48 48 0 0 1 0 96ZM96 96A48 48 0 0 1 48 48 48 48 0 0 1 96 96Z'/%3E%3C/svg%3E");
+    }
+    /* The bottom of the wheel fades out behind the buttons */
+    .spin-fade { @apply absolute inset-0; mask-image: linear-gradient(black 78cqw, transparent 91cqw); }
+    .spin-stage::before { content: ""; display: block; padding-bottom: calc(84% + 4.5rem); }
+    /* Everything turns around one point, 50% across and 56% of the width down */
+    .spin-wheel, .spin-plate { @apply absolute rounded-full; left: 50cqw; top: 56cqw; translate: -50% -50%; }
+    .spin-wheel { --spot: 0; width: 84cqw; height: 84cqw; transform: rotate(calc(var(--spot) * var(--step, 45deg) * -1)); }
+    .spin-wheel::before { content: ""; @apply absolute inset-0 rounded-full border-2 border-dashed border-rust; }
+    .spin-stage::after {
+        content: ""; @apply absolute -z-10 rounded-full bg-parchment;
+        left: 50cqw; top: 56cqw; width: 132cqw; height: 132cqw; translate: -50% -50%;
+    }
+    .spin-stop {
+        @apply absolute left-1/2 top-1/2 cursor-pointer rounded-full;
+        --at: calc(var(--n) * var(--step));
+        width: 15.5cqw; height: 15.5cqw; margin: -7.75cqw;
+        transform: rotate(var(--at)) translateY(-42cqw);
+    }
+    .spin-stop span {
+        @apply flex items-center justify-center size-full rounded-full bg-white border-2 border-parchment shadow-md;
+        transform: rotate(calc(var(--spot) * var(--step) - var(--at)));
+    }
+    .spin-on span { @apply border-rust; }
+    .spin-stop img { @apply max-w-[74%] max-h-[74%] w-auto h-auto; }
+    .spin-plate { @apply bg-navy pointer-events-none; width: 48cqw; height: 48cqw; }
+    .spin-plate img {
+        @apply absolute inset-0 m-auto w-auto h-auto;
+        max-width: 54cqw; max-height: 52cqw; left: -3cqw; right: -3cqw; top: -2cqw; bottom: -2cqw;
+        height: 52cqw; width: 54cqw; object-fit: contain;
+        filter: drop-shadow(0 12px 14px rgb(42 38 34 / 0.35));
+    }
+    .spin-tag {
+        @apply absolute z-10 -translate-x-1/2 w-max max-w-[62%] px-4 py-1 bg-navy text-cream font-secondary font-bold text-body leading-tight text-center;
+        left: 50cqw; top: calc(82cqw - 0.5rem);
+    }
+    .spin-controls { @apply absolute z-10 bottom-0 left-1/2 -translate-x-1/2 flex gap-3 pb-3; }
+    .spin-controls[hidden], .spin-controls [hidden] { display: none; }
+    .spin-controls button { @apply size-12 rounded-full bg-white text-navy border-2 border-navy flex items-center justify-center cursor-pointer; }
+    .spin-pause[aria-pressed="true"] .spin-bars, .spin-pause[aria-pressed="false"] .spin-play { display: none; }
+    .spin-host { @apply relative z-10 flex items-end justify-center px-6 min-h-32 lg:absolute lg:bottom-0 lg:left-0 lg:px-0 lg:flex-col-reverse lg:items-start; }
+    .spin-dog { @apply shrink-0 h-30 lg:h-52 aspect-[450/494]; }
+    .spin-dog .hd { @apply size-full; }
+    .spin-bubble {
+        @apply relative self-center lg:self-auto w-52 lg:w-56 px-4 py-3 bg-white border-2 border-navy text-navy font-body text-body leading-snug text-balance;
+        transform-origin: 0 100%;
+    }
+    .spin-bubble::before {
+        content: ""; @apply absolute size-4 bg-white border-navy border-l-2 border-b-2 -left-2.25 top-1/2 -mt-2 rotate-45
+            lg:left-12 lg:top-auto lg:-bottom-2.25 lg:mt-0 lg:-rotate-45;
+    }
+
+    /* A cutout on a cream tile, with a round plate behind it */
+    .tile { @apply relative isolate overflow-hidden bg-cream flex items-center justify-center p-3; }
+    .tile::before { content: ""; @apply absolute -z-10 rounded-full bg-rust-light/45 h-[78%] aspect-square; }
+    .tile img { @apply size-full object-contain; }
+
+    /* Where to Buy: search and list beside the map (js/stores.js, js/finder-map.js) */
+    .finder {
+        @apply grid border-2 border-navy bg-white *:min-w-0
+            lg:grid-cols-[24rem_1fr] lg:grid-rows-[auto_1fr] lg:h-[clamp(34rem,calc(100svh-var(--header-height)-9rem),48rem)];
+    }
+    .finder-search { @apply p-4 bg-parchment lg:border-r-2 border-navy; }
+    .finder-map { @apply relative isolate h-[56svh] min-h-80 bg-parchment border-y-2 border-navy lg:border-0 lg:h-auto lg:min-h-0 lg:col-start-2 lg:row-start-1 lg:row-span-2; }
+    .finder-map[hidden] { display: none; }
+    .finder-list { @apply lg:overflow-y-auto lg:border-r-2 lg:border-t-2 border-navy; }
+    .finder-list li { @apply border-b border-charcoal/20 px-4 pb-1; }
+    .finder-list li > button { @apply w-full pt-3 text-left text-body leading-snug wrap-break-word cursor-pointer; }
+    .finder-list li:has([aria-current]) { @apply bg-cream; box-shadow: inset 6px 0 var(--color-rust); }
+
+    .finder-map .leaflet-tile-pane { filter: sepia(0.35) saturate(0.85); }
+    .finder-map .leaflet-container, .finder-map.leaflet-container { font: inherit; }
+    .finder-map .leaflet-control-attribution { font-size: 0.75rem; }
+    .finder-map .leaflet-bar a { @apply size-11 leading-11 text-navy; font-size: 1.5rem; }
+    .finder-pin svg { @apply size-full; }
+    .finder-group { @apply rounded-full bg-navy text-cream border-3 border-cream font-secondary font-bold flex items-center justify-center shadow-md; }
+    .finder-you { @apply rounded-full bg-rust border-4 border-white shadow-md; }
+    .finder-dog { pointer-events: none; }
+    .finder-dog .hd { @apply absolute bottom-0 h-22 w-auto max-w-none; left: 50%; translate: -38% 0; }
+    .leaflet-popup-content-wrapper { @apply rounded-none border-2 border-navy; }
+    .leaflet-popup-content { @apply text-body; margin: 0.75rem 1rem 0.25rem; }
+    .leaflet-popup-content p { margin: 0; }
+    .leaflet-container .leaflet-popup-content a { @apply text-navy; }
+    .leaflet-container a.leaflet-popup-close-button { @apply size-9 leading-9 text-navy; font-size: 1.5rem; }
+
     /* Store map: js/store-map.js adds the dots and the flying hot dog */
     .store-map { @apply relative border-2 border-navy bg-cream; container-type: inline-size; }
     .map-dot { fill: var(--color-rust); stroke: white; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
@@ -702,6 +793,15 @@ body {
         :is(.hd-curtain, .hd-go) .hd-leg-b { animation: hd-kick 240ms calc(var(--i) * 120ms) calc(var(--beats) * 2) ease-in-out alternate-reverse; }
         :is(.hd-curtain, .hd-go) .hd-cape { animation: cape-flap 480ms var(--beats) ease-in-out alternate; }
         :is(.hd-curtain, .hd-go) .hd-wave { animation: hd-wave 480ms calc(var(--i) * 120ms) var(--beats) ease-in-out alternate; }
+
+        .spin-wheel, .spin-stop span { transition: transform 800ms cubic-bezier(0.65, 0, 0.35, 1); }
+        .spin-hello .hd-dog { animation: hd-groove 960ms 1 ease-in-out; }
+        .spin-hello .hd-wave { animation: hd-wave 240ms 6 ease-in-out alternate; }
+        .spin-hello .hd-cape { animation: cape-flap 320ms 4 ease-in-out alternate; }
+
+        .finder-dog .hd { animation: finder-land 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .finder-dog .hd-wave { animation: hd-wave 240ms 8 ease-in-out alternate; }
+        .finder-dog .hd-cape { animation: cape-flap 240ms 8 ease-in-out alternate; }
 
         .map-open .map-dot { animation: map-dot 420ms var(--wait) cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
         .map-flying .hd-cape { animation: cape-flap 160ms infinite ease-in-out alternate; }
