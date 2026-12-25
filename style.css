@@ -940,10 +940,11 @@ body {
     :is(.rack, .crew, .carry, .arch, .road, .hd-stage, .scroll) img { outline: none; }
 
     /* Google's own reviews box (js/google-reviews.js). Keep Google's logo and names visible. */
-    .google-reviews { @apply w-full max-w-100 shrink-0; }
+    .google-reviews { @apply w-full max-w-100 shrink-0 h-120 bg-white; }
+    .google-reviews-home { @apply h-88 md:flex-1 md:shrink lg:max-w-136; }
     .google-reviews gmp-place-details {
         @apply block w-full border-navy/20 rounded-none;
-        height: 30rem; color-scheme: light; background-color: #fff;
+        height: 100%; color-scheme: light; background-color: #fff;
         --gmp-mat-font-family: var(--font-body);
         --gmp-mat-color-primary: var(--color-navy);
         --gmp-star-rating-color: var(--color-rust);

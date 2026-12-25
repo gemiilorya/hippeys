@@ -14,7 +14,7 @@
     <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/motion.js" type="module"></script>
     <script src="js/store-map.js" type="module"></script>
-    <script src="js/reviews.js" type="module"></script>
+    <script src="js/google-reviews.js" type="module"></script>
     <title>Denver Meat Co.</title>
 </head>
 <body class="min-h-screen">
@@ -151,79 +151,21 @@
             </ul>
         </section>
         <section id="testimonials" class="bg-cream py-8 lg:py-10">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12
-                        grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4
-                        items-center gap-6 lg:gap-10">
-                <!-- Section introduction -->
-                <div class="flex flex-col gap-2">
-                    <p class="eyebrow">
-                        From our customers
-                    </p>
-                    <h2 class="font-heading text-headline lg:text-subhead leading-tight text-navy">
-                        Good meat. Good words.
-                    </h2>
-                    <!-- Carousel navigation -->
-                    <div id="review-controls" class="flex gap-3 mt-3">
-                        <button
-                            id="review-prev"
-                            type="button"
-                            aria-label="Previous review"
-                            class="w-12 h-12 border border-navy text-navy
-                                flex items-center justify-center
-                                hover:bg-navy hover:text-white
-                                transition-colors duration-300
-                                aria-disabled:opacity-30
-                                aria-disabled:cursor-not-allowed
-                                cursor-pointer">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor"
-                                stroke-width="1.5" aria-hidden="true">
-                                <path d="M19 12H5M12 19L5 12L12 5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                        <button
-                            id="review-next"
-                            type="button"
-                            aria-label="Next review"
-                            class="w-12 h-12 border border-navy text-navy
-                                flex items-center justify-center
-                                hover:bg-navy hover:text-white
-                                transition-colors duration-300
-                                aria-disabled:opacity-30
-                                aria-disabled:cursor-not-allowed
-                                cursor-pointer">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor"
-                                stroke-width="1.5" aria-hidden="true">
-                                <path d="M5 12H19M12 5L19 12L12 19"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"/>
-                            </svg>
-                        </button>
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center justify-center gap-6 md:gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-3 min-w-0 md:max-w-lg">
+                    <p class="eyebrow">What people say</p>
+                    <h2 class="font-heading text-headline leading-tight text-navy">Good meat. Good words.</h2>
+                    <blockquote class="text-subhead leading-snug italic">
+                        “The best hot dogs I've ever tasted.”
+                        <footer class="mt-2 text-body not-italic">The Daily Meal, on our Chili Cheese Franks</footer>
+                    </blockquote>
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2">
+                        <a href="https://www.google.com/search?q=denver+meat+company#lrd=0x89c613a61ac28e4b:0x1c4df1a096ba1e7f,3" class="btn btn-nav"><span>Leave a Google review</span></a>
+                        <a href="./reviews.html" class="inline-flex items-center min-h-11 text-body text-navy underline decoration-rust underline-offset-4">Read more reviews</a>
                     </div>
                 </div>
-                <!-- Review carousel -->
-                <div class="md:col-span-2 lg:col-span-3 min-w-0">
-                    <div
-                        id="reviews-container"
-                        tabindex="0"
-                        role="region"
-                        aria-label="Customer reviews"
-                        class="flex gap-5 overflow-x-auto
-                            snap-x snap-mandatory scroll-smooth
-                            motion-reduce:scroll-auto
-                            scrollbar-none
-                            [&::-webkit-scrollbar]:hidden">
-                        <!-- JavaScript inserts reviews here -->
-                    </div>
-                    <p id="reviews-status"
-                    class="text-body text-charcoal/80 mt-4"
-                    role="status">
-                        Loading reviews…
-                    </p>
-                </div>
+                <!-- Filled in by js/google-reviews.js -->
+                <div id="google-reviews" class="google-reviews google-reviews-home" role="region" aria-label="Google reviews" hidden></div>
             </div>
         </section>
         <section id="stories" class="bg-parchment py-8 lg:py-10">

@@ -15,6 +15,7 @@
     --color-white: #fff;
     --spacing: 0.25rem;
     --container-md: 28rem;
+    --container-lg: 32rem;
     --container-xl: 36rem;
     --container-3xl: 48rem;
     --container-4xl: 56rem;
@@ -787,9 +788,6 @@
   .overflow-x-clip {
     overflow-x: clip;
   }
-  .scroll-smooth {
-    scroll-behavior: smooth;
-  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -1394,9 +1392,6 @@
     .hover\:border-rust:hover {
       border-color: var(--color-rust);
     }
-    .hover\:bg-navy:hover {
-      background-color: var(--color-navy);
-    }
     .hover\:bg-parchment\/50:hover {
       background-color: color-mix(in srgb, #EADFC8 50%, transparent);
     }
@@ -1410,9 +1405,6 @@
     }
     .hover\:text-navy:hover {
       color: var(--color-navy);
-    }
-    .hover\:text-white:hover {
-      color: var(--color-white);
     }
     .hover\:decoration-2:hover {
       text-decoration-thickness: 2px;
@@ -1434,17 +1426,6 @@
   .focus\:outline-none:focus {
     --tw-outline-style: none;
     outline-style: none;
-  }
-  .aria-disabled\:cursor-not-allowed[aria-disabled="true"] {
-    cursor: not-allowed;
-  }
-  .aria-disabled\:opacity-30[aria-disabled="true"] {
-    opacity: 30%;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .motion-reduce\:scroll-auto {
-      scroll-behavior: auto;
-    }
   }
   @media (width < 48rem) {
     .max-md\:order-2 {
@@ -1546,9 +1527,6 @@
     .md\:order-2 {
       order: 2;
     }
-    .md\:col-span-2 {
-      grid-column: span 2 / span 2;
-    }
     .md\:col-start-1 {
       grid-column-start: 1;
     }
@@ -1630,6 +1608,9 @@
     }
     .md\:max-w-85 {
       max-width: calc(var(--spacing) * 85);
+    }
+    .md\:max-w-lg {
+      max-width: var(--container-lg);
     }
     .md\:flex-1 {
       flex: 1;
@@ -1832,9 +1813,6 @@
     .lg\:col-span-1 {
       grid-column: span 1 / span 1;
     }
-    .lg\:col-span-3 {
-      grid-column: span 3 / span 3;
-    }
     .lg\:flex {
       display: flex;
     }
@@ -1964,10 +1942,6 @@
     .lg\:text-body {
       font-size: var(--text-body);
       line-height: var(--tw-leading, var(--text-body--line-height));
-    }
-    .lg\:text-subhead {
-      font-size: var(--text-subhead);
-      line-height: var(--tw-leading, var(--text-subhead--line-height));
     }
     .lg\:whitespace-nowrap {
       white-space: nowrap;
@@ -4504,9 +4478,23 @@ body {
     outline: none;
   }
   .google-reviews {
+    height: calc(var(--spacing) * 120);
     width: 100%;
     max-width: calc(var(--spacing) * 100);
     flex-shrink: 0;
+    background-color: var(--color-white);
+  }
+  .google-reviews-home {
+    height: calc(var(--spacing) * 88);
+    @media (width >= 48rem) {
+      flex: 1;
+    }
+    @media (width >= 48rem) {
+      flex-shrink: 1;
+    }
+    @media (width >= 64rem) {
+      max-width: calc(var(--spacing) * 136);
+    }
   }
   .google-reviews gmp-place-details {
     display: block;
@@ -4516,7 +4504,7 @@ body {
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-navy) 20%, transparent);
     }
-    height: 30rem;
+    height: 100%;
     color-scheme: light;
     background-color: #fff;
     --gmp-mat-font-family: var(--font-body);

@@ -41,19 +41,14 @@ async function fetchReviews() {
 // SHARED REVIEW CARD
 // ==================================================
 
-function createReviewCard(review, layout = "landing") {
+function createReviewCard(review) {
     const card = document.createElement("article");
-
-    // Different widths depending on the page
-    const cardWidth = layout === "landing"
-    ? "w-full md:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)]"
-    : `w-full
-        md:w-[calc((100%_-_1.25rem)/2)]
-        lg:w-[calc((100%_-_2.5rem)/3)]`;
 
     // Shared card design
     card.className = `
-        shrink-0 ${cardWidth}
+        shrink-0 w-full
+        md:w-[calc((100%_-_1.25rem)/2)]
+        lg:w-[calc((100%_-_2.5rem)/3)]
         snap-start bg-white
         border border-charcoal/20
         p-6 lg:p-8 flex flex-col
@@ -162,127 +157,6 @@ function createReviewCard(review, layout = "landing") {
 
 
 // ==================================================
-// LANDING PAGE REVIEWS
-// ==================================================
-
-async function loadReviews() {
-    const container =
-        document.getElementById("reviews-container");
-
-    const status =
-        document.getElementById("reviews-status");
-
-    if (!container) return;
-
-    try {
-        const reviews = await fetchReviews();
-
-        container.replaceChildren();
-
-        // Generate landing page review cards
-        reviews.forEach(review => {
-            const card = createReviewCard(review, "landing");
-
-            container.appendChild(card);
-        });
-
-        if (status) {
-            status.textContent = reviews.length
-                ? ""
-                : "No reviews available yet.";
-        }
-
-        // Initialize navigation buttons
-        initializeLandingCarousel(container);
-
-    } catch (error) {
-        container.replaceChildren();
-
-        if (status) {
-            status.textContent =
-                "Unable to load reviews. Refresh the page to try again.";
-        }
-
-        console.error("Error loading reviews:", error);
-
-        initializeLandingCarousel(container);
-    }
-}
-
-
-// ==================================================
-// LANDING PAGE CAROUSEL NAVIGATION
-// ==================================================
-
-function initializeLandingCarousel(container) {
-    const prevButton =
-        document.getElementById("review-prev");
-
-    const nextButton =
-        document.getElementById("review-next");
-
-    const controls =
-        document.getElementById("review-controls");
-
-    if (!container || !prevButton || !nextButton) return;
-
-    // Calculate the width of one card, including the gap
-    function getScrollAmount() {
-        const card = container.firstElementChild;
-
-        if (!card) return container.clientWidth;
-
-        const gap = parseFloat(
-            getComputedStyle(container).columnGap
-        ) || 0;
-
-        return card.getBoundingClientRect().width + gap;
-    }
-
-    // Update navigation button states
-    function updateButtons() {
-        const maxScroll =
-            container.scrollWidth - container.clientWidth;
-
-        // Nothing to scroll: the controls would do nothing
-        controls?.classList.toggle("hidden", maxScroll <= 1);
-
-        // aria-disabled keeps focus on a button that reaches its end
-        prevButton.setAttribute(
-            "aria-disabled",
-            String(container.scrollLeft <= 1)
-        );
-
-        nextButton.setAttribute(
-            "aria-disabled",
-            String(container.scrollLeft >= maxScroll - 1)
-        );
-    }
-
-    // Previous review
-    prevButton.addEventListener("click", () => {
-        container.scrollBy({
-            left: -getScrollAmount()
-        });
-    });
-
-    // Next review
-    nextButton.addEventListener("click", () => {
-        container.scrollBy({
-            left: getScrollAmount()
-        });
-    });
-
-    // Update navigation during scrolling
-    container.addEventListener("scroll", updateButtons);
-
-    window.addEventListener("resize", updateButtons);
-
-    updateButtons();
-}
-
-
-// ==================================================
 // DEDICATED REVIEWS PAGE CAROUSEL
 // ==================================================
 
@@ -298,7 +172,7 @@ async function loadReviewGrid() {
 
         // Generate dedicated Reviews page cards
         reviews.forEach(review => {
-            const card = createReviewCard(review, "grid");
+            const card = createReviewCard(review);
 
             grid.appendChild(card);
         });
@@ -403,5 +277,4 @@ function enableDragScroll(container) {
 // INITIALIZE PAGE FUNCTIONS
 // ==================================================
 
-loadReviews();
 loadReviewGrid();
