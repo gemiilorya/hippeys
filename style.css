@@ -317,6 +317,14 @@ body {
     .plate .plate-slice { @apply w-[17%] right-0 top-[7%]; --drift: -70px; }
     .plate .plate-franks { @apply w-[33%] left-0 bottom-[3%]; rotate: -9deg; --drift: 50px; }
 
+    /* Product pages: one product on a smaller plate */
+    .plate-product {
+        @apply order-last md:order-none shrink-0 max-w-64 md:w-[42%] md:max-w-110 md:mx-0;
+    }
+
+    .plate-tall .plate-food { @apply w-auto h-full left-1/2 top-0 -translate-x-1/2; }
+    .plate-wide .plate-food { @apply w-[92%] left-[4%] top-1/2 -translate-y-1/2; }
+
     .plate-note {
         @apply absolute right-0 bottom-[3%] w-44 lg:w-56 p-3 lg:p-4
             bg-white border border-charcoal/20 text-small text-charcoal
