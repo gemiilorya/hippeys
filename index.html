@@ -67,43 +67,43 @@
                 </div>
             </div>
         </section>
-        <!-- The two things people come to do: find a store, and hear about the factory sale -->
-        <section id="where-to-buy" class="bg-parchment py-8 lg:py-10 overflow-x-clip">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-[2fr_1fr] *:min-w-0 gap-4 lg:gap-6">
-                <div class="bg-white border-2 border-navy p-5 lg:p-6 grid sm:grid-cols-[1fr_1.25fr] *:min-w-0 items-center gap-5 lg:gap-8">
-                    <div class="flex flex-col items-start gap-2">
-                        <h2 class="text-headline leading-tight text-navy font-heading">Find Hippey’s near you</h2>
-                        <p class="text-body">Redner’s, Weis, Weaver’s and more: over 260 stores.</p>
-                        <form action="./where-to-buy.html#stores" role="search" class="w-full flex flex-col gap-1 mt-1">
+        <!-- Quiet strip under the opener: find a store, or hear about the factory sale -->
+        <section id="where-to-buy" class="bg-parchment py-6 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-2 lg:grid-cols-[1fr_17rem_1fr] *:min-w-0 items-center gap-x-10 gap-y-4">
+                <div>
+                    <h2 class="text-subhead leading-tight text-navy font-heading">Find Hippey’s near you</h2>
+                    <form action="./where-to-buy.html#stores" role="search">
+                        <div class="flex flex-wrap items-center justify-between gap-x-4">
                             <label for="map-query" class="text-body">Town or ZIP code</label>
-                            <input id="map-query" type="search" name="q"
-                                autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
-                                class="w-full min-w-0 min-h-12 px-4 py-2 bg-white border border-navy/60
-                                    text-navy font-body text-body focus:border-rust transition-colors">
-                            <button type="submit" class="btn btn-accent w-full mt-2"><span>Find a store</span></button>
-                        </form>
-                        <p class="text-body">
-                            Out of state? <a href="./where-to-buy.html#order-online" class="inline-flex items-center min-h-11 underline underline-offset-4 decoration-rust">Order online</a>
-                        </p>
-                    </div>
-                    <div>
-                        <div class="store-map">
-                            <img src="./assets/store-map.svg" alt="Map of Pennsylvania with a dot for each town that carries Hippey’s. Lancaster County is highlighted." width="640" height="403" loading="lazy" class="w-full h-auto">
+                            <a href="./where-to-buy.html#order-online" class="inline-flex items-center min-h-11 text-body underline underline-offset-4 decoration-rust">Order online</a>
                         </div>
-                        <div class="map-caption min-h-24 pt-1 text-body text-center"></div>
-                    </div>
-                </div>
-                <div class="bg-navy text-cream p-5 lg:p-6 flex flex-col justify-center gap-2">
-                    <h2 class="text-headline leading-tight font-heading">Never miss a factory sale</h2>
-                    <p class="text-body">We open the doors a few times a year. Leave your email and get the next date first.</p>
-                    <!-- Email form. TODO: needs an action; submitting currently sends nothing -->
-                    <form class="flex flex-col gap-1 mt-1">
-                        <label for="sale-email" class="text-body">Email address</label>
-                        <input id="sale-email" type="email" name="email" autocomplete="email" spellcheck="false" required
-                            class="w-full min-w-0 min-h-12 px-4 py-2 bg-white border border-cream text-navy font-body text-body">
-                        <button type="submit" class="btn btn-accent w-full mt-2"><span>Get the next date</span></button>
+                        <div class="flex flex-wrap gap-2">
+                            <input id="map-query" type="search" name="q" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                                class="grow basis-32 min-w-0 min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
+                            <button type="submit" class="btn btn-primary px-4 sm:px-5"><span>Find a store</span></button>
+                        </div>
                     </form>
-                    <a href="./factory-sale.html" class="self-start inline-flex items-center min-h-11 text-body underline underline-offset-4 decoration-rust-light">About the factory sale</a>
+                </div>
+                <div class="w-full max-w-56 lg:max-w-none mx-auto max-lg:md:row-span-2">
+                    <div class="store-map border border-navy/30">
+                        <img src="./assets/store-map.svg" alt="Map of Pennsylvania with a dot for each town that carries Hippey’s. Lancaster County is highlighted." width="640" height="403" loading="lazy" class="w-full h-auto">
+                    </div>
+                    <div class="map-caption min-h-11 text-body text-center [&>span]:hidden"></div>
+                </div>
+                <div>
+                    <h2 class="text-subhead leading-tight text-navy font-heading">Never miss a factory sale</h2>
+                    <!-- Email form. TODO: needs an action; submitting currently sends nothing -->
+                    <form>
+                        <div class="flex flex-wrap items-center justify-between gap-x-4">
+                            <label for="sale-email" class="text-body">Email address</label>
+                            <a href="./factory-sale.html" class="inline-flex items-center min-h-11 text-body underline underline-offset-4 decoration-rust">About the sale</a>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <input id="sale-email" type="email" name="email" autocomplete="email" spellcheck="false" required
+                                class="grow basis-32 min-w-0 min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
+                            <button type="submit" class="btn btn-secondary px-4 sm:px-5"><span>Notify me</span></button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -229,16 +229,7 @@
         <section id="stories" class="bg-parchment py-8 lg:py-10">
             <div class="max-w-7xl mx-auto px-6 lg:px-12">
                 <h2 class="text-headline leading-tight font-heading text-navy mb-5">From the smokehouse</h2>
-                <div class="grid md:grid-cols-3 *:min-w-0 gap-4 lg:gap-6">
-                    <a href="./recipes.html" class="story group">
-                        <img src="./assets/photos/slow-cooker-franks.webp" alt="Chili cheese franks in a slow cooker beside a pack of Hippey’s" width="1536" height="1024" loading="lazy" class="story-photo ">
-                        <span class="story-text">
-                            <span class="eyebrow">Recipe</span>
-                            <strong class="block text-subhead leading-tight font-heading font-normal text-navy">Slow Cooker Chili Cheese Franks</strong>
-                            <span>Six ingredients, four hours, one pot.</span>
-                            <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">Browse recipes</span>
-                        </span>
-                    </a>
+                <div class="grid md:grid-cols-2 *:min-w-0 gap-4 lg:gap-6">
                     <a href="./how-we-make-it.html" class="story group">
                         <img src="./assets/photos/smokehouse-racks.webp" alt="Ring bologna hanging on racks in the Hippey’s smokehouse" width="1707" height="2560" loading="lazy" class="story-photo ">
                         <span class="story-text">
