@@ -43,7 +43,6 @@ const PAGES = {
     "franks": ["pan"],
     "meat-sticks": ["sticks"],
     "how-we-make-it": ["dance", "dance"],
-    "recipes": ["pan"],
     "our-story": ["year"],
     "where-to-buy": ["here"],
     "wholesale": ["crates"],

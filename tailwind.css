@@ -544,9 +544,6 @@
   .max-w-100 {
     max-width: calc(var(--spacing) * 100);
   }
-  .max-w-120 {
-    max-width: calc(var(--spacing) * 120);
-  }
   .max-w-180 {
     max-width: calc(var(--spacing) * 180);
   }
@@ -675,9 +672,6 @@
   }
   .gap-10 {
     gap: calc(var(--spacing) * 10);
-  }
-  .gap-x-2 {
-    column-gap: calc(var(--spacing) * 2);
   }
   .gap-x-3 {
     column-gap: calc(var(--spacing) * 3);
@@ -913,9 +907,6 @@
   .object-\[center_20\%\] {
     object-position: center 20%;
   }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
-  }
   .p-6 {
     padding: calc(var(--spacing) * 6);
   }
@@ -1009,9 +1000,6 @@
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
   }
-  .pt-8 {
-    padding-top: calc(var(--spacing) * 8);
-  }
   .pt-12 {
     padding-top: calc(var(--spacing) * 12);
   }
@@ -1038,9 +1026,6 @@
   }
   .pb-14 {
     padding-bottom: calc(var(--spacing) * 14);
-  }
-  .pb-16 {
-    padding-bottom: calc(var(--spacing) * 16);
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
@@ -1392,9 +1377,6 @@
     .hover\:mr-10:hover {
       margin-right: calc(var(--spacing) * 10);
     }
-    .hover\:ml-5:hover {
-      margin-left: calc(var(--spacing) * 5);
-    }
     .hover\:border-cream:hover {
       border-color: var(--color-cream);
     }
@@ -1666,9 +1648,6 @@
     .md\:gap-0 {
       gap: 0px;
     }
-    .md\:gap-3 {
-      gap: calc(var(--spacing) * 3);
-    }
     .md\:gap-6 {
       gap: calc(var(--spacing) * 6);
     }
@@ -1750,9 +1729,6 @@
     .md\:py-20 {
       padding-block: calc(var(--spacing) * 20);
     }
-    .md\:pt-0 {
-      padding-top: 0px;
-    }
     .md\:pt-8 {
       padding-top: calc(var(--spacing) * 8);
     }
@@ -1785,10 +1761,6 @@
     }
     .md\:text-start {
       text-align: start;
-    }
-    .md\:leading-normal {
-      --tw-leading: var(--leading-normal);
-      line-height: var(--leading-normal);
     }
     .md\:before\:via-45\%::before {
       content: var(--tw-content);
@@ -1846,9 +1818,6 @@
     }
     .lg\:shrink-0 {
       flex-shrink: 0;
-    }
-    .lg\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .lg\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4104,40 +4073,6 @@ body {
     .rise > :nth-child(4) {
       animation-delay: 270ms;
     }
-  }
-  #recipe-filters button {
-    min-height: calc(var(--spacing) * 11);
-    cursor: pointer;
-    border-radius: var(--radius-md);
-    border-style: var(--tw-border-style);
-    border-width: 2px;
-    border-color: var(--color-navy);
-    background-color: transparent;
-    padding-inline: calc(var(--spacing) * 4);
-    padding-block: calc(var(--spacing) * 2.5);
-    font-family: var(--font-secondary);
-    font-size: var(--text-small);
-    line-height: var(--tw-leading, var(--text-small--line-height));
-    --tw-font-weight: var(--font-weight-bold);
-    font-weight: var(--font-weight-bold);
-    white-space: nowrap;
-    color: var(--color-navy);
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-    --tw-duration: 200ms;
-    transition-duration: 200ms;
-    @media (width >= 48rem) {
-      padding-inline: calc(var(--spacing) * 6);
-    }
-  }
-  #recipe-filters button[aria-pressed="false"]:hover {
-    background-color: var(--color-parchment);
-  }
-  #recipe-filters button[aria-pressed="true"] {
-    border-color: var(--color-rust);
-    background-color: var(--color-rust);
-    color: var(--color-white);
   }
 }
 @property --tw-rotate-x {

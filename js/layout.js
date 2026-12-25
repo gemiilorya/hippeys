@@ -20,7 +20,6 @@ class MainLayout extends HTMLElement {
                                 font-secondary text-body text-navy">
                         <a href="./products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
                         <a href="./how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
-                        <a href="./recipes.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Recipes</a>
                         <a href="./our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
                         <a href="./wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
                         <a href="#contact" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
@@ -69,7 +68,6 @@ class MainLayout extends HTMLElement {
                         <nav aria-label="Main" class="flex flex-col my-auto py-6">
                         <a href="./products.html" class="curtain-link">Our Meats</a>
                         <a href="./how-we-make-it.html" class="curtain-link">How We Make It</a>
-                        <a href="./recipes.html" class="curtain-link">Recipes</a>
                         <a href="./our-story.html" class="curtain-link">Our Story</a>
                         <a href="./wholesale.html" class="curtain-link">For Retailers</a>
                         </nav>
@@ -126,7 +124,6 @@ class MainLayout extends HTMLElement {
                             <ul class="text-body">
                                 <li><a href="./where-to-buy.html" class="footer-link">Where to Buy</a></li>
                                 <li><a href="./factory-sale.html" class="footer-link">Factory Sale</a></li>
-                                <li><a href="./recipes.html" class="footer-link">Recipes</a></li>
                                 <li><a href="./products.html#faq" class="footer-link">FAQs</a></li>
                                 <li><a href="./reviews.html" class="footer-link">Reviews</a></li>
                                 <li><a href="./wholesale.html" class="footer-link">For Retailers</a></li>

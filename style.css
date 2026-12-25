@@ -393,7 +393,7 @@ body {
     }
     .pop-text { @apply wrap-break-word flex flex-col gap-1 min-w-0 grow text-body; }
 
-    /* Home: recipe and story cards, then the timeline */
+    /* Home: story cards, then the timeline */
     .story { @apply grid grid-cols-[min(6.5rem,32%)_minmax(0,1fr)] md:flex md:flex-col bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150; }
     .story-photo { @apply size-full object-cover md:h-40 lg:h-44; }
     .story-text { @apply wrap-break-word flex flex-col gap-1 p-4 min-w-0 grow text-body; }
@@ -829,24 +829,4 @@ body {
         .rise > :nth-child(4) { animation-delay: 270ms; }
     }
     /* end dancing hot dogs */
-
-    #recipe-filters button {
-        @apply border-2 border-navy rounded-md
-            px-4 md:px-6 py-2.5 min-h-11
-            font-secondary font-bold
-            text-small
-            text-navy bg-transparent
-            whitespace-nowrap cursor-pointer
-            transition-colors duration-200;
-    }
-
-    /* Inactive button hover */
-    #recipe-filters button[aria-pressed="false"]:hover {
-        @apply bg-parchment;
-    }
-
-    /* Active button */
-    #recipe-filters button[aria-pressed="true"] {
-        @apply bg-rust border-rust text-white;
-    }
 }
