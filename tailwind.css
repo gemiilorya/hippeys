@@ -392,9 +392,6 @@
   .inline-flex {
     display: inline-flex;
   }
-  .aspect-4\/3 {
-    aspect-ratio: 4/3;
-  }
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
@@ -405,9 +402,9 @@
     width: calc(var(--spacing) * 16);
     height: calc(var(--spacing) * 16);
   }
-  .size-40 {
-    width: calc(var(--spacing) * 40);
-    height: calc(var(--spacing) * 40);
+  .size-24 {
+    width: calc(var(--spacing) * 24);
+    height: calc(var(--spacing) * 24);
   }
   .h-5 {
     height: calc(var(--spacing) * 5);
@@ -418,17 +415,23 @@
   .h-12 {
     height: calc(var(--spacing) * 12);
   }
-  .h-32 {
-    height: calc(var(--spacing) * 32);
+  .h-24 {
+    height: calc(var(--spacing) * 24);
   }
-  .h-40 {
-    height: calc(var(--spacing) * 40);
+  .h-28 {
+    height: calc(var(--spacing) * 28);
+  }
+  .h-36 {
+    height: calc(var(--spacing) * 36);
   }
   .h-44 {
     height: calc(var(--spacing) * 44);
   }
   .h-45 {
     height: calc(var(--spacing) * 45);
+  }
+  .h-48 {
+    height: calc(var(--spacing) * 48);
   }
   .h-50 {
     height: calc(var(--spacing) * 50);
@@ -451,17 +454,14 @@
   .min-h-13 {
     min-height: calc(var(--spacing) * 13);
   }
-  .min-h-120 {
-    min-height: calc(var(--spacing) * 120);
+  .min-h-\[18rem\] {
+    min-height: 18rem;
   }
-  .min-h-\[clamp\(350px\,40vw\,500px\)\] {
-    min-height: clamp(350px, 40vw, 500px);
+  .min-h-\[19rem\] {
+    min-height: 19rem;
   }
-  .min-h-\[max\(24rem\,calc\(100svh-14rem\)\)\] {
-    min-height: max(24rem, calc(100svh - 14rem));
-  }
-  .min-h-\[max\(26rem\,calc\(100svh-12rem\)\)\] {
-    min-height: max(26rem, calc(100svh - 12rem));
+  .min-h-\[26rem\] {
+    min-height: 26rem;
   }
   .min-h-full {
     min-height: 100%;
@@ -487,11 +487,14 @@
   .w-35 {
     width: calc(var(--spacing) * 35);
   }
-  .w-55 {
-    width: calc(var(--spacing) * 55);
+  .w-44 {
+    width: calc(var(--spacing) * 44);
   }
-  .w-60 {
-    width: calc(var(--spacing) * 60);
+  .w-48 {
+    width: calc(var(--spacing) * 48);
+  }
+  .w-56 {
+    width: calc(var(--spacing) * 56);
   }
   .w-\[95\%\] {
     width: 95%;
@@ -531,6 +534,9 @@
   }
   .max-w-7xl {
     max-width: var(--container-7xl);
+  }
+  .max-w-56 {
+    max-width: calc(var(--spacing) * 56);
   }
   .max-w-85 {
     max-width: calc(var(--spacing) * 85);
@@ -871,9 +877,6 @@
   .bg-\[url\(\'\.\/assets\/photos\/hero-ring-bologna\.webp\'\)\] {
     background-image: url('./assets/photos/hero-ring-bologna.webp');
   }
-  .bg-\[url\(\'\.\/assets\/photos\/old-plant\.webp\'\)\] {
-    background-image: url('./assets/photos/old-plant.webp');
-  }
   .bg-\[url\(\'\.\/assets\/photos\/wholesale\.webp\'\)\] {
     background-image: url('./assets/photos/wholesale.webp');
   }
@@ -888,6 +891,9 @@
   }
   .object-cover {
     object-fit: cover;
+  }
+  .object-\[center_20\%\] {
+    object-position: center 20%;
   }
   .object-\[center_65\%\] {
     object-position: center 65%;
@@ -997,8 +1003,8 @@
   .pt-14 {
     padding-top: calc(var(--spacing) * 14);
   }
-  .pt-32 {
-    padding-top: calc(var(--spacing) * 32);
+  .pt-16 {
+    padding-top: calc(var(--spacing) * 16);
   }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
@@ -1389,9 +1395,9 @@
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
-  .before\:via-45\%::before {
+  .before\:via-25\%::before {
     content: var(--tw-content);
-    --tw-gradient-via-position: 45%;
+    --tw-gradient-via-position: 25%;
   }
   .before\:to-navy::before {
     content: var(--tw-content);
@@ -1501,6 +1507,15 @@
     .sm\:block {
       display: block;
     }
+    .sm\:h-56 {
+      height: calc(var(--spacing) * 56);
+    }
+    .sm\:h-60 {
+      height: calc(var(--spacing) * 60);
+    }
+    .sm\:h-64 {
+      height: calc(var(--spacing) * 64);
+    }
     .sm\:w-72 {
       width: calc(var(--spacing) * 72);
     }
@@ -1556,6 +1571,9 @@
     .md\:col-span-2 {
       grid-column: span 2 / span 2;
     }
+    .md\:mx-0 {
+      margin-inline: 0px;
+    }
     .md\:my-2 {
       margin-block: calc(var(--spacing) * 2);
     }
@@ -1580,6 +1598,9 @@
     .md\:aspect-square {
       aspect-ratio: 1 / 1;
     }
+    .md\:aspect-video {
+      aspect-ratio: var(--aspect-video);
+    }
     .md\:size-20 {
       width: calc(var(--spacing) * 20);
       height: calc(var(--spacing) * 20);
@@ -1588,14 +1609,23 @@
       width: calc(var(--spacing) * 50);
       height: calc(var(--spacing) * 50);
     }
+    .md\:h-40 {
+      height: calc(var(--spacing) * 40);
+    }
     .md\:h-50 {
       height: calc(var(--spacing) * 50);
     }
     .md\:h-100 {
       height: calc(var(--spacing) * 100);
     }
+    .md\:h-auto {
+      height: auto;
+    }
     .md\:min-h-130 {
       min-height: calc(var(--spacing) * 130);
+    }
+    .md\:min-h-\[clamp\(350px\,40vw\,500px\)\] {
+      min-height: clamp(350px, 40vw, 500px);
     }
     .md\:min-h-\[max\(32rem\,calc\(100svh-17rem\)\)\] {
       min-height: max(32rem, calc(100svh - 17rem));
@@ -1626,6 +1656,9 @@
     }
     .md\:max-w-85 {
       max-width: calc(var(--spacing) * 85);
+    }
+    .md\:max-w-100 {
+      max-width: calc(var(--spacing) * 100);
     }
     .md\:flex-1 {
       flex: 1;
@@ -1715,6 +1748,9 @@
     .md\:bg-\[url\(\'\.\/assets\/photos\/hanging-ring-bologna\.webp\'\)\] {
       background-image: url('./assets/photos/hanging-ring-bologna.webp');
     }
+    .md\:bg-\[url\(\'\.\/assets\/photos\/old-plant\.webp\'\)\] {
+      background-image: url('./assets/photos/old-plant.webp');
+    }
     .md\:p-3 {
       padding: calc(var(--spacing) * 3);
     }
@@ -1738,6 +1774,9 @@
     }
     .md\:px-20 {
       padding-inline: calc(var(--spacing) * 20);
+    }
+    .md\:py-0 {
+      padding-block: 0px;
     }
     .md\:py-4 {
       padding-block: calc(var(--spacing) * 4);
@@ -1765,6 +1804,9 @@
     }
     .md\:pt-40 {
       padding-top: calc(var(--spacing) * 40);
+    }
+    .md\:pb-0 {
+      padding-bottom: 0px;
     }
     .md\:pb-8 {
       padding-bottom: calc(var(--spacing) * 8);
@@ -1818,6 +1860,10 @@
     .md\:leading-normal {
       --tw-leading: var(--leading-normal);
       line-height: var(--leading-normal);
+    }
+    .md\:before\:via-45\%::before {
+      content: var(--tw-content);
+      --tw-gradient-via-position: 45%;
     }
     .md\:first\:ps-0:first-child {
       padding-inline-start: 0px;
