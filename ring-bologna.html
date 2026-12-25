@@ -12,6 +12,7 @@
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/motion.js" type="module"></script>
+    <script src="js/store-map.js" type="module"></script>
     <title>Ring Bologna</title>
 </head>
 <body>
@@ -157,14 +158,46 @@
             <div class="flex flex-wrap justify-center gap-4 md:gap-10">
                 <a
                     href="./franks.html"
-                    class="btn btn-accent">
+                    class="btn btn-secondary">
                     <span>Franks</span>
                 </a>
                 <a
                     href="./meat-sticks.html"
-                    class="btn btn-accent">
+                    class="btn btn-secondary">
                     <span>Meat Sticks</span>
                 </a>
+            </div>
+        </section>
+        <section id="where-to-buy" class="bg-cream py-14 lg:py-20 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12
+                        grid md:grid-cols-[1fr_1.35fr] *:min-w-0 items-center gap-8 lg:gap-16">
+                <div class="flex flex-col items-start gap-4 lg:gap-5">
+                    <h2 class="text-headline leading-tight text-navy font-heading">
+                        Find Hippey’s near you
+                    </h2>
+                    <p class="text-body">
+                        At Redner’s, Weis, Weaver’s and more: over 260 stores, most of them right here in Pennsylvania.
+                    </p>
+                    <form action="./where-to-buy.html#stores" role="search" class="w-full max-w-md flex flex-col gap-1">
+                        <label for="map-query" class="text-body">Town or ZIP code</label>
+                        <div class="flex flex-wrap gap-3">
+                            <input id="map-query" type="search" name="q"
+                                autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                                class="grow basis-44 min-w-0 min-h-13 px-4 py-3 bg-white border border-navy/60
+                                    text-navy font-body text-body focus:border-rust transition-colors">
+                            <button type="submit" class="btn btn-accent max-sm:w-full"><span>Find a store</span></button>
+                        </div>
+                    </form>
+                    <p class="text-body">
+                        Out of state? <a href="./where-to-buy.html#order-online" class="inline-flex items-center min-h-11 underline underline-offset-4 decoration-rust">Order online</a>
+                    </p>
+                </div>
+                <div>
+                    <div class="store-map">
+                        <img src="./assets/store-map.svg" alt="Map of Pennsylvania with a dot for each town that carries Hippey’s. Lancaster County is highlighted." width="640" height="403" loading="lazy" class="w-full h-auto">
+                    </div>
+                    <div class="map-caption min-h-30 md:min-h-23 pt-2 text-body text-center"></div>
+                </div>
             </div>
         </section>
         <section class="bg-rust flex items-center justify-center text-white text-body text-center py-5 px-6">

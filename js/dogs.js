@@ -74,6 +74,7 @@ const drawDog = (act, i) => {
 // Cloudflare serves pages without ".html", so compare names without it
 const pageName = path => path.split("/").pop().replace(/\.html$/, "") || "index";
 
+window.drawHotDog = drawDog; // js/store-map.js
 window.hotDogStage = () =>
     `<div class="hd-stage" aria-hidden="true">${(PAGES[pageName(location.pathname)] ?? ["dance"]).map(drawDog).join("")}</div>`;
 
