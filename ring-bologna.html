@@ -7,22 +7,20 @@
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/products/ring-regular.webp" fetchpriority="high">
     <link rel="stylesheet" href="tailwind.css">
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
     <script src="js/motion.js" type="module"></script>
+    <script src="js/spin.js" type="module"></script>
     <script src="js/store-map.js" type="module"></script>
     <title>Ring Bologna</title>
 </head>
 <body>
     <main-layout>
-        <section class="bg-cream flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0 py-10 md:py-20 px-6 xl:px-30">
-            <div class="plate plate-product plate-tall plate-swing">
-                <img src="./assets/photos/main-ring.webp" alt="A pack of Hippey’s Ring Bologna" width="606" height="1000" fetchpriority="high" class="plate-food" data-move="swing">
-                <svg class="plate-smoke" viewBox="0 0 100 120" aria-hidden="true"><path d="M30 116C18 96 42 84 30 62S38 30 28 8"/><path d="M52 118C40 98 64 82 52 60S62 30 52 4"/><path d="M74 116C62 98 84 86 74 66S82 34 72 12"/></svg>
-            </div>
-            <div class="flex flex-col md:ps-8 lg:px-10 gap-3">
+        <section class="spin" data-page="ring-bologna" aria-label="Ring bologna flavors">
+            <div class="spin-text">
                 <p class="font-secondary font-bold text-rust text-body uppercase tracking-wider">ring bologna</p>
                 <h1 class="text-headline font-heading text-navy leading-tight">
                     The ring bologna Lancaster County grew up on
@@ -43,6 +41,22 @@
                     </a>
                 </div>
             </div>
+            <div class="spin-side">
+                <div class="spin-stage">
+                    <div class="spin-fade"><div class="spin-wheel"></div></div>
+                    <div class="spin-plate"><img src="./assets/products/ring-regular.webp" alt="Regular Ring Bologna" width="206" height="559" fetchpriority="high"></div>
+                    <p class="spin-name spin-tag">Regular Ring Bologna</p>
+                    <div class="spin-controls" hidden>
+                        <button type="button" class="spin-prev" aria-label="Previous product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                        <button type="button" class="spin-pause" aria-label="Pause the wheel" aria-pressed="false"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="spin-bars" d="M8 6v12M16 6v12"/><path class="spin-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+                        <button type="button" class="spin-next" aria-label="Next product"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="spin-host">
+                    <div class="spin-dog" aria-hidden="true"></div>
+                    <div class="spin-bubble"><p class="spin-line">Pick a flavor. Give it a spin!</p></div>
+                </div>
+            </div>
         </section>
         <section class="bg-parchment flex flex-col items-center justify-center py-14 md:py-20 px-6">
             <h2 class="font-heading text-navy text-headline mb-10">
@@ -50,7 +64,7 @@
             </h2>
             <div class="flex flex-wrap justify-center gap-x-5 gap-y-8 w-full text-center">
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/main-ring-half.webp" alt="Regular ring bologna with the multicolor label" width="320" height="250" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-regular.webp" alt="Regular Ring Bologna" width="206" height="559" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Regular
                     </h3>
@@ -59,7 +73,7 @@
                     </p>
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-ring-honey.webp" alt="Honey ring bologna" width="300" height="250" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-honey.webp" alt="Honey Ring Bologna" width="210" height="442" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Honey
                     </h3>
@@ -68,7 +82,7 @@
                     </p>
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-ring-garlic.webp" alt="Garlic ring bologna" width="586" height="1000" loading="lazy" class="w-full h-full object-cover object-[center_40%]"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-garlic.webp" alt="Garlic Ring Bologna" width="505" height="860" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Garlic
                     </h3>
@@ -77,7 +91,7 @@
                     </p>
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-ring-jalapeno.webp" alt="Jalapeño &amp; Cheese ring bologna" width="839" height="1300" loading="lazy" class="w-full h-full object-cover object-[center_40%]"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-jalapeno.webp" alt="Jalapeño &amp; Cheese Ring Bologna" width="557" height="860" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Jalapeño &amp; Cheese
                     </h3>
@@ -86,7 +100,7 @@
                     </p>
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-ring-fine-ground.webp" alt="Pack of Fine Ground ring bologna" width="550" height="550" loading="lazy" class="w-full h-full object-cover object-[center_55%]"></div>
+                    <div class="tile w-full h-32 md:h-56"><img src="./assets/products/ring-fine-ground.webp" alt="Fine Ground Ring Bologna" width="560" height="860" loading="lazy"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Fine Ground
                     </h3>

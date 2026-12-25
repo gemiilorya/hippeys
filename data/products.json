@@ -1,0 +1,15 @@
+[
+    {"id": "ring-regular", "name": "Regular Ring Bologna", "page": "ring-bologna", "line": "The one your grandparents bought.", "width": 206, "height": 559},
+    {"id": "ring-honey", "name": "Honey Ring Bologna", "page": "ring-bologna", "line": "A sweeter, smoky ring.", "width": 210, "height": 442},
+    {"id": "ring-garlic", "name": "Garlic Ring Bologna", "page": "ring-bologna", "line": "More garlic. That’s it.", "width": 505, "height": 860},
+    {"id": "ring-jalapeno", "name": "Jalapeño & Cheese Ring Bologna", "page": "ring-bologna", "line": "A little heat, a lot of cheese.", "width": 557, "height": 860},
+    {"id": "ring-fine-ground", "name": "Fine Ground Ring Bologna", "page": "ring-bologna", "line": "Ground finer, for a smoother slice.", "width": 560, "height": 860},
+    {"id": "franks-original", "name": "Original Franks", "page": "franks", "line": "Beef and pork, the classic.", "width": 800, "height": 582},
+    {"id": "franks-all-beef", "name": "All Beef Franks", "page": "franks", "line": "Just beef.", "width": 800, "height": 502},
+    {"id": "franks-chili-cheese", "name": "Chili Cheese Franks", "page": "franks", "line": "The #1. Chili seasoning and real cheese in every bite.", "width": 800, "height": 707},
+    {"id": "franks-jalapeno", "name": "Jalapeño & Cheese Franks", "page": "franks", "line": "The #4. A bit of heat.", "width": 740, "height": 641},
+    {"id": "sticks-sweet-bologna", "name": "Sweet Bologna Sticks", "page": "meat-sticks", "line": "Sweet, smoky and Pennsylvania Dutch.", "width": 599, "height": 860},
+    {"id": "sticks-smoked", "name": "Smoked Snack Sticks", "page": "meat-sticks", "line": "The original. The 3 PM fix.", "width": 554, "height": 860},
+    {"id": "sticks-hot-pepper", "name": "Hot Pepper Cheese & Meat Sticks", "page": "meat-sticks", "line": "Peppers and cheese, with a kick.", "width": 514, "height": 860},
+    {"id": "sweet-bologna", "name": "Old Fashioned Sweet Bologna", "page": "where-to-buy", "line": "Ask for it at your deli counter.", "width": 752, "height": 860}
+]
