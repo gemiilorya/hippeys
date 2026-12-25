@@ -8,14 +8,17 @@
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
     <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
+    <script src="js/motion.js" type="module"></script>
     <title>Meat Sticks</title>
 </head>
 <body>
     <main-layout>
         <section class="bg-cream flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0 py-10 md:py-20 px-6 xl:px-30">
             <div class="plate plate-product plate-tall plate-drop">
-                <img src="./assets/photos/real-sticks.webp" alt="A pack of Hippey’s Sweet Bologna Sticks with Cheese" width="609" height="1000" fetchpriority="high" class="plate-food">
+                <img src="./assets/photos/real-sticks-smoked-cutout.webp" alt="A pack of Hippey’s Smoked Snack Sticks" width="556" height="873" fetchpriority="high" class="plate-food" data-move="drop">
             </div>
             <div class="flex flex-col md:ps-8 lg:px-10 gap-3">
                 <p class="font-secondary font-bold text-rust text-body uppercase tracking-wider">meat sticks</p>
@@ -45,16 +48,7 @@
             </h2>
             <div class="flex flex-wrap justify-center gap-x-5 gap-y-8 w-full text-center">
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-smoked.webp" alt="Pack of Smoked Snack Sticks" width="570" height="835" loading="lazy" class="w-full h-full object-cover object-[center_38%]"></div>
-                    <h3 class="text-body font-secondary font-bold text-rust">
-                        Smoked Snack Sticks
-                    </h3>
-                    <p class="text-body">
-                        The original
-                    </p>
-                </div>
-                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
-                    <div class="bg-gray-400 w-full h-24 md:h-50"></div>
+                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-sweet-bologna.webp" alt="Pack of Sweet Bologna Sticks" width="410" height="555" loading="lazy" class="w-full h-full object-cover object-[center_35%]"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Sweet Bologna
                     </h3>
@@ -63,21 +57,21 @@
                     </p>
                 </div>
                 <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-on-wood.webp" alt="Pack of Hot Pepper Cheese meat sticks" width="700" height="820" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-smoked.webp" alt="Pack of Smoked Snack Sticks" width="570" height="835" loading="lazy" class="w-full h-full object-cover object-[center_38%]"></div>
+                    <h3 class="text-body font-secondary font-bold text-rust">
+                        Smoked Snack Sticks
+                    </h3>
+                    <p class="text-body">
+                        The original.
+                    </p>
+                </div>
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
+                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks-on-wood.webp" alt="Pack of Hot Pepper Cheese &amp; Meat Sticks" width="700" height="820" loading="lazy" class="w-full h-full object-cover"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         Hot Pepper Cheese
                     </h3>
                     <p class="text-body">
                         Peppers and cheese, with a kick.
-                    </p>
-                </div>
-                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-sticks.webp" alt="Pack of Sweet Bologna Sticks with Cheese" width="609" height="1000" loading="lazy" class="w-full h-full object-cover object-[center_40%]"></div>
-                    <h3 class="text-body font-secondary font-bold text-rust">
-                        Sweet Bologna with Cheese
-                    </h3>
-                    <p class="text-body">
-                        The sweet one, with cheese.
                     </p>
                 </div>
             </div>

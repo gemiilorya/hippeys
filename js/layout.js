@@ -88,6 +88,7 @@ class MainLayout extends HTMLElement {
             <main id="main" tabindex="-1" class="flex-1 outline-none">
             ${pageContent}
             </main>
+            ${window.hotDogStage?.() ?? ""}
             <footer class="bg-navy text-parchment font-body">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-8">
 

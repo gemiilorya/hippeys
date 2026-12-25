@@ -79,7 +79,6 @@
     }
 }
 
-@keyframes plate-in { from { opacity: 0; scale: 0.9; } }
 @keyframes plate-swing {
     0% { opacity: 0; transform: rotate(13deg); }
     12% { opacity: 1; }
@@ -109,9 +108,8 @@
     100% { opacity: 0; transform: translateY(-25%); }
 }
 
-@keyframes photo-settle { from { scale: 1.18; } to { scale: 1; } }
+@keyframes photo-settle { from { transform: scale(1.35) rotate(4deg); } }
 @keyframes plate-turn { to { rotate: 14deg; } }
-@keyframes bit-in { from { opacity: 0; scale: 0.6; } }
 @keyframes bit-drift { to { translate: 0 var(--drift, 0); } }
 
 @keyframes stamp-turn {
@@ -154,6 +152,26 @@
 @keyframes smoke-rise { from { transform: translateY(46px); opacity: 0; } 45% { opacity: 0.32; } to { transform: translateY(-40px); opacity: 0; } }
 @keyframes truck-bounce { from { transform: translateY(2px); } to { transform: translateY(-6px); } }
 @keyframes dust { from { transform: none; opacity: 0.3; } to { transform: translate(40px, -14px); opacity: 0; } }
+
+/* Dancing hot dog keyframes */
+@keyframes hd-groove {
+    0%, 50%, 100% { transform: none; }
+    12% { transform: translateY(6px) scaleY(0.95); }
+    28% { transform: translate(-14px, -22px) rotate(-7deg); }
+    62% { transform: translateY(6px) scaleY(0.95); }
+    78% { transform: translate(14px, -22px) rotate(7deg); }
+}
+@keyframes hd-kick { from { transform: rotate(-15deg); } to { transform: rotate(15deg); } }
+@keyframes hd-wave { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes hd-walk { from { transform: translateX(260px); opacity: 0; } }
+@keyframes hd-toss { 50% { transform: translateY(-230px) rotate(180deg); } }
+@keyframes hd-flip { from { transform: none; } 50% { transform: translateY(-190px) rotate(270deg); } to { transform: rotate(540deg); } }
+@keyframes hd-hula { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+@keyframes hd-heart { 50% { transform: translateY(-26px) scale(1.18); } }
+@keyframes hd-drop { from { transform: translateY(-100%); } }
+@keyframes hd-lift { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes hd-lift-now { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes hd-rise { from { opacity: 0; transform: translateY(24px); } }
 
 @keyframes show-page {
     to { visibility: visible; }
@@ -355,7 +373,9 @@ body {
     .plate-tall .plate-food { @apply w-auto h-full left-1/2 top-0 -translate-x-1/2; }
     .plate-wide .plate-food { @apply w-[92%] left-[4%] top-1/2 -translate-y-1/2; }
 
-    .plate-swing .plate-food { transform-origin: 50% 0; }
+    .plate-food, .pop-food [data-move="swing"] { transform-origin: 50% 0; }
+    .plate-roll .plate-food, .plate-drop .plate-food { transform-origin: 50% 50%; }
+    .plate { transition: transform 250ms ease-out; }
 
     .plate-smoke {
         @apply absolute left-[22%] top-[-4%] w-[56%] h-auto pointer-events-none fill-none stroke-[#b9aea2] opacity-0;
@@ -427,16 +447,27 @@ body {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        /* Browsers without scroll timelines show a still hero */
+        /* Home hero: each product arrives its own way. Where scroll timelines
+           exist, the plate also turns as you scroll. */
+        .plate-food { animation: plate-swing 2400ms ease-in-out backwards; }
+        .plate-franks { animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .plate-slice { animation: plate-drop 900ms 500ms backwards; }
+
         @supports (animation-timeline: scroll()) {
             .plate-food {
-                animation: plate-in 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards, plate-turn linear both;
+                animation: plate-swing 2400ms ease-in-out backwards, plate-turn linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
             }
 
-            .plate-bit {
-                animation: bit-in 600ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
+            .plate-franks {
+                animation: plate-roll 1100ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards, bit-drift linear both;
+                animation-timeline: auto, scroll(root);
+                animation-range: normal, 0 100svh;
+            }
+
+            .plate-slice {
+                animation: plate-drop 900ms 500ms backwards, bit-drift linear both;
                 animation-timeline: auto, scroll(root);
                 animation-range: normal, 0 100svh;
             }
@@ -454,13 +485,12 @@ body {
         .plate-drop .plate-food { animation: plate-drop 900ms backwards; }
         .plate-smoke { animation: smoke-rise 3200ms 300ms ease-out; }
 
-        @supports (animation-timeline: view()) {
-            .photo img {
-                animation: photo-settle linear both;
-                animation-timeline: view();
-                animation-range: entry 0% cover 45%;
-            }
-        }
+        /* Cards and flavor photos: js/motion.js adds .move-in when they are seen */
+        .pop.move-wait [data-move] { opacity: 0; }
+        .pop.move-in [data-move="swing"] { animation: plate-swing 2400ms ease-in-out backwards; }
+        .pop.move-in [data-move="roll"] { animation: plate-roll 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .pop.move-in [data-move="drop"] { animation: plate-drop 900ms backwards; }
+        .photo.move-in img { animation: photo-settle 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 
         .tied-string rect {
             animation: string-run 900ms 500ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
@@ -482,9 +512,6 @@ body {
             }
 
             .pop:hover .pop-food img { translate: 0 -8px; }
-
-            .plate-product .plate-food { transition: rotate 300ms cubic-bezier(0.22, 1, 0.36, 1); }
-            .plate-product:hover .plate-food { rotate: -4deg; }
         }
     }
 
@@ -632,6 +659,61 @@ body {
         .play .dust { animation: dust 520ms 5 ease-out; }
     }
     /* end step scenes */
+
+    /* Dancing hot dogs (js/dogs.js). Still without motion. */
+    .hd { @apply overflow-visible h-full w-auto shrink-0; }
+    .hd-arm { fill: none; stroke: #5b2c0c; stroke-width: 27; stroke-linecap: round; }
+    .hd-arm-fill { stroke: #f5b84d; stroke-width: 20; }
+    .hd-sign { font-family: var(--font-heading); fill: var(--color-navy); text-anchor: middle; }
+    .hd-cape { transform-origin: 318px 168px; }
+    .hd-leg-a { transform-origin: 200px 392px; }
+    .hd-leg-b { transform-origin: 262px 392px; }
+    .hd-dog { transform-origin: 232px 478px; }
+    .hd-wave { transform-origin: 150px 208px; }
+    .hd-toss { transform: translateY(calc(var(--n) * -92px)); }
+
+    .hd-stage {
+        @apply flex justify-center gap-2 md:gap-6 h-36 md:h-48 pt-4 bg-parchment overflow-x-clip;
+    }
+
+    .hd-curtain {
+        @apply fixed inset-0 z-100 bg-cream border-b-8 border-rust
+            flex flex-col items-center justify-center gap-6;
+    }
+
+    .hd-troupe { @apply flex justify-center h-[min(34svh,30vw)] min-h-28 max-h-72; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        /* One beat is 480ms. The footer dogs stop after 8 beats. */
+        .hd-curtain, .hd-go { --beats: 8; }
+        .hd-curtain { --beats: 20; }
+
+        :is(.hd-curtain, .hd-go) .hd-dog { animation: hd-groove 960ms calc(var(--i) * 120ms) calc(var(--beats) / 2) ease-in-out; }
+        :is(.hd-curtain, .hd-go) .hd-leg-a { animation: hd-kick 240ms calc(var(--i) * 120ms) calc(var(--beats) * 2) ease-in-out alternate; }
+        :is(.hd-curtain, .hd-go) .hd-leg-b { animation: hd-kick 240ms calc(var(--i) * 120ms) calc(var(--beats) * 2) ease-in-out alternate-reverse; }
+        :is(.hd-curtain, .hd-go) .hd-cape { animation: cape-flap 480ms var(--beats) ease-in-out alternate; }
+        :is(.hd-curtain, .hd-go) .hd-wave { animation: hd-wave 480ms calc(var(--i) * 120ms) var(--beats) ease-in-out alternate; }
+
+        .hd-offstage .hd { opacity: 0; }
+        .hd-go .hd-walk { animation: hd-walk 900ms calc(var(--i) * 120ms) cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .hd-go .hd-toss { animation: hd-toss 960ms calc(var(--n) * 320ms) 3 cubic-bezier(0.3, 0, 0.7, 1); }
+        .hd-go .hd-flip { animation-name: hd-flip; }
+        .hd-go .hd-hula { animation: hd-hula 480ms 8 ease-in-out alternate; }
+        .hd-go .hd-hop { animation: crate-hop 480ms calc(var(--n) * 70ms) 7 ease-out; }
+        .hd-go .hd-heart { animation: hd-heart 960ms calc(var(--n) * 200ms) 3 ease-in-out; }
+
+        .hd-leave { animation: hd-drop 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .hd-arrive { animation: hd-lift 450ms var(--hold, 0ms) cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+        .hd-arrive.hd-lift { animation: hd-lift-now 450ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+        .hd-wait main * { animation-play-state: paused; }
+
+        /* Home headline rises in once the curtain is up */
+        .rise > * { animation: hd-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .rise > :nth-child(2) { animation-delay: 90ms; }
+        .rise > :nth-child(3) { animation-delay: 180ms; }
+        .rise > :nth-child(4) { animation-delay: 270ms; }
+    }
+    /* end dancing hot dogs */
 
     #recipe-filters button {
         @apply border-2 border-navy rounded-md

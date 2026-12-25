@@ -8,14 +8,17 @@
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
     <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
+    <script src="js/motion.js" type="module"></script>
     <title>Franks</title>
 </head>
 <body>
     <main-layout>
         <section class="bg-cream flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0 py-10 md:py-20 px-6 xl:px-30">
             <div class="plate plate-product plate-wide plate-roll">
-                <img src="./assets/photos/main-franks.webp" alt="A pack of Hippey’s Original Franks" width="760" height="536" fetchpriority="high" class="plate-food">
+                <img src="./assets/photos/main-franks.webp" alt="A pack of Hippey’s Original Franks" width="760" height="536" fetchpriority="high" class="plate-food" data-move="roll">
             </div>
             <div class="flex flex-col md:ps-8 lg:px-10 gap-3">
                 <p class="font-secondary font-bold text-rust text-body uppercase tracking-wider">franks</p>
@@ -88,35 +91,17 @@
                 Flavors
             </h2>
             <div class="flex flex-wrap justify-center gap-x-5 gap-y-8 w-full text-center">
-                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="bg-gray-400 w-full h-24 md:h-50"></div>
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
+                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/main-franks-on-wood.webp" alt="Pack of Original Franks" width="800" height="734" loading="lazy" class="w-full h-full object-cover"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
-                        Chili Cheese
+                        Original
                     </h3>
                     <p class="text-body">
-                        The #1. Chili seasoning and real cheese in every bite.
+                        Beef and pork, the classic.
                     </p>
                 </div>
-                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="bg-gray-400 w-full h-24 md:h-50"></div>
-                    <h3 class="text-body font-secondary font-bold text-rust">
-                        Cheese
-                    </h3>
-                    <p class="text-body">
-                        The #2. Classic frank, melted cheese
-                    </p>
-                </div>
-                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-franks.webp" alt="Pack of Jalapeño &amp; Cheese Franks" width="741" height="632" loading="lazy" class="w-full h-full object-cover object-center"></div>
-                    <h3 class="text-body font-secondary font-bold text-rust">
-                        Jalapeño & Cheese
-                    </h3>
-                    <p class="text-body">
-                        The #4. A bit of heat.
-                    </p>
-                </div>
-                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-franks-all-beef.webp" alt="Pack of All Beef Franks" width="640" height="462" loading="lazy" class="w-full h-full object-cover object-center"></div>
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
+                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-franks-all-beef.webp" alt="Pack of All Beef Franks" width="640" height="462" loading="lazy" class="w-full h-full object-cover"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
                         All Beef
                     </h3>
@@ -124,13 +109,22 @@
                         Just beef.
                     </p>
                 </div>
-                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-50 lg:w-auto lg:flex-1 lg:max-w-60">
-                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/main-franks-on-wood.webp" alt="Pack of Original Franks" width="800" height="734" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
+                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-franks-chili-cheese.webp" alt="Pack of Chili Cheese Franks" width="640" height="526" loading="lazy" class="w-full h-full object-cover"></div>
                     <h3 class="text-body font-secondary font-bold text-rust">
-                        Original
+                        Chili Cheese
                     </h3>
                     <p class="text-body">
-                        Beef and pork, the classic.
+                        The #1. Chili seasoning and real cheese in every bite.
+                    </p>
+                </div>
+                <div class="flex flex-col w-[calc(50%-0.625rem)] md:w-60 lg:w-auto lg:flex-1 lg:max-w-75">
+                    <div class="photo bg-navy w-full h-24 md:h-50"><img src="./assets/photos/real-franks.webp" alt="Pack of Jalapeño &amp; Cheese Franks" width="741" height="632" loading="lazy" class="w-full h-full object-cover"></div>
+                    <h3 class="text-body font-secondary font-bold text-rust">
+                        Jalapeño &amp; Cheese
+                    </h3>
+                    <p class="text-body">
+                        The #4. A bit of heat.
                     </p>
                 </div>
             </div>
