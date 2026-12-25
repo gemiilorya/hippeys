@@ -1,5 +1,4 @@
-// The dancing hot dogs: a loading curtain between pages, an intro on the first
-// page of a visit, and one dog at work above the footer of every page.
+// The hot dogs: a short pratfall on the first page of a visit and between pages, and one dog at work above the footer of every page.
 // With reduced motion on there is no curtain, and the dogs stand still.
 // Runs before js/layout.js, which places the footer dog.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -17,6 +16,10 @@ const sign = (text, size) => `<g class="hd-wave"><path d="M66 330V70" stroke="#5
     <text x="-16" y="${36 + size * 0.36}" font-size="${size}" class="hd-sign">${text}</text>${arm("M150 208C122 206 92 210 68 222")}</g>`;
 const crate = (y, text, n) => `<g class="hd-hop" style="--n:${n}"><rect x="-92" y="${y}" width="170" height="92" rx="4" fill="#D88B51" stroke="#5b2c0c" stroke-width="6"/><rect x="-72" y="${y + 22}" width="130" height="48" fill="#F5EEDF"/><text x="-7" y="${y + 58}" font-size="34" class="hd-sign">${text}</text></g>`;
 
+const MUSTARD = `<ellipse cx="190" cy="474" rx="104" ry="13" fill="#F2B632" stroke="#5b2c0c" stroke-width="5"/>${
+    [[-190, -150], [-120, -250], [-20, -200], [90, -260], [170, -140]].map(([x, y]) =>
+        `<circle class="hd-splat" cx="190" cy="468" r="13" fill="#F2B632" stroke="#5b2c0c" stroke-width="4" style="--x:${x}px;--y:${y}px"/>`).join("")}`;
+
 // Each act is [behind the dog, in front of the dog]
 const HULA = "rx=\"150\" ry=\"34\" fill=\"none\"";
 const ACTS = {
@@ -25,6 +28,7 @@ const ACTS = {
         `<g class="hd-hula"><ellipse cx="232" cy="318" ${HULA} stroke="#5b2c0c" stroke-width="30"/><ellipse cx="232" cy="318" ${HULA} stroke="#A63A1E" stroke-width="21"/></g>`,
         `<g class="hd-hula"><path d="M82 318A150 34 0 0 0 382 318" fill="none" stroke="#5b2c0c" stroke-width="30"/><path d="M82 318A150 34 0 0 0 382 318" fill="none" stroke="#A63A1E" stroke-width="21"/></g><g class="hd-wave">${arm("M150 208C122 196 104 164 92 122")}</g>`,
     ],
+    slip: ["", arm("M150 208C126 190 118 160 122 116")],
     juggle: ["", toss([RING, FRANK, STICK])],
     sticks: ["", toss([STICK, STICK, STICK])],
     pan: ["", `<g transform="translate(-10 232)"><g class="hd-toss hd-flip" style="--n:0">${FRANK}</g></g><path d="M-86 252H66Q60 288 28 288H-48Q-80 288-86 252Z" fill="#2A2622"/><path d="M62 262L112 246" stroke="#2A2622" stroke-width="15" stroke-linecap="round"/>${arm("M150 208C134 216 122 230 108 247")}`],
@@ -37,7 +41,7 @@ const ACTS = {
 };
 
 const PAGES = {
-    "index": ["dance", "dance", "dance"],
+    "index": ["slip"],
     "products": ["juggle"],
     "ring-bologna": ["hula"],
     "franks": ["pan"],
@@ -65,7 +69,7 @@ const PARTS = `<svg class="absolute size-0" aria-hidden="true"><defs>
 const drawDog = (act, i) => {
     const [behind, front] = ACTS[act];
     const box = act === "dance" ? "60 -10 450 494" : "-170 -60 690 544";
-    return `<svg class="hd" style="--i:${i}" viewBox="${box}"><g class="hd-walk"><g class="hd-dog">
+    return `<svg class="hd" style="--i:${i}" viewBox="${box}">${act === "slip" ? MUSTARD : ""}<g class="hd-walk"><g class="hd-dog ${act === "slip" ? "hd-clumsy" : ""}">
         <use href="#hd-cape" class="hd-cape"/>${behind}<use href="#hd-a" class="hd-leg-a"/><use href="#hd-b" class="hd-leg-b"/><use href="#hd-body"/>${front}
     </g></g></svg>`;
 };
@@ -79,14 +83,11 @@ window.hotDogStage = () =>
 
 document.body.insertAdjacentHTML("afterbegin", PARTS);
 
-/* Loading curtain */
-const LINES = ["Firing up the smokehouse", "Stacking the hickory", "Hanging the rings", "Warming the buns"];
-
-function addCurtain(kind, dogs, line) {
+/* Loading curtain: he runs in, slips on the mustard and lands on his face */
+function addCurtain(kind) {
     document.querySelector(".hd-curtain")?.remove();
     document.body.insertAdjacentHTML("beforeend", `<div class="hd-curtain hd-${kind}" aria-hidden="true">
-        <div class="hd-troupe">${Array.from({ length: dogs }, (_, i) => drawDog("dance", i)).join("")}</div>
-        <p class="font-heading text-subhead text-navy text-center text-balance px-6">${line}</p></div>`);
+        <div class="hd-troupe">${drawDog("slip", 0)}</div></div>`);
     return document.body.lastElementChild;
 }
 
@@ -98,16 +99,15 @@ const memory = {
 
 if (!calm.matches) {
     const first = !memory.get("dogs-intro");
-    const arriving = LINES.find(line => line === memory.get("dogs-line"));
-    const home = pageName(location.pathname) === "index";
+    const arriving = memory.get("dogs-next") === "yes";
     memory.set("dogs-intro", "seen");
-    memory.set("dogs-line", "");
+    memory.set("dogs-next", "");
 
     if (first || arriving) {
-        const curtain = first
-            ? addCurtain("arrive", home ? 3 : 1, home ? "Smoked with wood. Made in Denver, PA." : LINES[0])
-            : addCurtain("arrive", 1, arriving);
-        const hold = first ? (home ? 2000 : 900) : 450;
+        const curtain = addCurtain("arrive");
+        // Between pages he has already been running on the page before
+        const hold = first ? 1150 : 700;
+        curtain.classList.toggle("hd-first", first);
         const root = document.documentElement;
         const lift = () => {
             root.classList.remove("hd-wait");
@@ -135,9 +135,8 @@ document.addEventListener("click", event => {
         /\.(?!html$)\w+$/.test(url.pathname)) return;
 
     event.preventDefault();
-    const line = LINES[Math.floor(Math.random() * LINES.length)];
-    memory.set("dogs-line", line);
-    const curtain = addCurtain("leave", 1, line);
+    memory.set("dogs-next", "yes");
+    const curtain = addCurtain("leave");
     setTimeout(() => { location.href = url.href; }, 280);
     setTimeout(() => curtain.remove(), 8000); // if the next page never comes
 });
