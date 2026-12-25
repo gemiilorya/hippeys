@@ -15,6 +15,7 @@
     --color-white: #fff;
     --spacing: 0.25rem;
     --container-md: 28rem;
+    --container-xl: 36rem;
     --container-3xl: 48rem;
     --container-4xl: 56rem;
     --container-5xl: 64rem;
@@ -596,6 +597,9 @@
   .max-w-none {
     max-width: none;
   }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
   .min-w-0 {
     min-width: 0px;
   }
@@ -688,6 +692,9 @@
   }
   .justify-center {
     justify-content: center;
+  }
+  .justify-center-safe {
+    justify-content: safe center;
   }
   .justify-end {
     justify-content: flex-end;
@@ -1000,9 +1007,6 @@
   }
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
-  }
-  .py-20 {
-    padding-block: calc(var(--spacing) * 20);
   }
   .ps-1 {
     padding-inline-start: var(--spacing);
@@ -1563,6 +1567,9 @@
     .md\:grid {
       display: grid;
     }
+    .md\:hidden {
+      display: none;
+    }
     .md\:aspect-square {
       aspect-ratio: 1 / 1;
     }
@@ -1680,9 +1687,6 @@
     }
     .md\:gap-15 {
       gap: calc(var(--spacing) * 15);
-    }
-    .md\:gap-20 {
-      gap: calc(var(--spacing) * 20);
     }
     :where(.md\:divide-x-2 > :not(:last-child)) {
       --tw-divide-x-reverse: 0;
@@ -1935,9 +1939,6 @@
     }
     .lg\:px-20 {
       padding-inline: calc(var(--spacing) * 20);
-    }
-    .lg\:px-50 {
-      padding-inline: calc(var(--spacing) * 50);
     }
     .lg\:py-8 {
       padding-block: calc(var(--spacing) * 8);
@@ -4499,6 +4500,26 @@ body {
   }
   :is(.rack, .crew, .carry, .arch, .road, .hd-stage, .scroll) img {
     outline: none;
+  }
+  .google-reviews {
+    width: 100%;
+    max-width: calc(var(--spacing) * 100);
+    flex-shrink: 0;
+  }
+  .google-reviews gmp-place-details {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+    border-color: color-mix(in srgb, #0F2240 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-navy) 20%, transparent);
+    }
+    height: 30rem;
+    color-scheme: light;
+    background-color: #fff;
+    --gmp-mat-font-family: var(--font-body);
+    --gmp-mat-color-primary: var(--color-navy);
+    --gmp-star-rating-color: var(--color-rust);
   }
   .print {
     position: relative;

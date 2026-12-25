@@ -6,7 +6,6 @@ import { createStars } from "./stars.js";
 // ==================================================
 
 const reviewsUrl = new URL("../data/reviews.json", import.meta.url);
-const ratingUrl = new URL("../data/rating.json", import.meta.url);
 
 let reviewsPromise;
 
@@ -159,61 +158,6 @@ function createReviewCard(review, layout = "landing") {
     }
 
     return card;
-}
-
-
-// ==================================================
-// GOOGLE RATING SUMMARY
-// ==================================================
-
-async function loadRating() {
-    const summary = document.getElementById("rating-summary");
-
-    if (!summary) return;
-
-    try {
-        const response = await fetch(ratingUrl);
-
-        if (!response.ok) {
-            throw new Error("Failed to load rating.");
-        }
-
-        const data = await response.json();
-
-        summary.innerHTML = `
-            <div class="flex flex-col items-center gap-3">
-
-                <div class="flex items-center gap-4">
-
-                    <span class="text-headline
-                                 font-heading text-navy">
-                        ${Number(data.rating).toFixed(1)}
-                    </span>
-
-                    ${createStars(data.rating, 28)}
-
-                </div>
-
-                <p class="text-rust font-secondary font-bold
-                          text-body mt-5">
-                    From ${Number(data.totalReviews).toLocaleString()}
-                    Google reviews
-                </p>
-
-            </div>
-        `;
-
-        const googleLink =
-            document.getElementById("google-review-link");
-
-        if (googleLink && data.googleReviewUrl) {
-            googleLink.href = data.googleReviewUrl;
-        }
-
-    } catch (error) {
-        console.error("Error loading rating:", error);
-        summary.textContent = "Rating currently unavailable.";
-    }
 }
 
 
@@ -460,5 +404,4 @@ function enableDragScroll(container) {
 // ==================================================
 
 loadReviews();
-loadRating();
 loadReviewGrid();

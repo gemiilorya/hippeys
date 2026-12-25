@@ -939,6 +939,16 @@ body {
     /* Cutouts have no photo edge */
     :is(.rack, .crew, .carry, .arch, .road, .hd-stage, .scroll) img { outline: none; }
 
+    /* Google's own reviews box (js/google-reviews.js). Keep Google's logo and names visible. */
+    .google-reviews { @apply w-full max-w-100 shrink-0; }
+    .google-reviews gmp-place-details {
+        @apply block w-full border-navy/20 rounded-none;
+        height: 30rem; color-scheme: light; background-color: #fff;
+        --gmp-mat-font-family: var(--font-body);
+        --gmp-mat-color-primary: var(--color-navy);
+        --gmp-star-rating-color: var(--color-rust);
+    }
+
     /* A print taped to the page */
     .print { @apply relative bg-white p-2 md:p-3 shadow-lg; rotate: var(--tilt, -2deg); }
     .print::before {
